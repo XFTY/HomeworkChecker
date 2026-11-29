@@ -101,6 +101,16 @@ sudo apt remove homeworkchecker
 ## 贡献
 正在加紧撰写......
 
+## 关于多语言
+出于维护成本考量，从最新的 ```1.7.0-RC1``` 版本开始，仅支持 **简体中文、繁体中文、英语** ，如果您需要其他语言（如西班牙语、俄语、日语等），您仍然可以使用以下老版本
+ - [1.4.2-Beta](https://github.com/XFTY/HomeworkChecker/releases#release-1.4.2) ：该版本是一个相对稳定的版本，该版本没有引入后来被删除的功能，同时也没有警示卡片功能。
+
+ - [1.7.0-Beta 2](https://github.com/XFTY/HomeworkChecker/releases#release-1.7.0-beta2)：该版本引入了警示卡片功能，同时软件相对稳定，但该警示卡片功能为初版设计，存在一些影响体验的设计
+
+注意：包括但不限于上述版本，所有老旧版本的 bug 目前均不会受理。  
+如果您希望在新版本使用自己的语言，请发送 [issue](https://github.com/XFTY/HomeworkChecker/issues)！
+
+---
 HomeworkChecker  
 版权所有：XFTY，保留一切权利  
 项目基于Apache Licence 2.0许可协议开源。
