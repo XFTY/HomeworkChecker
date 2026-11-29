@@ -24,6 +24,12 @@ JavaFX 25.0.1（controls/fxml/web）、FastJSON 2.0.47、OkHttp 4.12.0、CommonM
 - **View**：24 FXML + 39 主题 CSS（darkness 默认）
 - **Controller**：`controller/` 处理 FXML 事件与 UI 状态
 - **Service**：`service/` 封装业务逻辑，`service/ui/` 按模块分子包
+
+`service/ui/mainPage/` 内部再按职责分子包：
+`card/`（卡片渲染/交互/持久化）、`editor/`（编辑区、锁、自动保存）、`toolbar/`（顶栏按钮功能：截屏/历史/设置）、`popup/`（弹窗壳层）、`page/`（主页初始化与窗口监听）、`animation/`（动效工具）
+
+`card/` 内部按「编排 / 编辑态 / 列表数据 / 动效 / 视图构件 / 持久化」再分层（单文件均 ≤500 行）：
+`CardUiService`（编排门面，对 MainPage 暴露的唯一入口）→ `CardEditSession`（编辑态+交互锁）、`CardListStore`（列表数据与重建）、`CardEditAnimator`（编辑进出动效+警示色渐变）、`CardListAnimator`（按钮栏/编辑按钮/新增按钮动效）、`CardInsertDeleteAnimator`（插入删除动效）、`CardEditConfirmFlow`（未保存确认）、`CardRenderer`（只读卡片）+ `CardEditBodyFactory`（编辑控件）+ `CardConfirmViews`（删除确认层/保存弹窗）+ `CardUiFactory`（图标按钮与节点属性键）+ `CardFontConfig`；持久化由 `ReminderCardService`（门面）→ `CardStorage`（JSON+SHA256）/ `CardImageStore`（图片文件）承担
 - **持久化**：JSON 文件数据库，位于 `~/homeworkChecker/`
 
 ---
@@ -40,8 +46,9 @@ Entry.main()
 MainPage:
   编辑作业 → LockService.unlock() → 编辑 → LockService.lock()(缓存+写库)
   自动保存看门狗: EditStateService 每5s检测, 30s无变化 → LockService.lock()
-  警示卡片: CardUiService.onAddCard → ReminderCardService.addCard(写库+persistentCards.json)
-            → CardUiService.renderCard; hover 编辑/删除 → ReminderCardService 持久化
+  警示卡片: CardUiService.onAddCard → ReminderCardService.addCardAtTop(写库+persistentCards.json)
+            → CardInsertDeleteAnimator.playInsert → CardListStore.reload(CardRenderer 渲染)
+            → 编辑: CardEditAnimator(进出动效) / 删除: CardConfirmViews 确认 → 收起动画 → 落库
   历史查询: LoadHistoryHomework → WeekdayCalculatorService → HomeworkContentFetcherService
             → HomeworkDatabase → HistoryHomeworkChecker 展示
   设置: 字体/字号/图片 → HomeworkArea(Service) → HomeworkDatabase.updateConfig() → config.json
@@ -62,10 +69,10 @@ MainPage:
 | `MainPage.java` | 主控；依赖约 11 个服务（`HomeworkDatabase`、`MainPageInitService`、`TopButtonService.*`、`PopupService`、`EditMainService`、`EditStateService`、`WindowListener`、`CardUiService`、`LockService`、`ReminderCardService`）；管理 cardContainer 折叠（divider ≥0.90 时 `setManaged(false)`） |
 | `HomeworkDatabase.java` | 核心数据服务，被 `MainPage`/`HomeworkArea`/`MainPageInitService`/`HomeworkContentFetcherService`/`Index`/`languageChooser`/`LockService` 使用 |
 | `TopButtonService.java` | 含 4 内部类：ScreenshotService、HistoryHomeworkService、SettingsService、AboutService |
-| `CardUiService.java` | 卡片 UI 核心（~1534 行），依赖 `ReminderCardService`/`PopupService`/`CardItem`；卡片增删改渲染折叠 |
+| `CardUiService.java` | 卡片区域编排门面（`card/CardUiService`，~450 行）：对外 API + 增删改查流程；按职责拆给 `CardEditSession`/`CardListStore`/`CardEditAnimator`/`CardListAnimator`/`CardInsertDeleteAnimator`/`CardEditConfirmFlow` |
 | `service/ui/motion/MotionEasing.java` | 统一类 iOS 弹簧缓动曲线（`SPRING`/`SPRING_EXIT`），复用于卡片、弹窗、设置窗口与欢迎页的位移/缩放/尺寸动画 |
 | `LockService.java` | 锁定/解锁；依赖 `HomeworkDatabase`、`Idf` |
-| `ReminderCardService.java` | 卡片 CRUD + SHA256 校验 + persistentCards.json 同步 |
+| `ReminderCardService.java` | 卡片数据门面：CRUD + 图片读写；内部委托 `CardStorage`（当日 JSON + SHA256 + persistentCards.json）与 `CardImageStore`（images/ 下的 png） |
 | `UpdaterService.java` | 依赖 `HttpClientService`、OkHttp 下载、CommonMark 渲染；内部 `generateUpdateInfoHtml()` 替代旧 `HtmlBuilder` |
 | `SetupWizardController.java` | 5 步向导，依赖 `Entry` 加载子步骤 FXML |
 | `Settings/Index.java` | 设置面板导航，动态加载子页面到右侧（含 about.fxml） |

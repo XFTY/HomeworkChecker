@@ -1,4 +1,5 @@
-package com.xfty.homeworkchecker.service.ui.mainPage;
+package com.xfty.homeworkchecker.service.ui.mainPage.editor;
+import com.xfty.homeworkchecker.service.ui.mainPage.animation.ShakeAnimationHelper;
 
 import com.xfty.homeworkchecker.Idf;
 import javafx.animation.KeyFrame;
