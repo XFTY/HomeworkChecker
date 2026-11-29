@@ -1,76 +1,106 @@
-# HomeworkChecker
+<h1 align="center">HomeworkChecker</h1>
+<p align="center"">需要一个在班里大屏 <b>展示作业</b> 的软件?
+<p align="center"">这款软件或许很适合你！</p>
+</p>
 
-## ⚠️ Important Notice
-We have recently modified the licensing model of HomeworkChecker. For details, please refer to [here](/docs/important-notes/licenseChange260913en.md).
+<p align="center">
+  <img src="./docs/pic/new-readme/title.png" alt="Lyrics-on-Panel Screenshot" width="700"/>
+</p>
 
-A homework viewing tool designed for **display on classroom screens** 📚
 
-![](https://img.shields.io/badge/license-GNU_GPL_V3-green.svg)
-![](https://img.shields.io/badge/language-Java-orange.svg)
+<p align="center">
+    <img src="https://img.shields.io/badge/许可证-Apache_licence_2.0-green.svg" alt="badge-license"/>
+    <img src="https://img.shields.io/badge/受支持平台-Windows %20%7C%20Debian%20%7C%20Ubuntu-brightgreen?" alt="Distro support"/>
+</p>
 
-![](docs/pic/en/20260406/mainpage.png)
+## 他能做什么？
 
-## What are the ✨ highlights 🌟 of HomeworkChecker?
+### 记录今天的作业
+老师或者课代表可以 **利用课间时间** 将作业敲上去，以便随时查看
 
-### 1. Implicit Saving - Permanently Solve Homework Saving Issues 💾
-Whenever the homework content is modified, the software will **automatically save** the changes, preventing any loss of homework content.
+<img src="./docs/pic/new-readme/typing.png" alt="Lyrics-on-Panel Screenshot" width="700"/>
 
-### 2. Historical Homework Query - Easily Access Past Homework 📅
-HomeworkChecker comes with a built-in homework database, making it easy to query historical homework records.
+### 创建提醒卡片
 
-![](docs/pic/en/historical-homework-search.png)
+班里有**重要通知**？使用 **警示卡片** 一次性搞定！  
 
-![](docs/pic/en/historical-homework-show.png)
+<img src="./docs/pic/new-readme/cardEditing.png" alt="Lyrics-on-Panel Screenshot" width="700"/>
 
-### 3. Settings Interface - Personalize Your HomeworkChecker ⚙️
-You can customize the software at any time, making HomeworkChecker truly work the way you want!  
-*Starting from version 1.5, the settings interface has undergone significant changes.
+### 
+通知内容持续很久？那就创建 **常驻** 卡片吧！
 
-![](docs/pic/en/20260406/settings.png)
+<img src="./docs/pic/new-readme/card-hold.png" alt="Lyrics-on-Panel Screenshot" width="700"/>
 
-### 4. Multi-language Support 🌍
-As of version v1.4-snapshot, HomeworkChecker supports **11 languages** for you to choose from.
+### 每天刷新作业
 
-![](docs/pic/en/20260406/lang.png)
+无须手动清空，**每天都是新的开始**（周六、日除外）
 
-* Of course, if there are any translation issues, you can always open an issue, and I will do my best to resolve it!
 
-## Quick Start 🚀
-If you want to start using HomeworkChecker, follow the steps below:
+<img src="./docs/pic/new-readme/homeworkNew.png" alt="Lyrics-on-Panel Screenshot" width="700"/>
 
-### 1. Download the Release 📦
-#### Note ⚠️
-HomeworkChecker **does not provide** a version for 32-bit operating systems.  
-Of course, 32-bit computers are very rare nowadays, so you probably don't need to worry about this 😄
+### 历史作业查看
+支持查看作业历史记录，无须担心作业内容丢失！
 
-1. Visit the [Releases Page](https://github.com/XFTY/HomeworkChecker/releases)
-2. Download the (.exe) installer or (.zip) file
+<img src="./docs/pic/new-readme/historalHomework.png" alt="" width="700"/>
 
-### If you choose to download the .exe file 📦
-#### Double-click to open the .exe file
-You will see the following screen:
-![](docs/pic/en/20260406/install.png)
+### 设置 HomeworkChecker
+定制你的 HomeworkChecker! 
 
-Click "Install" to proceed.
+<img src="./docs/pic/new-readme/settings.png" alt="" width="700"/>
 
-#### Run HomeworkChecker ▶️
-You can find HomeworkChecker in the Windows **Start Menu**:
-![](docs/pic/en/20260406/installWhere.png)  
-Run **HomeworkCheckerLauncher** to start!
+## 他有哪些特性？
 
-### If you choose to download the .zip file 📂
-#### Extract the file
-After extracting, you will see the following files:
-![](docs/pic/global/file.png)
+### 隐式保存
+无须手动点击“保存”按钮，所有输入会自动保存到磁盘中！
 
-#### Run HomeworkChecker ▶️
-In the future, whenever you need to run HomeworkChecker,  
-just double-click ```HomeworkCheckerLauncher.vbs```!
+### 单例模式
+防止出现多个窗口，可有效避免冲突。
 
-## Support 🤝
-If you encounter any issues while using the software, you can send me an [issue](https://github.com/XFTY/HomeworkChecker/issues).
+### 锁定与解锁
+降低作业内容被误操作意外更改的概率。
 
----
+### 数据库编辑器
+在设置界面，可随时查看作业内容占用磁盘大小，可定向删除不需要的内容。
 
-Copyright © XFTY, All Rights Reserved. ©️  
-The software is open-sourced under the GNU-GPLv3 license. 🔓
+### 一键截屏
+软件可一键截下今天的作业内容并复制到剪贴板，方便在校讯通、QQ上上传作业内容。
+
+## 安装
+1. 访问 [Github Release](https://github.com/XFTY/HomeworkChecker/releases/latest)
+
+2. 下载适用于自己平台的安装包  
+   - 如果您不知道自己的平台是什么，请下载带有 ```x64```、 ```.exe```后缀的文件
+<img src="./docs/pic/new-readme/download.png" alt="" width="700"/> 
+
+### 对于 Windows 用户
+双击安装包，运行安装程序，按照程序指引一步步操作即可完成安装。
+
+### 对于 Debian 极其衍生发行版用户
+使用以下命令安装 
+```bash 
+sudo dpkg -i [package_name]
+```
+随后应该会出现在系统开始菜单中的【教育】分类中。
+
+## 卸载
+
+### 对于 Windows 用户：
+1. 打开”控制面板“
+2. 点击”卸载程序“
+3. 找到 ```HomeworkChecker```
+4. 点击 “卸载”
+5. 根据卸载向导一步一步指引即可完成卸载。
+
+### 对于 Debian 极其衍生发行版用户
+
+使用以下命令卸载：
+```bash
+sudo apt remove homeworkchecker
+```
+
+## 贡献
+正在加紧撰写......
+
+HomeworkChecker  
+版权所有：XFTY，保留一切权利  
+项目基于Apache Licence 2.0许可协议开源。
