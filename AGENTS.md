@@ -16,10 +16,10 @@
 <!-- CODEGRAPH_START -->
 ## CodeGraph
 
-仓库被 CodeGraph 索引（根目录存在 `.codegraph/`）时，理解/定位代码前先用它（优先于 grep/find/读文件）：
+In repositories indexed by CodeGraph (a `.codegraph/` directory exists at the repo root), reach for it BEFORE grep/find or reading files when you need to understand or locate code:
 
-- **MCP 工具**：`codegraph_explore` 一次调用即可返回相关符号的逐行源码、调用路径（含 grep 跟不上的动态分派）与影响范围。在查询中指明文件或符号即可读取其当前源码。
-- **命令行**（始终可用）：`codegraph explore "<符号名或问题>"`，输出相同。
+- **MCP tool** (when available): `codegraph_explore` answers most code questions in one call — the relevant symbols' verbatim source plus the call paths between them, including dynamic-dispatch hops grep can't follow. Name a file or symbol in the query to read its current line-numbered source. If it's listed but deferred, load it by name via tool search.
+- **Shell** (always works): `codegraph explore "<symbol names or question>"` prints the same output.
 
-若无 `.codegraph/` 目录则完全跳过——是否索引由用户决定。
+If there is no `.codegraph/` directory, skip CodeGraph entirely — indexing is the user's decision.
 <!-- CODEGRAPH_END -->
