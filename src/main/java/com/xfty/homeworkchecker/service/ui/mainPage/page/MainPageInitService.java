@@ -1,4 +1,4 @@
-package com.xfty.homeworkchecker.service.ui.mainPage;
+package com.xfty.homeworkchecker.service.ui.mainPage.page;
 
 import com.xfty.homeworkchecker.Idf;
 import com.xfty.homeworkchecker.service.HomeworkDatabase;

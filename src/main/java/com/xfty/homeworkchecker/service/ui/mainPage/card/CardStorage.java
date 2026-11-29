@@ -1,22 +1,16 @@
-package com.xfty.homeworkchecker.service.ui.mainPage;
+package com.xfty.homeworkchecker.service.ui.mainPage.card;
 
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
 import com.xfty.homeworkchecker.Idf;
 import com.xfty.homeworkchecker.model.CardItem;
-import javafx.scene.image.Image;
-import javafx.scene.image.PixelReader;
-import javafx.scene.image.WritablePixelFormat;
 import org.apache.commons.io.FileUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
-import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -29,7 +23,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * ReminderCardService —— 提醒卡片数据持久化服务。
+ * CardStorage —— 提醒卡片的 JSON 落盘与校验。
  * <p>
  * 卡片数据采用「双文件」存储：
  * <ul>
@@ -41,17 +35,30 @@ import java.util.UUID;
  * </ul>
  * 读取时先读当日 {@code warnings}，再把常驻文件中「id 不重复」的卡片追加到末尾。
  * 写入时按卡片创建日期与 persistent 标记决定它进入当日文件还是常驻文件。
- * 本类不持有 UI 状态，所有方法都直接操作磁盘，因此调用方每次修改后需重新读取。
+ * 本类不持有 UI 状态，也不涉及图片文件（见 {@link CardImageStore}）。
  * </p>
  */
-public class ReminderCardService {
-    private static final Logger logger = LoggerFactory.getLogger(ReminderCardService.class);
-    /** 持久化卡片独立文件名 */
+public class CardStorage {
+
+    private static final Logger logger = LoggerFactory.getLogger(CardStorage.class);
+
+    /** 持久化卡片独立文件名。 */
     private static final String PERSISTENT_FILE_NAME = "persistentCards.json";
     /** 当前数据库结构版本；>= 2 表示带 SHA-256 校验。 */
     private static final int DATABASE_VERSION = 2;
     /** 图片卡片未显式设置宽度时的默认宽度（像素）。 */
     private static final double DEFAULT_IMAGE_WIDTH = 200.0;
+
+    /**
+     * 获取作业数据库目录：{@code <用户目录>/homeworkChecker/homeworkDatabase}。
+     *
+     * @return homeworkDatabase 目录的 File 对象（不保证已存在）
+     */
+    public static File databaseDir() {
+        File userDir = FileUtils.getUserDirectory();
+        File homeworkCheckerDir = new File(userDir, "homeworkChecker");
+        return new File(homeworkCheckerDir, "homeworkDatabase");
+    }
 
     /**
      * 读取所有卡片：当日数据库中的 {@code warnings} + {@code persistentCards.json} 中的常驻卡片。
@@ -70,7 +77,7 @@ public class ReminderCardService {
     public List<CardItem> readCards() {
         List<CardItem> cards = new ArrayList<>();
         try {
-            File homeworkDatabaseDir = getHomeworkDatabaseDir();
+            File homeworkDatabaseDir = databaseDir();
             // 当日文件名就是「年月日」拼接，例如 20261114
             String dateFileName = Idf.year + Idf.month + Idf.day;
             File dateFile = new File(homeworkDatabaseDir, dateFileName);
@@ -153,7 +160,7 @@ public class ReminderCardService {
      */
     public void writeCards(List<CardItem> cards) {
         try {
-            File homeworkDatabaseDir = getHomeworkDatabaseDir();
+            File homeworkDatabaseDir = databaseDir();
             String today = Idf.year + Idf.month + Idf.day;
             File dateFile = new File(homeworkDatabaseDir, today);
 
@@ -317,17 +324,6 @@ public class ReminderCardService {
     }
 
     /**
-     * 获取作业数据库目录：{@code <用户目录>/homeworkChecker/homeworkDatabase}。
-     *
-     * @return homeworkDatabase 目录的 File 对象（不保证已存在）
-     */
-    private File getHomeworkDatabaseDir() {
-        File userDir = FileUtils.getUserDirectory();
-        File homeworkCheckerDir = new File(userDir, "homeworkChecker");
-        return new File(homeworkCheckerDir, "homeworkDatabase");
-    }
-
-    /**
      * 计算作业正文与卡片数组联合后的 SHA-256 校验值。
      * <p>
      * 拼接格式固定为 {@code context + "||warnings||" + warningsJson}，
@@ -367,179 +363,5 @@ public class ReminderCardService {
      */
     public static String generateTimestamp() {
         return LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
-    }
-
-    /**
-     * 将 JavaFX Image 保存为 PNG 文件到 {@code homeworkDatabase/images/} 目录。
-     * <p>
-     * 由于 JavaFX 的 {@link Image} 不能直接交给 ImageIO，这里通过 {@link PixelReader}
-     * 逐像素读取 ARGB 值并复制到 {@link BufferedImage}，再写出 PNG。
-     * 文件名使用 UUID，避免并发或重复粘贴时互相覆盖。
-     * </p>
-     *
-     * @param image 要保存的图片
-     * @return 相对路径（如 {@code "images/uuid.png"}），失败返回 null
-     */
-    public String saveImageToDisk(Image image) {
-        try {
-            File imageDir = new File(getHomeworkDatabaseDir(), "images");
-            // 目录不存在时递归创建
-            if (!imageDir.exists()) {
-                imageDir.mkdirs();
-            }
-
-            // 使用 UUID 作为文件名，保证唯一
-            String fileName = UUID.randomUUID().toString() + ".png";
-            File imageFile = new File(imageDir, fileName);
-
-            int width = (int) image.getWidth();
-            int height = (int) image.getHeight();
-            PixelReader reader = image.getPixelReader();
-
-            // 以 ARGB 格式创建 BufferedImage，保留透明通道
-            BufferedImage bImage = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
-            for (int x = 0; x < width; x++) {
-                for (int y = 0; y < height; y++) {
-                    bImage.setRGB(x, y, reader.getArgb(x, y));
-                }
-            }
-
-            ImageIO.write(bImage, "png", imageFile);
-            logger.info("Image saved: {}", imageFile.getAbsolutePath());
-            // 返回相对 homeworkDatabase 的路径，便于数据库迁移/移动
-            return "images/" + fileName;
-        } catch (Exception e) {
-            logger.error("Error saving image to disk", e);
-            return null;
-        }
-    }
-
-    /**
-     * 删除磁盘上指定路径的图片文件。
-     * <p>
-     * 仅删除文件，不修改卡片数据；通常由「删除图片卡片」或「清空今日图片」流程调用。
-     * 路径为空或文件不存在时静默返回。
-     * </p>
-     *
-     * @param imagePath 相对路径（如 {@code "images/uuid.png"}）
-     */
-    public void deleteImageFile(String imagePath) {
-        // 空路径直接忽略，避免删除数据库目录本身
-        if (imagePath == null || imagePath.isEmpty()) return;
-        try {
-            File imageFile = new File(getHomeworkDatabaseDir(), imagePath);
-            if (imageFile.exists() && imageFile.delete()) {
-                logger.info("Deleted image file: {}", imageFile.getAbsolutePath());
-            }
-        } catch (Exception e) {
-            logger.error("Error deleting image file: {}", imagePath, e);
-        }
-    }
-
-    /**
-     * 根据相对路径加载图片，用于卡片展示。
-     *
-     * @param imagePath 相对路径（如 {@code "images/uuid.png"}）
-     * @return JavaFX Image 对象；路径为空、文件不存在或加载失败时返回 null
-     */
-    public Image loadImageForCard(String imagePath) {
-        if (imagePath == null || imagePath.isEmpty()) return null;
-        try {
-            File imageFile = new File(getHomeworkDatabaseDir(), imagePath);
-            if (!imageFile.exists()) {
-                logger.warn("Image file not found: {}", imageFile.getAbsolutePath());
-                return null;
-            }
-            return new Image(imageFile.toURI().toString());
-        } catch (Exception e) {
-            logger.error("Error loading image from path: {}", imagePath, e);
-            return null;
-        }
-    }
-
-    /**
-     * 在列表末尾添加一张新卡片。
-     * <p>
-     * 采用「读取完整列表 → 追加 → 整体写回」的方式，
-     * 因此列表中的其他卡片也会随之重新落盘。
-     * </p>
-     *
-     * @param item 卡片对象
-     */
-    public void addCard(CardItem item) {
-        List<CardItem> cards = readCards();
-        cards.add(item);
-        writeCards(cards);
-    }
-
-    /**
-     * 在列表最上方添加一张新卡片（用于新建警示卡片时置顶显示）。
-     * <p>
-     * 与 {@link #addCard(CardItem)} 一样采用「读取完整列表 → 插入 → 整体写回」，
-     * 区别是插入到下标 0，使新卡片在界面和持久化数据中都排在最前面。
-     * </p>
-     *
-     * @param item 卡片对象
-     */
-    public void addCardAtTop(CardItem item) {
-        List<CardItem> cards = readCards();
-        // 插入到列表头部：writeCards 按列表顺序落盘，因此重启后仍保持置顶
-        cards.add(0, item);
-        writeCards(cards);
-    }
-
-    /**
-     * 用新数据替换指定下标的卡片。
-     * <p>
-     * 下标越界时静默忽略，不抛异常，方便 UI 层在列表变化后安全调用。
-     * </p>
-     *
-     * @param index 卡片索引
-     * @param item  新的卡片数据
-     */
-    public void updateCard(int index, CardItem item) {
-        List<CardItem> cards = readCards();
-        if (index >= 0 && index < cards.size()) {
-            cards.set(index, item);
-            writeCards(cards);
-        }
-    }
-
-    /**
-     * 删除指定下标的卡片。
-     * <p>
-     * 只从数据中移除；若该卡片带图片，调用方需额外调用
-     * {@link #deleteImageFile(String)} 清理图片文件。
-     * </p>
-     *
-     * @param index 卡片索引
-     */
-    public void deleteCard(int index) {
-        List<CardItem> cards = readCards();
-        if (index >= 0 && index < cards.size()) {
-            cards.remove(index);
-            writeCards(cards);
-        }
-    }
-
-    /**
-     * 将卡片从 {@code fromIndex} 移动到 {@code toIndex}（拖拽排序）。
-     * <p>
-     * 先把卡片从原位置移除，再插入目标位置；两个下标都做越界检查。
-     * 若两者相同则直接返回，避免无意义的写盘。
-     * </p>
-     *
-     * @param fromIndex 源位置
-     * @param toIndex   目标位置
-     */
-    public void moveCard(int fromIndex, int toIndex) {
-        if (fromIndex == toIndex) return;
-        List<CardItem> cards = readCards();
-        if (fromIndex >= 0 && fromIndex < cards.size()
-            && toIndex >= 0 && toIndex < cards.size()) {
-            CardItem item = cards.remove(fromIndex);
-            cards.add(toIndex, item);
-            writeCards(cards);
-        }
     }
 }

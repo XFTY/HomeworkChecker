@@ -1,4 +1,4 @@
-package com.xfty.homeworkchecker.service.ui.mainPage;
+package com.xfty.homeworkchecker.service.ui.mainPage.animation;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
