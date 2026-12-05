@@ -170,7 +170,8 @@ jobs:
           python3 -m venv .venv-dmg
           . .venv-dmg/bin/activate
           python -m pip install --quiet --upgrade pip
-          python -m pip install --quiet dmgbuild pillow
+          # 固定 dmgbuild 2.x（其 -D 变量通过 defines 字典暴露），保证构建可复现
+          python -m pip install --quiet 'dmgbuild==2.0.0' pillow
 
           mkdir -p .build final
 
@@ -262,16 +263,17 @@ jobs:
           BG_OUT="$PWD/.build/dmg-background.png" python .build/gen-dmg-background.py
           test -f .build/dmg-background.png
 
-          # dmgbuild 设置：拖拽式布局、自定义背景、图标位置
+          # dmgbuild 设置：拖拽式布局、自定义背景、图标位置。
+          # 注意：dmgbuild 2.x 的 -D 变量需通过 defines 字典读取。
           cat > .build/dmg-settings.py <<'PY'
-          files = [app_path]
+          files = [defines["app_path"]]
           symlinks = {"Applications": "/Applications"}
           # 图标中心坐标（相对窗口内容区左上角），与背景箭头对齐
           icon_locations = {
               "HomeworkChecker.app": (168, 232),
               "Applications": (492, 232),
           }
-          background = bg_path
+          background = defines["bg_path"]
           window_rect = ((200, 140), (660, 420))
           default_view = "icon-view"
           icon_size = 112
