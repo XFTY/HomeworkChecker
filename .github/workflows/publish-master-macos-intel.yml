@@ -1,0 +1,339 @@
+name: Build macOS DMG (Intel x64)
+
+# 持续交付（Intel 芯片 Mac）：
+#   1) 手动触发：在 Actions 页面点击 “Run workflow”，由触发者决定是否保留构建产物；
+#   2) Release 发布（非 Draft）时自动触发，构建完成后把 .dmg 补充到该 Release 的 Assets。
+on:
+  workflow_dispatch:
+    inputs:
+      retain_artifact:
+        description: '是否保留 .dmg 构建产物（上传为 Actions Artifact）'
+        type: boolean
+        required: false
+        default: false
+  release:
+    # published 覆盖正式版与预发布版的发布；Draft 未发布会由 job 级条件再兜底过滤
+    types: [published]
+
+# 发布到 Release Assets 需要写权限
+permissions:
+  contents: write
+
+# 同一个分支只允许一个构建，避免重复打包任务并行
+concurrency:
+  group: build-dmg-x64-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-dmg-x64:
+    name: Build .dmg (x64)
+    # Release 触发时额外要求该 Release 不是 Draft
+    if: github.event_name != 'release' || github.event.release.draft == false
+    # Intel 芯片必须使用 x64 的 macOS runner（jpackage 不能交叉打包）
+    runs-on: macos-15-intel
+
+    steps:
+      # 拉取触发本次工作流时选中的分支/提交
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # jpackage 需要 JDK 25（含 jpackage / jlink），显式使用 x64
+      - name: Setup JDK 25 (x64)
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          architecture: x64
+          cache: maven
+
+      # 固定 Python 3.12，确保 dmgbuild / Pillow 有可用的预编译 wheel
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      # 读取 pom.xml 的版本号与 JavaFX 版本
+      - name: Read project version
+        id: version
+        run: |
+          set -euo pipefail
+          VERSION="$(sed -n 's:.*<version>\(.*\)</version>.*:\1:p' pom.xml | head -1)"
+          JFX_VERSION="$(sed -n 's:.*<javafx.version>\(.*\)</javafx.version>.*:\1:p' pom.xml | head -1)"
+          if [[ -z "$VERSION" || -z "$JFX_VERSION" ]]; then
+            echo "::error::无法从 pom.xml 解析 version 或 javafx.version"
+            exit 1
+          fi
+
+          # 去掉 -rc1/-beta 等后缀，并补齐为 major.minor.build 三段
+          JPACKAGE_VERSION="$(echo "${VERSION%%-*}" | awk -F. '{printf "%d.%d.%d", $1, $2, $3}')"
+
+          echo "项目版本: $VERSION"
+          echo "jpackage 版本: $JPACKAGE_VERSION"
+          {
+            echo "version=$VERSION"
+            echo "javafx_version=$JFX_VERSION"
+            echo "jpackage_version=$JPACKAGE_VERSION"
+          } >> "$GITHUB_OUTPUT"
+
+      # JavaFX jmods 不在 Maven Central，按 pom.xml 的 javafx.version 下载 macOS x64 版
+      - name: Download JavaFX jmods (osx-x64)
+        env:
+          JFX_VERSION: ${{ steps.version.outputs.javafx_version }}
+        run: |
+          set -euo pipefail
+          URL="https://download2.gluonhq.com/openjfx/${JFX_VERSION}/openjfx-${JFX_VERSION}_osx-x64_bin-jmods.zip"
+          curl -fSL --retry 3 --retry-delay 5 -o javafx-jmods.zip "$URL"
+          unzip -q javafx-jmods.zip -d .
+          test -f "javafx-jmods-${JFX_VERSION}/javafx.controls.jmod"
+
+      # 复用 linux-deb profile：它的作用是让 shaded jar 排除 JavaFX，
+      # JavaFX 改由 jmods 在 jpackage 运行时镜像中提供，避免原生库重复。
+      - name: Build fat jar
+        run: mvn -q -Plinux-deb -DskipTests clean package
+
+      # jpackage 在 macOS 上要求 .icns 图标，这里用 sips + iconutil 由 logo.png 生成
+      - name: Generate .icns icon
+        run: |
+          set -euo pipefail
+          ICONSET=".build/logo.iconset"
+          rm -rf "$ICONSET"
+          mkdir -p "$ICONSET"
+          for size in 16 32 128 256 512; do
+            sips -z "$size" "$size" launcher/logo.png --out "$ICONSET/icon_${size}x${size}.png" >/dev/null
+          done
+          # Retina 需要的 @2x 尺寸
+          sips -z 32 32 launcher/logo.png --out "$ICONSET/icon_16x16@2x.png" >/dev/null
+          sips -z 64 64 launcher/logo.png --out "$ICONSET/icon_32x32@2x.png" >/dev/null
+          sips -z 256 256 launcher/logo.png --out "$ICONSET/icon_128x128@2x.png" >/dev/null
+          sips -z 512 512 launcher/logo.png --out "$ICONSET/icon_256x256@2x.png" >/dev/null
+          sips -z 1024 1024 launcher/logo.png --out "$ICONSET/icon_512x512@2x.png" >/dev/null
+          iconutil -c icns "$ICONSET" -o .build/logo.icns
+          test -f .build/logo.icns
+
+      # 用 jpackage 生成 x64 app-image（.app），后续再封装成 DMG
+      - name: Build app-image with jpackage
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          JPACKAGE_VERSION: ${{ steps.version.outputs.jpackage_version }}
+          JFX_VERSION: ${{ steps.version.outputs.javafx_version }}
+        run: |
+          set -euo pipefail
+          MAIN_JAR="target/homeworkChecker-${VERSION}-shaded.jar"
+          if [[ ! -f "$MAIN_JAR" ]]; then
+            echo "::error::未找到 $MAIN_JAR"
+            exit 1
+          fi
+
+          rm -rf .build/input .build/app-image
+          mkdir -p .build/input
+          cp "$MAIN_JAR" .build/input/
+
+          jpackage \
+            --type app-image \
+            --name HomeworkChecker \
+            --dest .build/app-image \
+            --input .build/input \
+            --main-jar "$(basename "$MAIN_JAR")" \
+            --main-class com.xfty.homeworkchecker.Entry \
+            --module-path "javafx-jmods-${JFX_VERSION}" \
+            --add-modules "java.se,jdk.unsupported,jdk.crypto.ec,jdk.charsets,jdk.zipfs,javafx.controls,javafx.fxml,javafx.web" \
+            --java-options "--add-modules=javafx.controls,javafx.fxml,javafx.web" \
+            --java-options "--enable-native-access=javafx.graphics,javafx.web" \
+            --java-options "--add-opens=java.base/java.lang=ALL-UNNAMED" \
+            --java-options "--add-opens=java.base/java.util=ALL-UNNAMED" \
+            --java-options "--add-exports=javafx.graphics/com.sun.javafx.sg.prism=ALL-UNNAMED" \
+            --java-options "--add-exports=javafx.web/com.sun.javafx.sg.prism.web=ALL-UNNAMED" \
+            --icon "$PWD/.build/logo.icns" \
+            --vendor XFTY \
+            --app-version "$JPACKAGE_VERSION" \
+            --mac-package-identifier com.xfty.homeworkchecker \
+            --mac-package-name HomeworkChecker \
+            --mac-app-category public.app-category.education
+
+          test -d .build/app-image/HomeworkChecker.app
+
+      # 做 ad-hoc 签名，避免 Apple Silicon / Gatekeeper 把未签名应用判定为损坏
+      - name: Ad-hoc codesign app
+        run: |
+          set -euo pipefail
+          codesign --force --deep --sign - .build/app-image/HomeworkChecker.app
+          codesign --verify --deep --strict .build/app-image/HomeworkChecker.app
+
+      # 用 dmgbuild 生成带自定义背景、窗口布局的拖拽式 DMG。
+      # dmgbuild 直接写入 .DS_Store，无需 Finder/AppleScript，适合无头 CI。
+      - name: Build DMG with dmgbuild
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          # 用独立虚拟环境安装 dmgbuild 与 Pillow，避免污染系统 Python
+          python3 -m venv .venv-dmg
+          . .venv-dmg/bin/activate
+          python -m pip install --quiet --upgrade pip
+          python -m pip install --quiet dmgbuild pillow
+
+          mkdir -p .build final
+
+          # 生成品牌蓝色渐变 + 箭头引导的背景图，让安装界面不生硬
+          cat > .build/gen-dmg-background.py <<'PY'
+          import os
+          from PIL import Image, ImageDraw, ImageFont
+
+          WIDTH, HEIGHT = 660, 420
+          # 品牌主色，与应用图标的蓝色保持一致
+          BRAND = (31, 159, 224)
+          DARK = (11, 58, 91)
+
+          base = Image.new("RGB", (WIDTH, HEIGHT), "white")
+          draw = ImageDraw.Draw(base)
+
+          # 从上到下的浅蓝渐变底色
+          for y in range(HEIGHT):
+              t = y / (HEIGHT - 1)
+              draw.line(
+                  [(0, y), (WIDTH, y)],
+                  fill=(
+                      int(235 + (249 - 235) * t),
+                      int(246 + (252 - 246) * t),
+                      int(254 + (255 - 254) * t),
+                  ),
+              )
+
+          # 叠加两个半透明的品牌色圆形，避免背景过于单调
+          overlay = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+          od = ImageDraw.Draw(overlay)
+          od.ellipse([WIDTH - 220, -170, WIDTH + 160, 210], fill=(*BRAND, 26))
+          od.ellipse([-160, HEIGHT - 190, 190, HEIGHT + 160], fill=(*BRAND, 18))
+          img = Image.alpha_composite(base.convert("RGBA"), overlay).convert("RGB")
+          draw = ImageDraw.Draw(img)
+
+          # 优先使用 macOS 自带中文字体；找不到则退回默认字体并改用英文文案
+          font_candidates = [
+              "/System/Library/Fonts/PingFang.ttc",
+              "/System/Library/Fonts/Hiragino Sans GB.ttc",
+              "/System/Library/Fonts/STHeiti Medium.ttc",
+              "/System/Library/Fonts/STHeiti Light.ttc",
+          ]
+
+          def pick_font(size):
+              for path in font_candidates:
+                  if os.path.exists(path):
+                      try:
+                          return ImageFont.truetype(path, size), True
+                      except OSError:
+                          continue
+              return ImageFont.load_default(), False
+
+          title_font, has_cjk = pick_font(30)
+          sub_font, _ = pick_font(15)
+          hint_font, _ = pick_font(13)
+
+          def center_text(text, y, font, fill):
+              width = draw.textlength(text, font=font)
+              draw.text(((WIDTH - width) / 2, y), text, font=font, fill=fill)
+
+          center_text("HomeworkChecker", 44, title_font, DARK)
+          subtitle = (
+              "将左侧图标拖入「应用程序」文件夹即可完成安装"
+              if has_cjk
+              else "Drag the icon into the Applications folder to install"
+          )
+          center_text(subtitle, 88, sub_font, (92, 122, 148))
+
+          # 标题下方的品牌色分隔线
+          draw.line([(WIDTH / 2 - 150, 118), (WIDTH / 2 + 150, 118)], fill=BRAND, width=2)
+
+          # 图标之间的指向箭头（左：应用，右：Applications）
+          arrow_y = 232
+          draw.line([(262, arrow_y), (392, arrow_y)], fill=BRAND, width=6)
+          draw.polygon([(408, arrow_y), (388, arrow_y - 12), (388, arrow_y + 12)], fill=BRAND)
+
+          # 底部提示文案
+          hint = (
+              "安装完成后可在「启动台」或「应用程序」中找到它"
+              if has_cjk
+              else "Find it later in Launchpad or Applications"
+          )
+          center_text(hint, HEIGHT - 44, hint_font, (120, 145, 165))
+
+          img.save(os.environ["BG_OUT"], "PNG")
+          PY
+
+          BG_OUT="$PWD/.build/dmg-background.png" python .build/gen-dmg-background.py
+          test -f .build/dmg-background.png
+
+          # dmgbuild 设置：拖拽式布局、自定义背景、图标位置
+          cat > .build/dmg-settings.py <<'PY'
+          files = [app_path]
+          symlinks = {"Applications": "/Applications"}
+          # 图标中心坐标（相对窗口内容区左上角），与背景箭头对齐
+          icon_locations = {
+              "HomeworkChecker.app": (168, 232),
+              "Applications": (492, 232),
+          }
+          background = bg_path
+          window_rect = ((200, 140), (660, 420))
+          default_view = "icon-view"
+          icon_size = 112
+          text_size = 14
+          label_pos = "bottom"
+          show_status_bar = False
+          show_tab_view = False
+          show_toolbar = False
+          show_pathbar = False
+          show_sidebar = False
+          show_icon_preview = False
+          arrange_by = None
+          grid_offset = (0, 0)
+          scroll_position = (0, 0)
+          PY
+
+          DMG_PATH="final/HomeworkChecker-${VERSION}-macOS-x64.dmg"
+          dmgbuild -s .build/dmg-settings.py \
+            -D app_path="$PWD/.build/app-image/HomeworkChecker.app" \
+            -D bg_path="$PWD/.build/dmg-background.png" \
+            "HomeworkChecker ${VERSION}" \
+            "$DMG_PATH"
+
+          test -f "$DMG_PATH"
+          hdiutil imageinfo "$DMG_PATH" >/dev/null
+          ls -lh final
+
+      # 仅当触发时勾选“保留产物”才上传 Artifact
+      - name: Upload .dmg artifact
+        if: inputs.retain_artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: homeworkchecker-macos-x64-${{ steps.version.outputs.version }}-build${{ github.run_number }}
+          path: final/*.dmg
+          if-no-files-found: error
+          retention-days: 30
+
+      # Release 触发时：把构建产物作为 Asset 补充到对应 Release
+      # --clobber 使重复运行（如重跑工作流）时覆盖同名旧产物
+      - name: Upload .dmg to release assets
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          gh release upload "$TAG_NAME" final/*.dmg --clobber
+
+      # 无论是否保留产物，都在 Job 摘要中记录构建信息
+      - name: Job summary
+        if: always()
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          RETAIN_ARTIFACT: ${{ inputs.retain_artifact }}
+        run: |
+          {
+            echo "### HomeworkChecker .dmg (Intel x64)"
+            echo ""
+            echo "| 项目 | 值 |"
+            echo "| --- | --- |"
+            echo "| 项目版本 | \`${VERSION:-未知}\` |"
+            echo "| 架构 | \`x64 (Intel)\` |"
+            echo "| 保留产物 | \`${RETAIN_ARTIFACT:-false}\` |"
+            echo "| 触发提交 | \`${GITHUB_SHA}\` |"
+          } >> "$GITHUB_STEP_SUMMARY"

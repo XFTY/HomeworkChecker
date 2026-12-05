@@ -2,7 +2,7 @@
 
 ## 概述
 
-JavaFX 桌面应用，帮助教师在教室展示作业。功能：作业隐式保存、历史查询、一键截屏、锁定防误触、警示卡片、云同步（含连接测试）。版本 `1.7.0-beta`，Maven 构建，目标 Windows x64（NSIS）与 Linux x86_64（jpackage `.deb`）。
+JavaFX 桌面应用，帮助教师在教室展示作业。功能：作业隐式保存、历史查询、一键截屏、锁定防误触、警示卡片、云同步（含连接测试）。版本 `1.7.0-beta`，Maven 构建，目标 Windows x64（NSIS）、Linux x86_64（jpackage `.deb`）与 macOS Intel/Apple Silicon（jpackage + dmgbuild `.dmg`）。
 
 **多语言仅维护 3 种**：简体中文 `zh_CN`、繁体中文 `zh_HK`、英语 `en_US`。其余 8 种（es/fr/ar/ru/bn/de/ja/pt）`.properties` 保留但 UI 已隐藏，不再新增或维护翻译。
 
@@ -151,3 +151,20 @@ repeatedly.start         # 激活信号文件(临时)
 - 安装到 `/opt/homeworkchecker`，启动器 `/opt/homeworkchecker/bin/HomeworkChecker`，创建 `Education` 菜单项。
 
 **适配注意**：自动更新为 Windows 专属（非 Windows 调 `onUnsupportedPlatform()` 提示）；用户数据目录用 `user.home`，跨平台一致。
+
+---
+
+## macOS .dmg 打包
+
+两个独立 GitHub Actions 工作流，分别对应芯片架构（jpackage 不能交叉打包，必须使用对应架构的 runner）：
+
+| 工作流 | Runner | JavaFX jmods | 产物 |
+|---|---|---|---|
+| `publish-master-macos-intel.yml` | `macos-15-intel`（x64） | `openjfx-<ver>_osx-x64_bin-jmods.zip` | `HomeworkChecker-<ver>-macOS-x64.dmg` |
+| `publish-master-macos-apple.yml` | `macos-15`（arm64） | `openjfx-<ver>_osx-aarch64_bin-jmods.zip` | `HomeworkChecker-<ver>-macOS-arm64.dmg` |
+
+**流程**：复用 `linux-deb` profile 构建不含 JavaFX 的 fat jar → `sips`/`iconutil` 由 `launcher/logo.png` 生成 `.icns` → `jpackage --type app-image` 生成 `.app` → ad-hoc `codesign` → `dmgbuild` 封装成带自定义背景与图标布局的拖拽式 DMG。
+
+**触发**：`workflow_dispatch` 手动触发（可选保留 Actions Artifact），或 Release 发布（非 Draft）时自动上传到 Release Assets。
+
+**依赖**：JDK 25、Python 3.12（`dmgbuild` + `Pillow`，仅用于生成 DMG 背景图与布局）。

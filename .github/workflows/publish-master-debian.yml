@@ -158,7 +158,7 @@ jobs:
           mkdir -p dist
           cp -v "${files[@]}" dist/
 
-      # 统一命名为 HomeworkChecker-<pom 版本>.deb
+      # 统一命名为 HomeworkChecker-<版本>-Linux-x64.deb
       - name: Normalize artifact name
         env:
           VERSION: ${{ steps.version.outputs.version }}
@@ -168,7 +168,7 @@ jobs:
           files=(dist/*.deb)
           mkdir -p final
           for f in "${files[@]}"; do
-            cp -v "$f" "final/HomeworkChecker-${VERSION}.deb"
+            cp -v "$f" "final/HomeworkChecker-${VERSION}-Linux-x64.deb"
           done
           ls -lh final
 

@@ -188,14 +188,15 @@ jobs:
             exit 1
           fi
 
-      # 统一放到 final/ 目录，便于上传
+      # 统一命名为 HomeworkChecker-<版本>-Windows-x64.exe，放到 final/ 便于上传
       - name: Collect artifact
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           set -euo pipefail
           mkdir -p final
-          cp -v "HomeworkChecker-${VERSION}-Setup.exe" final/
+          # NSIS 产物名由 .nsi 的 OutFile 决定，这里重命名为统一的发布文件名格式
+          cp -v "HomeworkChecker-${VERSION}-Setup.exe" "final/HomeworkChecker-${VERSION}-Windows-x64.exe"
           ls -lh final
 
       # 仅当触发时勾选“保留产物”才上传 Artifact
