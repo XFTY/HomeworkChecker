@@ -1,4 +1,4 @@
-name: Build macOS DMG (Intel x64)
+name: Build macOS DMG (Intel_Chip)
 
 # 持续交付（Intel 芯片 Mac）：
 #   1) 手动触发：在 Actions 页面点击 “Run workflow”，由触发者决定是否保留构建产物；
@@ -21,12 +21,12 @@ permissions:
 
 # 同一个分支只允许一个构建，避免重复打包任务并行
 concurrency:
-  group: build-dmg-x64-${{ github.ref }}
+  group: build-dmg-intel-chip-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build-dmg-x64:
-    name: Build .dmg (x64)
+  build-dmg-intel-chip:
+    name: Build .dmg (Intel_Chip)
     # Release 触发时额外要求该 Release 不是 Draft
     if: github.event_name != 'release' || github.event.release.draft == false
     # Intel 芯片必须使用 x64 的 macOS runner（jpackage 不能交叉打包）
@@ -37,8 +37,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      # jpackage 需要 JDK 25（含 jpackage / jlink），显式使用 x64
-      - name: Setup JDK 25 (x64)
+      # jpackage 需要 JDK 25（含 jpackage / jlink）；architecture 必须写 JDK 要求的 x64
+      - name: Setup JDK 25 (Intel_Chip)
         uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -75,8 +75,8 @@ jobs:
             echo "jpackage_version=$JPACKAGE_VERSION"
           } >> "$GITHUB_OUTPUT"
 
-      # JavaFX jmods 不在 Maven Central，按 pom.xml 的 javafx.version 下载 macOS x64 版
-      - name: Download JavaFX jmods (osx-x64)
+      # JavaFX jmods 不在 Maven Central；下载地址必须使用 Gluon 的 osx-x64 标识
+      - name: Download JavaFX jmods (Intel_Chip)
         env:
           JFX_VERSION: ${{ steps.version.outputs.javafx_version }}
         run: |
@@ -110,7 +110,7 @@ jobs:
           iconutil -c icns "$ICONSET" -o .build/logo.icns
           test -f .build/logo.icns
 
-      # 用 jpackage 生成 x64 app-image（.app），后续再封装成 DMG
+      # 用 jpackage 生成 Intel_Chip 的 app-image（.app），后续再封装成 DMG
       - name: Build app-image with jpackage
         env:
           VERSION: ${{ steps.version.outputs.version }}
@@ -290,7 +290,7 @@ jobs:
           scroll_position = (0, 0)
           PY
 
-          DMG_PATH="final/HomeworkChecker-${VERSION}-macOS-x64.dmg"
+          DMG_PATH="final/HomeworkChecker-${VERSION}-macOS-Intel_Chip.dmg"
           dmgbuild -s .build/dmg-settings.py \
             -D app_path="$PWD/.build/app-image/HomeworkChecker.app" \
             -D bg_path="$PWD/.build/dmg-background.png" \
@@ -306,7 +306,7 @@ jobs:
         if: inputs.retain_artifact
         uses: actions/upload-artifact@v7
         with:
-          name: homeworkchecker-macos-x64-${{ steps.version.outputs.version }}-build${{ github.run_number }}
+          name: homeworkchecker-macos-Intel_Chip-${{ steps.version.outputs.version }}-build${{ github.run_number }}
           path: final/*.dmg
           if-no-files-found: error
           retention-days: 30
@@ -330,12 +330,12 @@ jobs:
           RETAIN_ARTIFACT: ${{ inputs.retain_artifact }}
         run: |
           {
-            echo "### HomeworkChecker .dmg (Intel x64)"
+            echo "### HomeworkChecker .dmg (Intel_Chip)"
             echo ""
             echo "| 项目 | 值 |"
             echo "| --- | --- |"
             echo "| 项目版本 | \`${VERSION:-未知}\` |"
-            echo "| 架构 | \`x64 (Intel)\` |"
+            echo "| 架构 | \`Intel_Chip\` |"
             echo "| 保留产物 | \`${RETAIN_ARTIFACT:-false}\` |"
             echo "| 触发提交 | \`${GITHUB_SHA}\` |"
           } >> "$GITHUB_STEP_SUMMARY"

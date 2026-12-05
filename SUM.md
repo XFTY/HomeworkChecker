@@ -160,8 +160,8 @@ repeatedly.start         # 激活信号文件(临时)
 
 | 工作流 | Runner | JavaFX jmods | 产物 |
 |---|---|---|---|
-| `publish-master-macos-intel.yml` | `macos-15-intel`（x64） | `openjfx-<ver>_osx-x64_bin-jmods.zip` | `HomeworkChecker-<ver>-macOS-x64.dmg` |
-| `publish-master-macos-apple.yml` | `macos-15`（arm64） | `openjfx-<ver>_osx-aarch64_bin-jmods.zip` | `HomeworkChecker-<ver>-macOS-arm64.dmg` |
+| `publish-master-macos-intel.yml` | `macos-15-intel`（Intel_Chip） | `openjfx-<ver>_osx-x64_bin-jmods.zip` | `HomeworkChecker-<ver>-macOS-Intel_Chip.dmg` |
+| `publish-master-macos-apple.yml` | `macos-15`（Apple_Chip） | `openjfx-<ver>_osx-aarch64_bin-jmods.zip` | `HomeworkChecker-<ver>-macOS-Apple_Chip.dmg` |
 
 **流程**：复用 `linux-deb` profile 构建不含 JavaFX 的 fat jar → `sips`/`iconutil` 由 `launcher/logo.png` 生成 `.icns` → `jpackage --type app-image` 生成 `.app` → ad-hoc `codesign` → `dmgbuild` 封装成带自定义背景与图标布局的拖拽式 DMG。
 
