@@ -1,0 +1,116 @@
+name: CI
+
+# PR 闸门（Pull Request Gate）
+#
+# 触发条件：仅当 PR 的目标分支是 develop 或 master 时触发。
+#   - 未指定 types，使用 GitHub 的默认集合（opened / synchronize / reopened），
+#     即新建 PR、向 PR 推送新提交、重新打开 PR 都会重新跑一遍。
+#   - 不要在此处加 paths 过滤：被跳过的检查在分支保护里会一直处于
+#     "Expected — Waiting"，反而把 PR 卡死。
+#
+# 阻断合并的生效方式（工作流本身无法禁用按钮，必须在仓库设置里配合一次）：
+#   Settings → Branches → 为 develop / master 添加分支保护规则
+#   → Require status checks to pass before merging
+#   → 勾选本工作流汇总 job 的状态检查名「CI Success」
+#   勾选后，该检查未通过（含失败 / 取消 / 未运行）时 PR 的 Merge 按钮不可用。
+on:
+  pull_request:
+    branches:
+      - develop
+      - master
+
+# CI 只读取源码，不需要任何写权限
+permissions:
+  contents: read
+
+# 同一个 PR 连续推送会取消上一次仍在运行的 CI，避免排队浪费 runner 时间
+concurrency:
+  group: ci-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  # 三平台编译 + 打包矩阵：
+  # jpackage 不能交叉打包，且 JavaFX 的 Maven 依赖带平台分类器（由 openjfx
+  # parent pom 依据 OS/架构自动选择），因此需要在真实平台各跑一次，
+  # 才能提前发现平台相关的编译或依赖解析问题。
+  build:
+    name: Build (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      # 单个平台失败也等其余平台跑完，便于一次看全所有平台的错误
+      fail-fast: false
+      matrix:
+        include:
+          # Linux x64：与 publish-master-debian.yml 的 runner 一致
+          - os: ubuntu-latest
+            name: Linux x64
+            arch: x64
+          # Windows x64：与 build-windows-exe.yml 的 runner 一致
+          - os: windows-latest
+            name: Windows x64
+            arch: x64
+          # macOS Apple Silicon（arm64）：与 publish-master-macos-apple.yml 一致
+          - os: macos-15
+            name: macOS Apple Silicon
+            arch: aarch64
+    # Windows runner 同样用 bash（Git Bash），使三平台的校验脚本保持同一份写法
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      # 拉取 PR 的合并结果（pull_request 事件默认检出 merge commit）
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # 项目 requires Java 25（source/target 25，jpackage 亦需 JDK 25）
+      - name: Setup JDK 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          architecture: ${{ matrix.arch }}
+          cache: maven
+
+      # 全量编译 + 资源打包 + shade fat jar。
+      # 当前仓库无 src/test，用 -DskipTests 跳过空的测试阶段（与发布工作流一致）。
+      - name: Maven package
+        run: mvn -B -DskipTests clean package
+
+      # 产物存在性校验：shade 配置若被破坏会静默不生成 fat jar，
+      # 仅看 mvn 退出码可能漏过，因此显式断言产物名与体积。
+      - name: Verify shaded jar
+        run: |
+          set -euo pipefail
+          VERSION="$(sed -n 's:.*<version>\(.*\)</version>.*:\1:p' pom.xml | head -1)"
+          JAR="target/homeworkChecker-${VERSION}-shaded.jar"
+          echo "期望产物: $JAR"
+          if [[ ! -s "$JAR" ]]; then
+            echo "::error::未生成 fat jar：$JAR"
+            exit 1
+          fi
+          ls -lh target/*.jar
+
+  # 汇总闸门 job：所有矩阵平台都通过才成功。
+  # 这份工作流在分支保护里只需要勾选本 job 的检查名「CI Success」，
+  # 不必逐一勾选三个平台，后续增减平台也不用改仓库设置。
+  ci-success:
+    name: CI Success
+    needs: build
+    # always() 保证矩阵失败/取消时本 job 仍会运行并给出明确的失败结论，
+    # 而不是被跳过（跳过的 required check 会让 PR 永远等不到结果）。
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check matrix result
+        env:
+          BUILD_RESULT: ${{ needs.build.result }}
+        run: |
+          set -euo pipefail
+          echo "三平台构建结果: $BUILD_RESULT"
+          if [[ "$BUILD_RESULT" != "success" ]]; then
+            echo "::error::CI 未通过（$BUILD_RESULT），禁止合并。"
+            exit 1
+          fi
+          echo "三平台 CI 全部通过，可以合并。" >> "$GITHUB_STEP_SUMMARY"
