@@ -1,6 +1,6 @@
 # Git 工作流
 
-[← 返回贡献者指南](../CONTRIBUTING.md)
+[← 返回贡献者指南](../../CONTRIBUTING.md)
 
 本页介绍从 Fork 到发起 Pull Request 的流程。
 
@@ -11,7 +11,7 @@
 1. 登录 GitHub，确认本机已安装 Git、JDK 25 与 Maven 3.9.x。
 2. 打开[项目主页](https://github.com/XFTY/HomeworkChecker)，点击右上角的 **Fork**。
 
-   <img src="../image/how-to-fork.png" alt="GitHub 页面右上角的 Fork 按钮" width="600">
+   <img src="../../.github/image/how-to-fork.png" alt="GitHub 页面右上角的 Fork 按钮" width="600">
 
 3. 在创建页面中：
    - **Owner** 选择您自己的账号；
@@ -159,4 +159,4 @@ git push --force-with-lease origin feat/your-feature
 
 ---
 
-[← 返回贡献者指南](../CONTRIBUTING.md) | [下一篇：本地打包 →](./packaging/README.md)
+[← 返回贡献者指南](../../CONTRIBUTING.md) | [下一篇：本地打包 →](./packaging/README.md)

@@ -1,6 +1,6 @@
 # 环境配置与首次运行
 
-[← 返回贡献者指南](../CONTRIBUTING.md)
+[← 返回贡献者指南](../../CONTRIBUTING.md)
 
 本页介绍 JDK 25、Maven 3.9.x 与 IDE 的配置，以及项目的首次构建和运行。
 
@@ -180,4 +180,4 @@ mvn test
 
 ---
 
-[← 返回贡献者指南](../CONTRIBUTING.md) | [下一篇：Git 工作流 →](./git-workflow.md)
+[← 返回贡献者指南](../../CONTRIBUTING.md) | [下一篇：Git 工作流 →](./git-workflow.md)

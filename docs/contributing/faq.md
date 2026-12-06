@@ -1,6 +1,6 @@
 # 常见问题
 
-[← 返回贡献者指南](../CONTRIBUTING.md)
+[← 返回贡献者指南](../../CONTRIBUTING.md)
 
 可以根据报错关键字查找；如仍未解决，可通过 [Issue](https://github.com/XFTY/HomeworkChecker/issues) 反馈。
 
@@ -84,4 +84,4 @@ Windows 下对应 `C:\Users\<你的用户名>\homeworkChecker`，在文件资源
 
 ---
 
-[← 返回贡献者指南](../CONTRIBUTING.md) | [下一篇：PR 检查清单 →](./checklist.md)
+[← 返回贡献者指南](../../CONTRIBUTING.md) | [下一篇：PR 检查清单 →](./checklist.md)

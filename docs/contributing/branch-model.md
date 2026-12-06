@@ -1,6 +1,6 @@
 # 分支模型
 
-[← 返回贡献者指南](../CONTRIBUTING.md)
+[← 返回贡献者指南](../../CONTRIBUTING.md)
 
 本页说明项目的分支划分与合并约定，开始开发前建议先阅读。
 
@@ -39,4 +39,4 @@ flowchart LR
 
 ---
 
-[← 返回贡献者指南](../CONTRIBUTING.md) | [下一篇：环境配置 →](./environment-setup.md)
+[← 返回贡献者指南](../../CONTRIBUTING.md) | [下一篇：环境配置 →](./environment-setup.md)
