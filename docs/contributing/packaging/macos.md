@@ -1,8 +1,8 @@
 # 在 macOS 上打包
 
-[← 本地打包](./README.md) | [贡献者指南](../../CONTRIBUTING.md)
+[← 本地打包](./README.md) | [贡献者指南](../../../CONTRIBUTING.md)
 
-> 说明：正式 `.dmg` 由 [`publish-master-macos-apple.yml`](../../workflows/publish-master-macos-apple.yml)（Apple Silicon）和 [`publish-master-macos-intel.yml`](../../workflows/publish-master-macos-intel.yml)（Intel）自动构建，贡献者不需要提供。本页仅用于在本地验证 macOS 打包相关改动。
+> 说明：正式 `.dmg` 由 [`publish-master-macos-apple.yml`](../../../.github/workflows/publish-master-macos-apple.yml)（Apple Silicon）和 [`publish-master-macos-intel.yml`](../../../.github/workflows/publish-master-macos-intel.yml)（Intel）自动构建，贡献者不需要提供。本页仅用于在本地验证 macOS 打包相关改动。
 
 ## 前置条件
 
@@ -187,8 +187,8 @@ ls -lh final
 
 ## 对应工作流
 
-- Apple Silicon：[`publish-master-macos-apple.yml`](../../workflows/publish-master-macos-apple.yml)
-- Intel：[`publish-master-macos-intel.yml`](../../workflows/publish-master-macos-intel.yml)
+- Apple Silicon：[`publish-master-macos-apple.yml`](../../../.github/workflows/publish-master-macos-apple.yml)
+- Intel：[`publish-master-macos-intel.yml`](../../../.github/workflows/publish-master-macos-intel.yml)
 
 ---
 

@@ -1,6 +1,6 @@
 # PR 检查清单
 
-[← 返回贡献者指南](../CONTRIBUTING.md)
+[← 返回贡献者指南](../../CONTRIBUTING.md)
 
 发起 Pull Request 前，可逐项确认：
 
@@ -25,4 +25,4 @@
 
 ---
 
-[← 返回贡献者指南](../CONTRIBUTING.md) | [上一篇：常见问题](./faq.md)
+[← 返回贡献者指南](../../CONTRIBUTING.md) | [上一篇：常见问题](./faq.md)

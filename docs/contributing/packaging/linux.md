@@ -1,8 +1,8 @@
 # 在 Linux 上打包
 
-[← 本地打包](./README.md) | [贡献者指南](../../CONTRIBUTING.md)
+[← 本地打包](./README.md) | [贡献者指南](../../../CONTRIBUTING.md)
 
-> 说明：正式 `.deb` 由 [`publish-master-debian.yml`](../../workflows/publish-master-debian.yml)在 `ubuntu-latest` 上调用仓库根目录的 [`build-deb.sh`](../../../build-deb.sh)自动构建，贡献者不需要提供。本页仅用于在本地验证 Linux 打包相关改动。
+> 说明：正式 `.deb` 由 [`publish-master-debian.yml`](../../../.github/workflows/publish-master-debian.yml)在 `ubuntu-latest` 上调用仓库根目录的 [`build-deb.sh`](../../../build-deb.sh)自动构建，贡献者不需要提供。本页仅用于在本地验证 Linux 打包相关改动。
 
 ## 前置条件
 
@@ -107,7 +107,7 @@ sudo apt remove homeworkchecker
 
 ## 对应工作流与脚本
 
-- 工作流：[`publish-master-debian.yml`](../../workflows/publish-master-debian.yml)
+- 工作流：[`publish-master-debian.yml`](../../../.github/workflows/publish-master-debian.yml)
 - 打包脚本：[`build-deb.sh`](../../../build-deb.sh)
 
 ---

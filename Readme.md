@@ -99,8 +99,8 @@ sudo apt remove homeworkchecker
 ```
 
 ## 贡献
-感谢您为 HomeworkChecker 做出贡献！  
-您可以参阅我们的 [贡献者指南](./docs/contributor/index.md) 获取更多信息
+感谢您为 HomeworkChecker 做出贡献。  
+您可以参阅 [贡献者指南](./CONTRIBUTING.md) 获取更多信息。
 
 
 ## 关于多语言

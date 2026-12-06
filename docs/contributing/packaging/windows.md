@@ -1,8 +1,8 @@
 # 在 Windows 上打包
 
-[← 本地打包](./README.md) | [贡献者指南](../../CONTRIBUTING.md)
+[← 本地打包](./README.md) | [贡献者指南](../../../CONTRIBUTING.md)
 
-> 说明：正式 `.exe` 由 [`build-windows-exe.yml`](../../workflows/build-windows-exe.yml)在 `windows-latest` 上自动构建，贡献者不需要提供。本页仅用于在本地验证 Windows 打包相关改动。
+> 说明：正式 `.exe` 由 [`build-windows-exe.yml`](../../../.github/workflows/build-windows-exe.yml)在 `windows-latest` 上自动构建，贡献者不需要提供。本页仅用于在本地验证 Windows 打包相关改动。
 
 ## 前置条件
 
@@ -160,7 +160,7 @@ ls -lh final
 
 ## 对应工作流
 
-完整逻辑见 [`build-windows-exe.yml`](../../workflows/build-windows-exe.yml)。
+完整逻辑见 [`build-windows-exe.yml`](../../../.github/workflows/build-windows-exe.yml)。
 
 ---
 
