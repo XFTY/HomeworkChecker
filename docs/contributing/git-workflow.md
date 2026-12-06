@@ -86,8 +86,14 @@ git switch -c feat/your-feature
 
 ## 5. 编码约定
 
-- 新增和修改的代码使用中文注释（类与方法采用 Javadoc，关键逻辑添加行内注释，魔法数字标注含义）。
-- 建议仅修改与本次目标相关的代码，避免顺带格式化或重构无关文件。
+开始写代码前，请先阅读 [PR 代码要求](./code-requirements.md)，三项要求均为合并门槛：
+
+- [跨平台代码](./code-requirements.md#跨平台代码)：不写死 `cmd` / PowerShell / bash 命令，必须调用时按平台分支并处理不支持的平台；
+- [最小改动原则](./code-requirements.md#最小改动原则)：一次 PR 只做一个功能，不做无关的大面积重构；
+- [注释要求](./code-requirements.md#注释要求)：新增/修改的代码写中文注释（类与方法用 Javadoc，关键逻辑加行内注释，魔法数字标注含义），使用 AI 工具时同样适用。
+
+另需注意：
+
 - 涉及项目结构调整时，可先阅读 `SUM.md`（项目架构说明），改动后同步更新。
 - 提交信息格式为 `<type>: <中文摘要>`，`type` 与分支前缀一致（`feat` / `fix` / `docs` / `refactor` / `chore`）。
 
@@ -153,10 +159,11 @@ git push --force-with-lease origin feat/your-feature
 
 ## 下一步
 
+- 确认代码满足 [PR 代码要求](./code-requirements.md)（跨平台、最小改动、注释齐全）。
 - 提交 PR 前，按 [PR 检查清单](./checklist.md)确认。
 - 如需验证安装包改动，参见[本地打包](./packaging/README.md)（可选，正式产物由 GitHub Actions 生成）。
 - 如遇报错，参见[常见问题](./faq.md)。
 
 ---
 
-[← 返回贡献者指南](../../CONTRIBUTING.md) | [下一篇：本地打包 →](./packaging/README.md)
+[← 返回贡献者指南](../../CONTRIBUTING.md) | [下一篇：PR 代码要求 →](./code-requirements.md)

@@ -6,14 +6,15 @@
 
 - [ ] 分支从最新的 `develop` 切出，PR 的 base 分支是 `develop`
 - [ ] 没有向 `master` 提交或推送任何内容
-- [ ] 改动聚焦，未包含无关的格式化 / 重构
-- [ ] 新增或修改的代码带有中文注释
+- [ ] 一次 PR 只对应**一个**功能，未混装多个功能或无关的格式化 / 重构（见[最小改动原则](./code-requirements.md#最小改动原则)）
+- [ ] 未写死 `cmd` / PowerShell / bash 命令；确需调用时已按平台分支，且处理了不支持的平台（见[跨平台代码](./code-requirements.md#跨平台代码)）
+- [ ] 新增或修改的代码带有中文注释，含 AI 工具生成的部分（见[注释要求](./code-requirements.md#注释要求)）
 - [ ] 本地 `mvn -DskipTests clean package` 构建通过
 - [ ] 未提交 `target/`、`.build/`、`package/`、IDE 配置、jmods、密钥等文件
 - [ ] PR 描述说明了改动目的、验证方式，并关联相关 Issue
 - [ ] UI 改动附有截图或录屏
 
-> 关于 `master` / `develop` 的说明见[分支模型](./branch-model.md)。
+> 关于 `master` / `develop` 的说明见[分支模型](./branch-model.md)；代码要求见 [PR 代码要求](./code-requirements.md)。
 
 ## 需要帮助？
 
