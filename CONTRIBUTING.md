@@ -4,7 +4,9 @@
 
 > **分支约定**
 >
-> `master` 为发布分支，由维护者从 `develop` 合并；贡献代码需推送到个人分支，并以 `develop` 为目标分支发起 Pull Request。`master` 不接受直接提交或 Pull Request。
+> `master` 为发布分支，仅由维护者从 `develop` 发起合并；外部贡献者发往 `master` 的 Pull Request 会被直接关闭。贡献代码需推送到个人分支，并以 `develop` 为目标分支发起 Pull Request。
+>
+> Pull Request 提交后自动运行 CI（Linux / Windows / macOS 三平台编译与打包），检查未通过时无法合并。
 
 ## 文档导航
 

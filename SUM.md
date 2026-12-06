@@ -168,3 +168,16 @@ repeatedly.start         # 激活信号文件(临时)
 **触发**：`workflow_dispatch` 手动触发（可选保留 Actions Artifact），或 Release 发布（非 Draft）时自动上传到 Release Assets。
 
 **依赖**：JDK 25、Python 3.12（`dmgbuild` + `Pillow`，仅用于生成 DMG 背景图与布局）。
+
+---
+
+## CI 与 PR 闸门
+
+`.github/workflows/ci.yml`：PR 目标分支为 `develop` 或 `master` 时自动触发（默认 `opened`/`synchronize`/`reopened`）。
+
+- **矩阵**：`ubuntu-latest`（Linux x64）、`windows-latest`（Windows x64）、`macos-15`（Apple Silicon/aarch64），各跑一次 `mvn -B -DskipTests clean package` 并校验 `target/homeworkChecker-<version>-shaded.jar` 非空。
+- **闸门 job**：`build` 矩阵全绿后汇总 job `CI Success` 才通过；`if: always()` 保证矩阵失败时它也给出明确失败，避免 required check 一直挂着。
+- **阻断合并**：依赖仓库分支保护把 `CI Success` 设为 Required status check（工作流文件本身无法禁用 Merge 按钮）。
+- **约束**：不得给该工作流加 `paths` 过滤，否则被跳过的 required check 会永久卡住 PR。
+
+其余 4 个工作流（Windows `.exe`、Debian `.deb`、macOS Intel/Apple `.dmg`）只由 `workflow_dispatch` 或 `release: published` 触发，与 PR 阶段解耦。
