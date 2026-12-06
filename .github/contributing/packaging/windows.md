@@ -2,13 +2,12 @@
 
 [← 本地打包](./README.md) | [贡献者指南](../../CONTRIBUTING.md)
 
-> [!NOTE]
-> 正式 `.exe` 由 [`build-windows-exe.yml`](../../workflows/build-windows-exe.yml)在 `windows-latest` 上自动构建，贡献者无须提供。本页仅用于在本地验证 Windows 打包相关改动。
+> 说明：正式 `.exe` 由 [`build-windows-exe.yml`](../../workflows/build-windows-exe.yml)在 `windows-latest` 上自动构建，贡献者不需要提供。本页仅用于在本地验证 Windows 打包相关改动。
 
 ## 前置条件
 
 - Windows 10 / 11（x64）；
-- JDK 25 **x64**（必须包含 `jpackage`、`jlink`）；
+- JDK 25 **x64**（需包含 `jpackage`、`jlink`）；
 - Maven 3.9.x；
 - Git Bash（Git for Windows 自带）；
 - NSIS（生成 `.exe` 安装程序）；
@@ -53,7 +52,7 @@ Expand-Archive -Path javafx-jmods.zip -DestinationPath . -Force
 Test-Path "javafx-jmods-$jfx\javafx.controls.jmod"
 ```
 
-最后应输出 `True`。`javafx-jmods-*` 目录体积较大，请勿提交到 Git。
+最后应输出 `True`。`javafx-jmods-*` 目录体积较大，无需提交到 Git。
 
 ### 4. 构建 fat jar
 
@@ -99,7 +98,7 @@ jpackage \
 test -f .build/app-image/HomeworkChecker/HomeworkChecker.exe
 ```
 
-此时可直接运行 `.build/app-image/HomeworkChecker/HomeworkChecker.exe` 验证程序是否正常启动。
+此时可运行 `.build/app-image/HomeworkChecker/HomeworkChecker.exe`，验证程序是否正常启动。
 
 ### 6. 准备 NSIS 输入文件
 
@@ -140,14 +139,14 @@ cp "HomeworkChecker-${VERSION}-Setup.exe" "final/HomeworkChecker-${VERSION}-Wind
 ls -lh final
 ```
 
-`final/` 只是本地输出目录，**不要提交**。
+`final/` 为本地输出目录，无需提交。
 
 ## 验证清单
 
 - [ ] `.build/app-image/HomeworkChecker/HomeworkChecker.exe` 能启动应用；
 - [ ] 安装包能完成安装，开始菜单/桌面快捷方式指向 `HomeworkChecker.exe`；
 - [ ] 安装后能正常启动、卸载；
-- [ ] 在虚拟机或测试机中测试，避免污染真实数据（用户数据位于 `%USERPROFILE%\homeworkChecker`）。
+- [ ] 在虚拟机或测试机中测试，避免影响真实数据（用户数据位于 `%USERPROFILE%\homeworkChecker`）。
 
 ## 常见问题
 
@@ -156,7 +155,7 @@ ls -lh final
 | `jpackage: command not found` | JDK 25 未安装或 `%JAVA_HOME%\bin` 未加入 `Path`，重启终端后重试 |
 | `makensis` 不存在 | 未安装 NSIS，或实际路径不是 `C:\Program Files (x86)\NSIS`，以实际路径为准 |
 | 提示找不到 `javafx.controls.jmod` | jmods 未解压到仓库根目录，或版本与 `pom.xml` 不一致 |
-| `jpackage` 报架构不匹配 | 使用了 32 位 JDK 或 ARM 版 JDK，请换用 x64 JDK 25 |
+| `jpackage` 报架构不匹配 | 使用了 32 位 JDK 或 ARM 版 JDK，需使用 x64 JDK 25 |
 | NSIS 编译报错找不到 `InstallFiles` | 第 6 步未执行，或不在仓库根目录执行打包 |
 
 ## 对应工作流

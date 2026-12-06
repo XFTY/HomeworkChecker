@@ -2,8 +2,7 @@
 
 [← 本地打包](./README.md) | [贡献者指南](../../CONTRIBUTING.md)
 
-> [!NOTE]
-> 正式 `.deb` 由 [`publish-master-debian.yml`](../../workflows/publish-master-debian.yml)在 `ubuntu-latest` 上调用仓库根目录的 [`build-deb.sh`](../../../build-deb.sh)自动构建，贡献者无须提供。本页仅用于在本地验证 Linux 打包相关改动。
+> 说明：正式 `.deb` 由 [`publish-master-debian.yml`](../../workflows/publish-master-debian.yml)在 `ubuntu-latest` 上调用仓库根目录的 [`build-deb.sh`](../../../build-deb.sh)自动构建，贡献者不需要提供。本页仅用于在本地验证 Linux 打包相关改动。
 
 ## 前置条件
 
@@ -37,7 +36,7 @@ unzip -q javafx-jmods.zip -d .
 test -f "javafx-jmods-${JFX_VERSION}/javafx.controls.jmod"
 ```
 
-`build-deb.sh` 会自动探测仓库根目录下的 `javafx-jmods-*`；也可以用环境变量 `JAVAFX_JMODS` 指定路径。该目录体积较大，请勿提交到 Git。
+`build-deb.sh` 会自动探测仓库根目录下的 `javafx-jmods-*`；也可以用环境变量 `JAVAFX_JMODS` 指定路径。该目录体积较大，无需提交到 Git。
 
 ### 3. 执行打包脚本
 
@@ -46,7 +45,7 @@ chmod +x build-deb.sh
 ./build-deb.sh
 ```
 
-脚本的内部流程与 CI 完全一致：
+脚本的内部流程与 CI 一致：
 
 1. 读取 `pom.xml` 版本，拆分 `app-version` 与 Debian release；
 2. `mvn -q -Plinux-deb -DskipTests clean package` 生成排除 JavaFX 的 shaded jar；
@@ -94,7 +93,7 @@ sudo apt remove homeworkchecker
 
 `build-deb.sh` 会把 `1.7.0-rc1` 直接交给 jpackage，生成 `1.7.0-rc1`，其排序**高于**正式版 `1.7.0`。CI 在打包后会把 control 中的版本改写为 `1.7.0~rc1-1`（`~` 表示低于正式版）。
 
-本地脚本不含这一步，因此本地产物只适合功能验证；正式发布请以 Actions 产物为准。
+本地脚本不含这一步，因此本地产物适合功能验证；正式产物以 Actions 为准。
 
 ## 常见问题
 
@@ -103,7 +102,7 @@ sudo apt remove homeworkchecker
 | `jpackage: command not found` | JDK 25 未安装或未加入 `PATH` |
 | 提示未找到 JavaFX jmods | 未解压到仓库根目录，或版本与 `pom.xml` 不一致；也可设置 `JAVAFX_JMODS` |
 | `jpackage` 报缺少 `fakeroot` / `dpkg-deb` | 执行第 1 步安装依赖 |
-| jar 中仍包含 JavaFX，脚本报错 | 确认使用了脚本内置的 `-Plinux-deb`，不要手工改用默认 profile |
+| jar 中仍包含 JavaFX，脚本报错 | 确认使用脚本内置的 `-Plinux-deb`，不使用默认 profile |
 | 安装后菜单中没有图标 | 检查 `--linux-menu-group` / `--linux-shortcut` 是否被修改；必要时在虚拟机重装验证 |
 
 ## 对应工作流与脚本

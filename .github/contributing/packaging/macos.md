@@ -2,8 +2,7 @@
 
 [← 本地打包](./README.md) | [贡献者指南](../../CONTRIBUTING.md)
 
-> [!NOTE]
-> 正式 `.dmg` 由 [`publish-master-macos-apple.yml`](../../workflows/publish-master-macos-apple.yml)（Apple Silicon）和 [`publish-master-macos-intel.yml`](../../workflows/publish-master-macos-intel.yml)（Intel）自动构建，贡献者无须提供。本页仅用于在本地验证 macOS 打包相关改动。
+> 说明：正式 `.dmg` 由 [`publish-master-macos-apple.yml`](../../workflows/publish-master-macos-apple.yml)（Apple Silicon）和 [`publish-master-macos-intel.yml`](../../workflows/publish-master-macos-intel.yml)（Intel）自动构建，贡献者不需要提供。本页仅用于在本地验证 macOS 打包相关改动。
 
 ## 前置条件
 
@@ -23,7 +22,7 @@ uname -m    # arm64 = Apple Silicon，x86_64 = Intel
 java -XshowSettings:properties -version 2>&1 | grep 'os.arch'
 ```
 
-两者的架构必须一致。随后设置变量：
+两者的架构应一致。随后设置变量：
 
 ```bash
 case "$(uname -m)" in
@@ -47,7 +46,7 @@ unzip -q javafx-jmods.zip -d .
 test -f "javafx-jmods-${JFX_VERSION}/javafx.controls.jmod"
 ```
 
-`javafx-jmods-*` 目录体积较大，请勿提交到 Git。
+`javafx-jmods-*` 目录体积较大，无需提交到 Git。
 
 ### 3. 构建 fat jar
 
@@ -181,8 +180,8 @@ ls -lh final
 | 现象 | 处理 |
 | --- | --- |
 | `sips: command not found` / `iconutil` 不可用 | 安装 Xcode Command Line Tools：`xcode-select --install` |
-| 打出的包在另一台 Mac 上无法运行 | 架构不匹配：Apple Silicon 与 Intel 必须分别打包 |
-| 提示应用「已损坏」 | 确认已执行第 6 步 ad-hoc 签名；本地测试可对自建产物执行 `xattr -dr com.apple.quarantine <App路径>`（不要用于分发） |
+| 打出的包在另一台 Mac 上无法运行 | 架构不匹配：Apple Silicon 与 Intel 需分别打包 |
+| 提示应用「已损坏」 | 确认已执行第 6 步 ad-hoc 签名；本地测试可对自建产物执行 `xattr -dr com.apple.quarantine <App路径>`（不用于分发） |
 | `dmgbuild` 安装失败 | 确认 Python 3.12 可用，并在虚拟环境中安装 `dmgbuild==2.0.0` |
 | 提示找不到 `javafx.controls.jmod` | jmods 平台标识或版本与 `pom.xml` 不一致 |
 
