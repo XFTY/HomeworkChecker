@@ -1,78 +1,117 @@
-/* 现代化扁平风格的ChoiceBox样式，适配浅色主题 */
+/*
+ * 深色主题扁平化 ChoiceBox 样式
+ * 使用场景：设置-字体 的作业区域字体选择框、首次启动向导的字体选择框。
+ * 配色与 darkness 主题保持一致：页面底色 #1e1e1e、顶栏 #323232、强调色 #5a9cf0。
+ * 设计要点：纯色块、无渐变无阴影、统一 6px 圆角、细描边，仅用描边与底色变化表达状态。
+ */
+
+/* 收起状态：比页面底色略亮一级，形成层次而不使用阴影 */
 .choice-box {
-    /* 基础样式 */
-    -fx-background-color: #f5f5dc; /* 米白色 */
-    -fx-text-fill: #333333 !important; /* 深灰色文字 */
-    -fx-fill: #333333 !important;
-    -fx-font-family: "Segoe UI", sans-serif;
-    -fx-font-size: 12px;
-    
-    /* 边框设置 */
-    -fx-border-width: 1px;
-    -fx-border-color: #cccccc;
+    -fx-background-color: #2a2a2a;
+    -fx-background-insets: 0;
     -fx-background-radius: 6px;
+    -fx-border-color: #3e3e3e;
+    -fx-border-width: 1px;
     -fx-border-radius: 6px;
-    
-    /* 内边距 - 更窄更长 */
-    -fx-padding: 2px 6px;
-    -fx-pref-width: 180px; /* 根据规范调整宽度 */
-    -fx-pref-height: 24px;
+    -fx-padding: 4px 8px;
+    -fx-font-size: 13px;
+    /* 关闭默认的焦点发光，避免出现圆角以外的蓝色光晕，保持扁平观感 */
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
 }
 
-/* ChoiceBox下拉箭头区域 */
+/* 悬停：底色与描边各提亮一档 */
+.choice-box:hover {
+    -fx-background-color: #333333;
+    -fx-border-color: #4a4a4a;
+}
+
+/* 展开中：用强调色描边提示当前处于展开状态 */
+.choice-box:showing {
+    -fx-background-color: #333333;
+    -fx-border-color: #5a9cf0;
+}
+
+/* 选中项文字（ChoiceBox 的内容由内部 Label 渲染，需单独指定颜色） */
+.choice-box .label {
+    -fx-text-fill: #e8e8e8;
+    -fx-font-size: 13px;
+}
+
+/* 下拉箭头所在按钮：透明、无边框，悬停时不改底色以保持扁平 */
 .choice-box .open-button {
     -fx-background-color: transparent;
-    -fx-border-width: 0;
+    -fx-background-insets: 0;
+    -fx-padding: 0 4px 0 6px;
 }
 
-/* ChoiceBox下拉箭头图标 */
+.choice-box .open-button:hover {
+    -fx-background-color: transparent;
+}
+
+/* 箭头图标：浅灰三角，与正文文字区分层级 */
 .choice-box .arrow {
-    -fx-background-color: #333333; /* 深灰色箭头 */
+    -fx-background-color: #9a9a9a;
     -fx-shape: "M 0 0 L 4 4 L 8 0 Z";
+    -fx-padding: 2px 4px 2px 4px;
 }
 
-/* 下拉列表样式 */
-.choice-box .context-menu {
-    -fx-background-color: #f5f5dc; /* 米白色背景 */
-    -fx-border-color: #cccccc;
-    -fx-text-fill: #333333 !important; /* 深灰色文字 */
-    -fx-fill: #333333 !important;
+/* 下拉弹层容器 */
+.choice-box .context-menu,
+.choice-box-popup-menu,
+.context-menu {
+    -fx-background-color: #2a2a2a;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px;
+    -fx-border-color: #3e3e3e;
     -fx-border-width: 1px;
     -fx-border-radius: 6px;
+    -fx-padding: 4px;
+    /* 去掉默认投影，保持与页面一致的扁平观感 */
+    -fx-effect: null;
 }
 
-/* 下拉列表项样式 */
-.choice-box .menu-item {
-    -fx-background-color: #f5f5dc; /* 米白色背景 */
-    -fx-text-fill: #333333 !important; /* 深灰色文字 */
-    -fx-fill: #333333 !important;
-    -fx-padding: 2px 6px;
+/* 下拉项：透明底 + 圆角，靠悬停底色区分 */
+.choice-box .menu-item,
+.context-menu .menu-item {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4px;
+    -fx-padding: 6px 10px;
 }
 
-/* 下拉列表项悬停状态 */
-.choice-box .menu-item:hover {
-    -fx-background-color: #e6e6b8; /* 浅米色悬停效果 */
+/* 下拉项文字 */
+.choice-box .menu-item .label,
+.context-menu .menu-item .label {
+    -fx-text-fill: #dcdcdc;
+    -fx-font-size: 13px;
 }
 
-/* 下拉列表项选中状态 */
-.choice-box .menu-item:focused {
-    -fx-background-color: #d0ddf0; /* 淡蓝色选中效果 */
+/* 下拉项悬停/键盘聚焦：深灰底，文字提亮 */
+.choice-box .menu-item:focused,
+.choice-box .menu-item:hover,
+.context-menu .menu-item:focused {
+    -fx-background-color: #3e3e3e;
 }
 
-/* 焦点状态 */
-.choice-box:focused {
-    -fx-border-color: #5a9cf0;
-    -fx-border-width: 1px;
+.choice-box .menu-item:focused .label,
+.choice-box .menu-item:hover .label,
+.context-menu .menu-item:focused .label {
+    -fx-text-fill: #ffffff;
 }
 
-/* 禁用状态 */
+/* 下拉项按下 */
+.choice-box .menu-item:pressed {
+    -fx-background-color: #474747;
+}
+
+/* 禁用状态：整体降透明度，描边与文字同步变暗 */
 .choice-box:disabled {
-    -fx-opacity: 0.7;
-    -fx-border-color: #dddddd;
-    -fx-text-fill: #666666; /* 灰色禁用文字 */
+    -fx-opacity: 0.5;
+    -fx-background-color: #262626;
+    -fx-border-color: #333333;
 }
 
-/* 箭头按钮悬停状态 */
-.choice-box .open-button:hover {
-    -fx-background-color: #e6e6b8; /* 浅米色悬停效果 */
+.choice-box:disabled .label {
+    -fx-text-fill: #7a7a7a;
 }
