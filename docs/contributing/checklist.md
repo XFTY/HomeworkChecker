@@ -2,7 +2,7 @@
 
 [← 返回贡献者指南](../../CONTRIBUTING.md)
 
-发起 Pull Request 前，可逐项确认：
+发起 Pull Request 前，可逐项确认。以下项目同时以勾选项的形式出现在 PR 描述模板中（`.github/pull_request_template.md`），在网页上发起 PR 时直接在描述里勾选即可，无需另行填写。
 
 - [ ] 分支从最新的 `develop` 切出，PR 的 base 分支是 `develop`
 - [ ] 没有向 `master` 提交或推送任何内容
