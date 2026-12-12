@@ -125,7 +125,7 @@
             </HBox>
             <HBox alignment="CENTER" layoutY="99.0" prefHeight="34.0" prefWidth="200.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
                <children>
-                  <DatePicker fx:id="datePicker" prefHeight="23.0" prefWidth="282.0" />
+                  <DatePicker fx:id="datePicker" prefHeight="28.0" prefWidth="282.0" stylesheets="@../theme/darkness/datepicker.css" />
                </children>
             </HBox>
          </children>

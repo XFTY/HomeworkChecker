@@ -1,139 +1,220 @@
-/* 现代化扁平风格的DatePicker样式，适配深色主题 */
+/*
+ * 深色主题扁平化 DatePicker 样式
+ * 使用场景：查看历史作业 的日期选择框。
+ * 配色与 darkness 主题一致：页面底色 #1e1e1e、控件 #2a2a2a、描边 #3e3e3e、强调色 #5a9cf0。
+ * 设计要点：纯色块、无渐变无阴影、6px 圆角；状态只用底色与描边表达；
+ * 选择器均使用 JavaFX 真实的样式类（.date-picker / .date-picker-popup / .day-cell 等）。
+ */
+
+/* ==================== 输入框本体 ==================== */
+
+/* 外框：与设置页的输入类控件保持同一套底色、描边和圆角 */
 .date-picker {
-    /* 基础样式 */
-    -fx-background-color: #2d2d2d;
-    -fx-text-fill: #ffffff;
-    -fx-font-family: "Segoe UI", sans-serif;
-    -fx-font-size: 12px;
-    
-    /* 边框设置 */
-    -fx-border-width: 1px;
-    -fx-border-color: #3e3e3e;
+    -fx-background-color: #2a2a2a;
+    -fx-background-insets: 0;
     -fx-background-radius: 6px;
+    -fx-border-color: #3e3e3e;
+    -fx-border-width: 1px;
     -fx-border-radius: 6px;
-    
-    /* 内边距 */
-    -fx-padding: 2px 6px;
-    -fx-pref-height: 24px;
-}
-
-/* DatePicker文本输入区域 */
-.date-picker .text-field {
-    -fx-background-color: transparent;
-    -fx-text-fill: #ffffff;
-    -fx-border-width: 0;
     -fx-padding: 0;
+    -fx-font-size: 13px;
+    /* 关闭默认焦点发光，避免出现圆角以外的蓝色光晕 */
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
 }
 
-/* DatePicker下拉箭头按钮 */
-.date-picker .arrow-button {
-    -fx-background-color: transparent;
-    -fx-border-width: 0;
+/* 悬停：底色与描边各提亮一档 */
+.date-picker:hover {
+    -fx-background-color: #333333;
+    -fx-border-color: #4a4a4a;
 }
 
-/* DatePicker下拉箭头图标 */
-.date-picker .arrow-button .arrow {
-    -fx-background-color: #ffffff;
-    -fx-shape: "M 0 0 L 4 4 L 8 0 Z";
-}
-
-/* 下拉日历面板样式 */
-.date-picker .popup > * {
-    -fx-background-color: #2d2d2d;
-    -fx-border-color: #3e3e3e;
-    -fx-border-width: 1px;
-    -fx-border-radius: 6px;
-}
-
-/* 日历标题栏 */
-.date-picker .month-year-pane {
-    -fx-background-color: #3a3a3a;
-    -fx-border-width: 0 0 1px 0;
-    -fx-border-color: #3e3e3e;
-}
-
-/* 月份标签 */
-.date-picker .month-year-pane .label {
-    -fx-text-fill: #ffffff;
-    -fx-font-weight: bold;
-}
-
-/* 导航按钮（上一个月/下一个月） */
-.date-picker .previous-month,
-.date-picker .next-month {
-    -fx-background-color: transparent;
-    -fx-border-width: 0;
-}
-
-/* 导航按钮悬停状态 */
-.date-picker .previous-month:hover,
-.date-picker .next-month:hover {
-    -fx-background-color: #3e3e3e;
-}
-
-/* 导航按钮图标 */
-.date-picker .previous-month > .left-arrow,
-.date-picker .next-month > .right-arrow {
-    -fx-background-color: #ffffff;
-    -fx-border-width: 0;
-}
-
-/* 星期栏 */
-.date-picker .day-name-cell {
-    -fx-background-color: #3a3a3a;
-    -fx-border-width: 0;
-    -fx-text-fill: #cccccc;
-    -fx-font-weight: bold;
-    -fx-alignment: center;
-}
-
-/* 日期单元格 */
-.date-picker .cell {
-    -fx-background-color: transparent;
-    -fx-border-width: 0;
-    -fx-text-fill: #ffffff;
-    -fx-alignment: center;
-}
-
-/* 日期单元格悬停状态 */
-.date-picker .cell:hover {
-    -fx-background-color: #3e3e3e;
-}
-
-/* 当前选中日期 */
-.date-picker .cell:selected {
-    -fx-background-color: #5a9cf0;
-    -fx-text-fill: #ffffff;
-    -fx-font-weight: bold;
-}
-
-/* 当前日期（今天） */
-.date-picker .today {
-    -fx-background-color: #4a4a4a;
-    -fx-border-width: 1px;
+/* 聚焦：改用强调色描边，替代 JavaFX 默认的外发光 */
+.date-picker:focused {
+    -fx-background-color: #333333;
     -fx-border-color: #5a9cf0;
 }
 
-/* 不属于当前月份的日期 */
-.date-picker .other-month {
+/* 日期输入区：去掉默认的渐变与内阴影，做成透明层，露出外框底色 */
+.date-picker > .text-field {
     -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px 0 0 6px;
+    -fx-text-fill: #e8e8e8;
+    -fx-highlight-fill: #5a9cf0;
+    -fx-highlight-text-fill: #ffffff;
+    -fx-prompt-text-fill: #8a8a8a;
+    -fx-padding: 3px 6px;
+    -fx-font-size: 13px;
+}
+
+/* 聚焦态的输入区同样保持透明（覆盖 modena 的三层浅色背景） */
+.date-picker:focused > .text-field,
+.date-picker > .text-field:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px 0 0 6px;
+}
+
+/* 右侧日历按钮：透明，悬停时给一层浅高亮 */
+.date-picker > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0 6px 6px 0;
+    -fx-padding: 0 8px 0 6px;
+}
+
+.date-picker > .arrow-button:hover {
+    -fx-background-color: #3e3e3e;
+}
+
+.date-picker:focused > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0 6px 6px 0;
+}
+
+/* 日历图标：单色浅灰，去掉 modena 的双层高光 */
+.date-picker > .arrow-button > .arrow {
+    -fx-background-color: #9a9a9a;
+    -fx-background-insets: 0;
+}
+
+/* 禁用状态 */
+.date-picker:disabled {
+    -fx-opacity: 0.5;
+    -fx-background-color: #262626;
+    -fx-border-color: #333333;
+}
+
+.date-picker:disabled > .text-field {
     -fx-text-fill: #7a7a7a;
 }
 
-/* 禁用状态的日期 */
-.date-picker .cell:disabled {
-    -fx-opacity: 0.5;
-    -fx-text-fill: #5a5a5a;
-}
+/* ==================== 下拉日历弹层 ==================== */
 
-/* 焦点状态 */
-.date-picker:focused {
-    -fx-border-color: #5a9cf0;
+/* 弹层容器：深色底 + 细描边 + 圆角，去掉默认投影 */
+.date-picker-popup {
+    -fx-background-color: #2a2a2a;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8px;
+    -fx-border-color: #3e3e3e;
     -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-padding: 0;
+    -fx-effect: null;
 }
 
-/* 箭头按钮悬停状态 */
-.date-picker .arrow-button:hover {
+/* 顶部「年月 + 左右翻页」栏：比弹层底色亮一级，作为标题区 */
+.date-picker-popup > .month-year-pane {
+    -fx-background-color: #323232;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8px 8px 0 0;
+    -fx-padding: 6px 8px 6px 8px;
+}
+
+/* 年月文字 */
+.date-picker-popup > * > .spinner > .label {
+    -fx-text-fill: #e8e8e8;
+    -fx-font-weight: bold;
+}
+
+/* 月份副标题（部分语言包使用） */
+.date-picker-popup > .month-year-pane > .secondary-label {
+    -fx-text-fill: #9a9a9a;
+    -fx-padding: 2px 0 0 0;
+}
+
+/* 左右翻页按钮：透明底，悬停浅高亮 */
+.date-picker-popup > * > .spinner > .button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4px;
+}
+
+.date-picker-popup > * > .spinner > .button:hover {
     -fx-background-color: #3e3e3e;
-    -fx-background-radius: 0 6px 6px 0;
+}
+
+.date-picker-popup > * > .spinner > .button:focused {
+    -fx-background-color: #3e3e3e;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4px;
+}
+
+/* 翻页箭头：单色浅灰 */
+.date-picker-popup > * > .spinner > .button > .left-arrow,
+.date-picker-popup > * > .spinner > .button > .right-arrow {
+    -fx-background-color: #9a9a9a;
+    -fx-background-insets: 0;
+    -fx-effect: null;
+}
+
+/* 日期网格：透明底，不放网格线；横向不留内边距，否则会撑宽内容导致最右列被弹层裁掉 */
+.date-picker-popup > .calendar-grid {
+    -fx-background-color: transparent;
+    -fx-padding: 4px 0 4px 0;
+}
+
+/* 星期表头：字号略小于日期，避免「周一/周日」这类双字表头超出列宽被弹层裁切 */
+.date-picker-popup > * > .day-name-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #9a9a9a;
+    -fx-font-size: 11px;
+    -fx-padding: 2px 0 4px 0;
+}
+
+/* 日期单元格：透明底 + 小圆角，靠悬停/选中底色区分状态 */
+.date-picker-popup > * > .day-cell {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4px;
+    -fx-border-width: 0;
+    -fx-text-fill: #e0e0e0;
+    -fx-padding: 4px 6px;
+}
+
+/* 悬停与键盘焦点 */
+.date-picker-popup > * > .day-cell:hover,
+.date-picker-popup > * > .day-cell:focused,
+.date-picker-popup > * > .previous-month:hover,
+.date-picker-popup > * > .next-month:hover {
+    -fx-background-color: #3e3e3e;
+}
+
+/* 相邻月份的日期：压暗文字，弱化存在感 */
+.date-picker-popup > * > .previous-month,
+.date-picker-popup > * > .next-month {
+    -fx-background-color: transparent;
+    -fx-text-fill: #6a6a6a;
+}
+
+/* 今天：用淡淡的强调色底标记（不用描边，描边会撑高单元格，导致该列比其他列高） */
+.date-picker-popup > * > .today {
+    -fx-background-color: #334152;
+    -fx-border-width: 0;
+    -fx-text-fill: #ffffff;
+}
+
+/* 选中日期：强调色实底 + 白字（不加粗，避免该行行高被撑高） */
+.date-picker-popup > * > .selected,
+.date-picker-popup > * > .selected:focused,
+.date-picker-popup > * > .today.selected,
+.date-picker-popup > * > .today.selected:focused {
+    -fx-background-color: #5a9cf0;
+    -fx-border-width: 0;
+    -fx-text-fill: #ffffff;
+}
+
+/* 选中/悬停时，单元格内的次要文字（如农历、周序号）同样转白 */
+.date-picker-popup > * > .selected > .secondary-text,
+.date-picker-popup > * > .day-cell:hover > .secondary-text {
+    -fx-fill: #ffffff;
+}
+
+/* 周序号列 */
+.date-picker-popup > * > .week-number-cell {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-text-fill: #9a9a9a;
 }
