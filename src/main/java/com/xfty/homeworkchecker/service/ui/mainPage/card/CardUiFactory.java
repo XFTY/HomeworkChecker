@@ -80,9 +80,9 @@ public final class CardUiFactory {
      */
     public static ImageView buildSeverityIcon(CardItem.Severity severity, double size) {
         String iconPath = switch (severity) {
-            case WARNING -> "icon/card/警告.png";
-            case CRITICAL -> "icon/card/严重.png";
-            default -> "icon/card/提示.png";
+            case WARNING -> "icon/darkness/card/警告.png";
+            case CRITICAL -> "icon/darkness/card/严重.png";
+            default -> "icon/darkness/card/提示.png";
         };
         return buildIcon(iconPath, size);
     }

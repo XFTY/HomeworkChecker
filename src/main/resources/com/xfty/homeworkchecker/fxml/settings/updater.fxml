@@ -17,7 +17,7 @@
          <children>
             <ImageView fitHeight="33.0" fitWidth="35.0" layoutY="18.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../../icon/检测更新.png" />
+                  <Image url="@../../icon/darkness/检测更新.png" />
                </image>
             </ImageView>
             <Label fx:id="updaterTitle" layoutX="40.0" layoutY="17.0" text="" textFill="WHITE">

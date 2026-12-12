@@ -47,7 +47,7 @@ public class LockService {
     public void lock() {
         logger.info("Locking module");
         editMain.setEditable(false);
-        lockStatusImageView.setImage(new Image(Objects.requireNonNull(Entry.class.getResourceAsStream("icon/lock/lock.png"))));
+        lockStatusImageView.setImage(new Image(Objects.requireNonNull(Entry.class.getResourceAsStream("icon/darkness/lock/lock.png"))));
         lockStatusLabel.setText(Idf.userLanguageBundle.getString("main.locked"));
         logger.info("Module locked");
 
@@ -69,7 +69,7 @@ public class LockService {
         logger.info("Unlocking module");
         editMain.setEditable(true);
         editMain.requestFocus();
-        lockStatusImageView.setImage(new Image(Objects.requireNonNull(Entry.class.getResourceAsStream("icon/lock/unlock.png"))));
+        lockStatusImageView.setImage(new Image(Objects.requireNonNull(Entry.class.getResourceAsStream("icon/darkness/lock/unlock.png"))));
         lockStatusLabel.setText(Idf.userLanguageBundle.getString("main.unlocked"));
         logger.info("Module unlocked and focus requested");
 

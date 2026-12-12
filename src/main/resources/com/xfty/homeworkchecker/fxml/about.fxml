@@ -37,7 +37,7 @@
                <graphic>
                   <ImageView fitHeight="20.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../icon/右上角箭头.png" />
+                        <Image url="@../icon/darkness/右上角箭头.png" />
                      </image>
                   </ImageView>
                </graphic>
@@ -60,7 +60,7 @@
                <graphic>
                   <ImageView fitHeight="20.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../icon/右上角箭头.png" />
+                        <Image url="@../icon/darkness/右上角箭头.png" />
                      </image>
                   </ImageView>
                </graphic>

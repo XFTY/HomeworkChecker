@@ -11,7 +11,7 @@
          <children>
             <ImageView fitHeight="87.0" fitWidth="84.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../icon/网络.png" />
+                  <Image url="@../icon/darkness/网络.png" />
                </image>
             </ImageView>
          </children>

@@ -26,7 +26,7 @@
                             <graphic>
                                <ImageView fitHeight="15.0" fitWidth="13.0" pickOnBounds="true" preserveRatio="true">
                                   <image>
-                                     <Image url="@../icon/card/提示.png" />
+                                     <Image url="@../icon/darkness/card/提示.png" />
                                   </image>
                                </ImageView>
                             </graphic>
@@ -35,7 +35,7 @@
                            <graphic>
                               <ImageView fitHeight="15.0" fitWidth="13.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../icon/截屏.png" />
+                                    <Image url="@../icon/darkness/截屏.png" />
                                  </image>
                               </ImageView>
                            </graphic>
@@ -44,7 +44,7 @@
                            <graphic>
                               <ImageView fitHeight="15.0" fitWidth="13.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../icon/历史.png" />
+                                    <Image url="@../icon/darkness/历史.png" />
                                  </image>
                               </ImageView>
                            </graphic></Button>
@@ -52,7 +52,7 @@
                            <graphic>
                               <ImageView fitHeight="15.0" fitWidth="13.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../icon/设置.png" />
+                                    <Image url="@../icon/darkness/设置.png" />
                                  </image>
                               </ImageView>
                             </graphic></Button>
@@ -85,7 +85,7 @@
                                     <VBox alignment="CENTER" spacing="10">
                                        <ImageView fitHeight="48.0" fitWidth="48.0" opacity="0.4" pickOnBounds="true" preserveRatio="true">
                                           <image>
-                                             <Image url="@../icon/card/提示.png" />
+                                             <Image url="@../icon/darkness/card/提示.png" />
                                           </image>
                                        </ImageView>
                                        <Label fx:id="emptyHintLabel" styleClass="empty-placeholder-label" />
@@ -104,7 +104,7 @@
                         <AnchorPane prefHeight="46.0" prefWidth="2.0" />
                         <ImageView fx:id="lockStatusImageView" fitHeight="31.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../icon/lock/lock.png" />
+                              <Image url="@../icon/darkness/lock/lock.png" />
                            </image>
                         </ImageView>
                         <Label fx:id="lockStatusLabel" prefHeight="20.0" prefWidth="570.0" text="%main.locked" textFill="WHITE">

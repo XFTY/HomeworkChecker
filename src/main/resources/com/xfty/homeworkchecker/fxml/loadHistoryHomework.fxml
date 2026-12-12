@@ -43,7 +43,7 @@
                      <graphic>
                         <ImageView fx:id="lastweekIv" fitHeight="15.0" fitWidth="10.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../icon/light/red.png" />
+                              <Image url="@../icon/darkness/red.png" />
                            </image>
                         </ImageView>
                      </graphic>
@@ -56,7 +56,7 @@
                      <graphic>
                         <ImageView fx:id="monIv" fitHeight="15.0" fitWidth="10.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../icon/light/red.png" />
+                              <Image url="@../icon/darkness/red.png" />
                            </image>
                         </ImageView>
                      </graphic>
@@ -65,7 +65,7 @@
                      <graphic>
                         <ImageView fx:id="tusIv" fitHeight="15.0" fitWidth="10.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../icon/light/red.png" />
+                              <Image url="@../icon/darkness/red.png" />
                            </image>
                         </ImageView>
                      </graphic>
@@ -74,7 +74,7 @@
                      <graphic>
                         <ImageView fx:id="wedIv" fitHeight="15.0" fitWidth="10.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../icon/light/red.png" />
+                              <Image url="@../icon/darkness/red.png" />
                            </image>
                         </ImageView>
                      </graphic>
@@ -83,7 +83,7 @@
                      <graphic>
                         <ImageView fx:id="thuIv" fitHeight="15.0" fitWidth="10.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../icon/light/red.png" />
+                              <Image url="@../icon/darkness/red.png" />
                            </image>
                         </ImageView>
                      </graphic>
@@ -92,7 +92,7 @@
                      <graphic>
                         <ImageView fx:id="firIv" fitHeight="15.0" fitWidth="10.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../icon/light/red.png" />
+                              <Image url="@../icon/darkness/red.png" />
                            </image>
                         </ImageView>
                      </graphic>

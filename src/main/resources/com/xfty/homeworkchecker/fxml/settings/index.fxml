@@ -69,7 +69,7 @@
                            <children>
                               <ImageView fitHeight="28.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../../icon/字体.png" />
+                                    <Image url="@../../icon/darkness/字体.png" />
                                  </image>
                               </ImageView>
                               <Label prefHeight="20.0" prefWidth="207.0" text="%settings.index.font" textFill="WHITE">
@@ -86,7 +86,7 @@
                            <children>
                               <ImageView fitHeight="28.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../../icon/进入.png" />
+                                    <Image url="@../../icon/darkness/进入.png" />
                                  </image>
                                  <HBox.margin>
                                     <Insets right="10.0" />
@@ -105,7 +105,7 @@
                            <children>
                               <ImageView fitHeight="28.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../../icon/操作-翻译.png" />
+                                    <Image url="@../../icon/darkness/操作-翻译.png" />
                                  </image>
                               </ImageView>
                               <Label prefHeight="20.0" prefWidth="207.0" text="%settings.index.language" textFill="WHITE">
@@ -122,7 +122,7 @@
                            <children>
                               <ImageView fitHeight="28.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../../icon/进入.png" />
+                                    <Image url="@../../icon/darkness/进入.png" />
                                  </image>
                                  <HBox.margin>
                                     <Insets right="10.0" />
@@ -141,7 +141,7 @@
                            <children>
                               <ImageView fitHeight="28.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../../icon/历史.png" />
+                                    <Image url="@../../icon/darkness/历史.png" />
                                  </image>
                               </ImageView>
                               <Label prefHeight="20.0" prefWidth="207.0" text="%settings.index.initialContent" textFill="WHITE">
@@ -158,7 +158,7 @@
                            <children>
                               <ImageView fitHeight="28.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../../icon/进入.png" />
+                                    <Image url="@../../icon/darkness/进入.png" />
                                  </image>
                                  <HBox.margin>
                                     <Insets right="10.0" />
@@ -177,7 +177,7 @@
                            <children>
                               <ImageView fitHeight="28.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../../icon/数据.png" />
+                                    <Image url="@../../icon/darkness/数据.png" />
                                  </image>
                               </ImageView>
                               <Label prefHeight="20.0" prefWidth="207.0" text="%settings.index.databaseEditor" textFill="WHITE">
@@ -194,7 +194,7 @@
                            <children>
                               <ImageView fitHeight="28.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../../icon/进入.png" />
+                                    <Image url="@../../icon/darkness/进入.png" />
                                  </image>
                                  <HBox.margin>
                                     <Insets right="10.0" />
@@ -213,7 +213,7 @@
                            <children>
                               <ImageView fitHeight="28.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../../icon/检测更新.png" />
+                                    <Image url="@../../icon/darkness/检测更新.png" />
                                  </image>
                               </ImageView>
                               <Label prefHeight="20.0" prefWidth="207.0" text="%settings.index.updater" textFill="WHITE">
@@ -230,7 +230,7 @@
                            <children>
                               <ImageView fitHeight="28.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../../icon/进入.png" />
+                                    <Image url="@../../icon/darkness/进入.png" />
                                  </image>
                                  <HBox.margin>
                                     <Insets right="10.0" />
@@ -249,7 +249,7 @@
                            <children>
                               <ImageView fitHeight="28.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../../icon/重置.png" />
+                                    <Image url="@../../icon/darkness/重置.png" />
                                  </image>
                               </ImageView>
                               <Label prefHeight="20.0" prefWidth="207.0" text="%settings.index.reset" textFill="WHITE">
@@ -266,7 +266,7 @@
                            <children>
                               <ImageView fitHeight="28.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../../icon/进入.png" />
+                                    <Image url="@../../icon/darkness/进入.png" />
                                  </image>
                                  <HBox.margin>
                                     <Insets right="10.0" />
@@ -285,7 +285,7 @@
                             <children>
                                <ImageView fitHeight="28.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                                   <image>
-                                     <Image url="@../../icon/关于.png" />
+                                     <Image url="@../../icon/darkness/关于.png" />
                                   </image>
                                </ImageView>
                                <Label prefHeight="20.0" prefWidth="207.0" text="%settings.index.about" textFill="WHITE">
@@ -302,7 +302,7 @@
                             <children>
                                <ImageView fitHeight="28.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                                   <image>
-                                     <Image url="@../../icon/进入.png" />
+                                     <Image url="@../../icon/darkness/进入.png" />
                                   </image>
                                   <HBox.margin>
                                      <Insets right="10.0" />
@@ -321,7 +321,7 @@
                            <children>
                               <ImageView fitHeight="28.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../../icon/云.png" />
+                                    <Image url="@../../icon/darkness/云.png" />
                                  </image>
                               </ImageView>
                               <Label prefHeight="20.0" prefWidth="207.0" text="云同步服务" textFill="WHITE">
@@ -338,7 +338,7 @@
                            <children>
                               <ImageView fitHeight="28.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../../icon/进入.png" />
+                                    <Image url="@../../icon/darkness/进入.png" />
                                  </image>
                                  <HBox.margin>
                                     <Insets right="10.0" />

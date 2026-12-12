@@ -22,7 +22,7 @@
          <children>
             <ImageView fitHeight="64.0" fitWidth="64.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../icon/card/严重.png" />
+                  <Image url="@../icon/darkness/card/严重.png" />
                </image>
             </ImageView>
             <Label text="%fatalError.title" textFill="#e53935">

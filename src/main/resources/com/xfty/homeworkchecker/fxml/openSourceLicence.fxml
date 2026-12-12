@@ -12,7 +12,7 @@
             <children>
                 <ImageView fitHeight="41.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
                     <image>
-                        <Image url="@../icon/右上角箭头.png" />
+                        <Image url="@../icon/darkness/右上角箭头.png" />
                     </image>
                 </ImageView>
                 <Label text="%opensource.title" textFill="WHITE">
