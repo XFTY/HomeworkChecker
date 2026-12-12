@@ -181,3 +181,5 @@ repeatedly.start         # 激活信号文件(临时)
 - **约束**：不得给该工作流加 `paths` 过滤，否则被跳过的 required check 会永久卡住 PR。
 
 其余 4 个工作流（Windows `.exe`、Debian `.deb`、macOS Intel/Apple `.dmg`）只由 `workflow_dispatch` 或 `release: published` 触发，与 PR 阶段解耦。
+
+PR 描述模板为 `.github/pull_request_template.md`，新建 PR 时自动套用；其勾选项与 `docs/contributing/checklist.md` 对应，改动清单时两处同步。
