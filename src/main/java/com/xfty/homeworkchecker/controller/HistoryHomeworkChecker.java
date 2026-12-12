@@ -207,7 +207,7 @@ public class HistoryHomeworkChecker implements Initializable {
         timeRow.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
         timeRow.getStyleClass().add("card-timestamp-row");
 
-        ImageView timeIcon = buildIcon("icon/card/时间.png", cardFontSize * 0.8);
+        ImageView timeIcon = buildIcon("icon/darkness/card/时间.png", cardFontSize * 0.8);
         timeRow.getChildren().addAll(timeIcon, timeLabel);
 
         if (item.isPersistent()) {
@@ -285,9 +285,9 @@ public class HistoryHomeworkChecker implements Initializable {
      */
     private ImageView buildSeverityIcon(CardItem.Severity severity, double size) {
         String iconPath = switch (severity) {
-            case WARNING -> "icon/card/警告.png";
-            case CRITICAL -> "icon/card/严重.png";
-            default -> "icon/card/提示.png";
+            case WARNING -> "icon/darkness/card/警告.png";
+            case CRITICAL -> "icon/darkness/card/严重.png";
+            default -> "icon/darkness/card/提示.png";
         };
         return buildIcon(iconPath, size);
     }

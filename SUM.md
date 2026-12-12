@@ -22,6 +22,7 @@ JavaFX 25.0.1（controls/fxml/web）、FastJSON 2.0.47、OkHttp 4.12.0、CommonM
 
 - **Model**：`Idf`（全局状态池，静态变量共享配置/语言包/缓存）
 - **View**：24 FXML + 39 主题 CSS（darkness 默认）
+- **图标资源**：`resources/com/xfty/homeworkchecker/icon/` 下按主题分两套完整图标集——`darkness/`（白色线性图标）与 `light/`（黑色线性图标），两者文件名与子目录结构一一对应；彩色图标（`网络.png`、`card/删除.png`、`red.png`、`green.png`）两套共用且内容相同。`logo.png`、`logo-classic.png`、`background/` 不随主题变化，留在 `icon/` 根目录
 - **Controller**：`controller/` 处理 FXML 事件与 UI 状态
 - **Service**：`service/` 封装业务逻辑，`service/ui/` 按模块分子包
 

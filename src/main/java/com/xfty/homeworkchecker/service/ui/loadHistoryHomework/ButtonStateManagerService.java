@@ -29,9 +29,9 @@ public class ButtonStateManagerService {
         try {
             // Use URL instead of InputStream for better error handling
             greenImage = new Image(Objects.requireNonNull(
-                com.xfty.homeworkchecker.Entry.class.getResource("/com/xfty/homeworkchecker/icon/light/green.png")).toExternalForm());
+                com.xfty.homeworkchecker.Entry.class.getResource("/com/xfty/homeworkchecker/icon/darkness/green.png")).toExternalForm());
             redImage = new Image(Objects.requireNonNull(
-                com.xfty.homeworkchecker.Entry.class.getResource("/com/xfty/homeworkchecker/icon/light/red.png")).toExternalForm());
+                com.xfty.homeworkchecker.Entry.class.getResource("/com/xfty/homeworkchecker/icon/darkness/red.png")).toExternalForm());
             logger.debug("Button images loaded successfully");
         } catch (NullPointerException e) {
             logger.error("Failed to load button images. Check if image files exist in resources", e);
