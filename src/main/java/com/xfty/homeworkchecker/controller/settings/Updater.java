@@ -178,7 +178,7 @@ public class Updater {
                 disableSettingsCloseButton(false);
                 updaterCheckUpdate.setDisable(false);
                 
-                // 运行下载的.msi文件并退出程序
+                // 运行下载的安装包（Windows 上为 .exe 或 .msi）并退出程序
                 updaterService.runInstallerAndExit(installerFile);
             }
             
