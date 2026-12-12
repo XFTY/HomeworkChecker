@@ -19,14 +19,15 @@ import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.security.cert.X509Certificate;
 import java.util.List;
+import java.util.Locale;
 import java.util.ResourceBundle;
 import java.util.concurrent.TimeUnit;
 
 /**
  * UpdaterService — 更新业务服务
  * <p>
- * 负责完整的更新流程：GitHub API 版本检查、OkHttp 下载 .msi 安装包、
- * 下载进度/剩余时间计算、msiexec 安装并退出应用。
+ * 负责完整的更新流程：GitHub API 版本检查、OkHttp 下载 Windows 安装包
+ * （新版为 .exe，旧版为 .msi）、下载进度/剩余时间计算、启动安装程序并退出应用。
  * </p>
  */
 public class UpdaterService {
@@ -158,12 +159,12 @@ public class UpdaterService {
             // 有新版本可用
             logger.info("New version available: {}", latestVersion);
             
-            // 保存下载链接（查找包含"win"的.msi文件）
+            // 保存下载链接（按发布命名规则查找 Windows 平台的安装包）
             List<String> urls = httpClient.getDownloadUrls();
-            this.downloadUrl = findWindowsMsiUrl(urls);
+            this.downloadUrl = findWindowsInstallerUrl(urls);
             
             if (this.downloadUrl == null) {
-                logger.warn("No Windows .msi download URL found");
+                logger.warn("No Windows installer download URL found");
             } else {
                 logger.info("Found download URL: {}", this.downloadUrl);
             }
@@ -354,9 +355,16 @@ public class UpdaterService {
         try {
             logger.info("Starting installer: {}", installerFile.getAbsolutePath());
             
-            // 使用Runtime.exec()启动msiexec来安装.msi文件
+            // 按安装包后缀选择启动方式：
+            // .msi 需要交给 Windows Installer 服务（msiexec）执行，
+            // .exe（NSIS 生成的可执行安装程序）则直接运行本身。
             String installerPath = installerFile.getAbsolutePath();
-            ProcessBuilder processBuilder = new ProcessBuilder("msiexec", "/i", installerPath);
+            ProcessBuilder processBuilder;
+            if (installerPath.toLowerCase(Locale.ROOT).endsWith(".msi")) {
+                processBuilder = new ProcessBuilder("msiexec", "/i", installerPath);
+            } else {
+                processBuilder = new ProcessBuilder(installerPath);
+            }
             processBuilder.start();
             
             logger.info("Installer launched, shutting down application...");
@@ -415,23 +423,51 @@ public class UpdaterService {
     }
     
     /**
-     * 查找包含"win"的.msi下载链接（不区分大小写）
+     * 从下载链接列表中查找 Windows 平台的安装包链接
+     * <p>
+     * 发布命名规则（1.8.0-rc2 起）为
+     * {@code HomeworkChecker-[版本号]-[目标操作系统]-[CPU架构/供应商].[后缀名]}，
+     * 例如 {@code HomeworkChecker-1.8.0-Windows-x64.exe}；1.7.0 及更早版本使用
+     * {@code HomeworkChecker-1.6.0-Beta-Win64.msi} 这类旧命名，因此两者都需要兼容。
+     * </p>
      * @param urls 下载链接列表
      * @return 匹配的URL，如果没有找到则返回null
      */
-    private String findWindowsMsiUrl(List<String> urls) {
+    private String findWindowsInstallerUrl(List<String> urls) {
         if (urls == null || urls.isEmpty()) {
             return null;
         }
         
         for (String url : urls) {
-            String lowerUrl = url.toLowerCase();
-            if (lowerUrl.contains("win") && lowerUrl.endsWith(".msi")) {
+            if (isWindowsInstallerUrl(url)) {
                 return url;
             }
         }
         
         return null;
+    }
+    
+    /**
+     * 判断单个下载链接是否指向 Windows 安装包
+     * @param url 下载链接
+     * @return 是 Windows 安装包时返回true
+     */
+    private boolean isWindowsInstallerUrl(String url) {
+        if (url == null || url.isEmpty()) {
+            return false;
+        }
+        String lowerUrl = url.toLowerCase(Locale.ROOT);
+        
+        // 安装包文件名中标识 Windows 平台的片段：新命名为 windows，旧命名为 win64 或 -win-
+        boolean windowsAsset = lowerUrl.contains("windows")
+                || lowerUrl.contains("win64")
+                || lowerUrl.contains("-win-");
+        if (!windowsAsset) {
+            return false;
+        }
+        
+        // 只有安装包才可用于自动更新：新版为 .exe，旧版为 .msi；.zip 等压缩包不参与匹配
+        return lowerUrl.endsWith(".exe") || lowerUrl.endsWith(".msi");
     }
     
     /**

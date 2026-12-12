@@ -23,7 +23,8 @@
                   <Font name="System Bold" size="15.0" />
                </font>
             </Label>
-            <ChoiceBox fx:id="fontFamily" layoutX="14.0" layoutY="61.0" prefHeight="30.0" prefWidth="211.0" style="-fx-font-color: white;" stylesheets="@../../theme/darkness/choicebox.css" />
+            <!-- 字体选择框：文字颜色与扁平化外观由 choicebox.css 统一控制，此处不再内联无效的 -fx-font-color -->
+            <ChoiceBox fx:id="fontFamily" layoutX="14.0" layoutY="61.0" prefHeight="30.0" prefWidth="211.0" stylesheets="@../../theme/darkness/choicebox.css" />
             <Label layoutX="14.0" layoutY="31.0" text="%settings.font.description" textFill="WHITE" />
          </children>
       </AnchorPane>

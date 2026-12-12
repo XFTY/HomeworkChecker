@@ -26,7 +26,9 @@
                </font>
             </Label>
             <Label fx:id="updaterSubTitle" layoutX="40.0" layoutY="37.0" text="" textFill="#9c9c9c" />
-            <ProgressBar fx:id="updaterProcess" layoutY="61.0" prefHeight="18.0" prefWidth="540.0" progress="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.20000000000004547" />
+            <!-- 扁平化进度条：6px 胶囊高度，纯色轨道 + 纯色强调色进度，配色见 progress-bar.css -->
+            <!-- 皮肤默认高度约 19px，需同时锁定 min/max，否则 prefHeight 会被抬高 -->
+            <ProgressBar fx:id="updaterProcess" layoutY="64.0" maxHeight="6.0" minHeight="6.0" prefHeight="6.0" prefWidth="540.0" progress="0.0" styleClass="flat-progress-bar" stylesheets="@../../theme/darkness/progress-bar.css" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.20000000000004547" />
          </children>
       </AnchorPane>
       <AnchorPane fx:id="updaterBody" prefHeight="270.0" prefWidth="413.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="132.0">
