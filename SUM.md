@@ -80,7 +80,7 @@ MainPage:
 | `HomeworkArea(Service).java` | 字体/字号/图片卡片设置，封装配置读写与 `updateConfig()` 持久化 |
 | `LoadHistoryHomework.java` | 依赖 `WeekdayCalculatorService`/`HomeworkContentFetcherService`/`ButtonStateManagerService` |
 | `DataBaseEditor(Service).java` | 数据库编辑器：列表渲染、查看/删除（含图片清理）、大小计算、retentionDays 持久化 |
-| `Personalization(Service).java` | 个性化设置页：配色方案卡片（经典/米白色）选中态，theme 代码持久化到 config.json |
+| `Personalization(Service).java` | 个性化设置页：配色方案卡片（经典/米白色/粉色系）选中态，theme 代码持久化到 config.json |
 | `CloudSync.java` | 云同步设置页：总开关 + 服务器连接测试（OkHttp，复用截屏成功动画反馈） |
 
 ---
@@ -93,15 +93,16 @@ MainPage:
 |---|---|
 | `theme/classic/tokens.css` | 经典（深色）配色令牌，`.root, .theme-scope` 作用域 |
 | `theme/cream/tokens.css` | 米白色配色令牌，按键名一一对应 |
+| `theme/pink/tokens.css` | 粉色系（樱花粉整活配色）令牌，浅粉底 + 草莓粉强调，按键名一一对应 |
 | `theme/controls/app.css` | 语义类（`.page-root`、`.window-titlebar`、`.nav-button`、`.choice-item`、`.theme-preview-*` 等），只引用令牌 |
 | `theme/controls/**` | 既有控件样式（choicebox/slider/datepicker/…），与主题解耦，仅引用令牌 |
 
 - `ThemeService.apply(Scene)`：按 `PersonalizationService.getThemeCode()` 给窗口挂上 `tokens.css` + `app.css` 并同步图标；所有 `new Scene(...)`（Entry、About、LoadHistoryHomework、DataBaseEditor 等 8 处）都要调用。首次调用发生在 skin 构建之前，图标另排一次 `Platform.runLater` 补刷。
 - **即时换肤**：`ThemeService.applyTheme(code)` 写 config、摘掉旧主题令牌、给所有 `Window` 重挂新令牌、重刷图标，再通知订阅者重绘 Java 侧颜色（导航高亮、配色卡外圈）。订阅用弱引用，订阅方需用字段持有回调，否则会被回收。
 - **动态加载要补图标**：设置弹窗（`PopupService.showPopup`）、设置子页（`Index.loadSection`）、向导步骤（`SetupWizardController.loadStep`）都是运行中才解析的，挂载后必须调用 `ThemeIcons.applyToCurrentTheme(root)`；该方法会先 `applyCss()` 触发 skin 构建，并在下一帧再补一次，否则 ScrollPane 内的图标遍历不到。
-- **图标随主题**：两套同名资源 `icon/darkness/**`（经典，白色线性）与 `icon/light/**`（米白色，深色线性）。Java 侧禁止写死 `icon/darkness/`，统一用 `ThemeIcons.setIcon(view, "card/警告.png")`（记录逻辑路径，切换时按路径重载）或 `ThemeService.iconResource(...)`；FXML 里的 `<Image>` 由 `ThemeIcons` 按 URL 目录替换。
+- **图标随主题**：两套同名资源 `icon/darkness/**`（深色主题，白色线性）与 `icon/light/**`（浅色主题，深色线性）；目录映射由 `ThemeService.iconDirectory()` 统一给出，经典走 darkness、米白色与粉色系走 light。Java 侧禁止写死 `icon/darkness/`，统一用 `ThemeIcons.setIcon(view, "card/警告.png")`（记录逻辑路径，切换时按路径重载）或 `ThemeService.iconResource(...)`；FXML 里的 `<Image>` 由 `ThemeIcons` 按 URL 目录替换。
 - `ThemeService.palette()` / `ThemePalette`：解析 tokens.css 供 Java 取色（导航高亮动画、卡片选中环、截屏绘制、更新日志 HTML），CSS 与 Java 不各存一份色值。
-- 卡片/子树需要独立主题时挂 `styleClass="theme-scope"` + 对应 `tokens.css`（个性化页的两张配色卡即如此，缩略图由真实令牌渲染）。
+- 卡片/子树需要独立主题时挂 `styleClass="theme-scope"` + 对应 `tokens.css`（个性化页的三张配色卡即如此，缩略图由真实令牌渲染）。
 - FXML 的 `styleClass` 属性**不按空格拆分**；一个节点多个类必须用 `<styleClass><String fx:value="…"/></styleClass>`。
 
 ## 配置文件目录（`~/homeworkChecker/`）

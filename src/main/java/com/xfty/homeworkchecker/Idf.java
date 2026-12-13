@@ -20,6 +20,8 @@ public class Idf {
     public static final String THEME_CLASSIC = "classic";
     /** 配色方案代码：米白色（暖色浅色调） */
     public static final String THEME_CREAM = "cream";
+    /** 配色方案代码：粉色系（樱花粉整活配色，二次元常用配色） */
+    public static final String THEME_PINK = "pink";
 
     public static String year;
     public static String month;

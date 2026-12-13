@@ -1,0 +1,99 @@
+/*
+ * 粉色系（樱花粉）配色令牌表 —— 整活配色，取二次元常见的樱花粉 + 薰衣草紫 + 天空蓝。
+ *
+ * 与 theme/classic/tokens.css 保持同名令牌，只替换取值：
+ * 结构色以浅粉为底（比米白色更粉、更亮），文字转深莓紫，强调色为草莓粉，
+ * 辅助色用薰衣草紫（代码关键字）与天空蓝（代码标签），贴近二次元配色的三色搭配。
+ * 浅色底上的半透明遮罩改用深莓紫着色，保证对比度。
+ * 本主题属于浅色系，图标沿用 icon/light（深色线性图标）。
+ */
+.root,
+.theme-scope {
+    /* ---------- 结构 ---------- */
+    -c-bg: #fff0f6;              /* 页面底色（樱花粉） */
+    -c-bg-raised: #ffe6f0;       /* 次级面板 */
+    -c-surface: #ffe0ec;         /* 控件底 */
+    -c-surface-alt: #fbd9e6;     /* 正文/代码块底 */
+    -c-card: #ffd9e8;            /* 列表块/卡片容器 */
+    -c-titlebar: #f9d2e2;        /* 标题条 */
+    -c-border: #f2bdd2;          /* 常规描边 */
+    -c-border-strong: #e596b8;   /* 强调描边、滚动条滑块 */
+    -c-divider: #f2bdd2;
+    -c-selected: #f8cede;        /* 选中态底色 */
+    -c-selected-strong: #f2b6d0; /* 日历选中日 */
+    -c-hover: #f8c9dc;
+    -c-pressed: #efb6cb;
+    -c-choice: #fbd0e0;          /* 选项按钮 */
+    -c-thumb-hover: #d787a8;
+    -c-button-secondary: #f8cede;
+    -c-button-secondary-hover: #f2b6d0;
+
+    /* ---------- 文本 ---------- */
+    -c-text: #4a2338;            /* 主文字（深莓紫） */
+    -c-text-high: #5a2b43;
+    -c-text-secondary: #6b3450;
+    -c-text-muted: #8f5c75;
+    -c-text-subtle: #a8788f;
+    -c-prompt: #bb90a7;
+
+    /* ---------- 强调色与状态 ---------- */
+    -c-accent: #e63a86;          /* 草莓粉强调 */
+    -c-accent-soft: #f27aac;     /* 柔和强调（选中描边） */
+    -c-accent-alt: #f0649d;      /* 滑块填充 */
+    -c-focus: #e63a86;
+    -c-danger: #d63a5a;
+    -c-danger-hover: #e4526f;
+    -c-danger-deep: #b02644;
+    -c-danger-bright: #ef6a83;
+    -c-danger-soft: #d63a5a;
+    -c-danger-soft-hover: #e4526f;
+    -c-success: #4a9e7a;         /* 薄荷绿，浅底上加深以保住可读性 */
+    -c-success-soft: #5fb08c;
+    -c-success-light: #8fd4b4;
+    -c-warning: #c9871f;
+
+    /* ---------- 卡片严重度底色（浅色底上的淡彩） ---------- */
+    -c-sev-info: #e6e4fb;        /* 薰衣草淡紫 */
+    -c-sev-info-hover: #dbd7f7;
+    -c-sev-warning: #ffe9cf;     /* 蜜桃橙 */
+    -c-sev-warning-hover: #fadfbf;
+    -c-sev-critical: #ffdfe6;    /* 草莓淡红 */
+    -c-sev-critical-hover: #f8d1da;
+
+    /* ---------- 半透明遮罩与泛光 ---------- */
+    -c-overlay: rgba(74, 35, 56, 0.55);
+    -c-tint-weak: rgba(74, 35, 56, 0.06);
+    -c-tint: rgba(74, 35, 56, 0.09);
+    -c-tint-strong: rgba(74, 35, 56, 0.16);
+    -c-tint-danger: rgba(214, 58, 90, 0.16);
+    -c-tint-accent: rgba(230, 58, 134, 0.16);
+    -c-tint-success: rgba(95, 176, 140, 0.18);
+
+    /* ---------- 更新日志/许可证 HTML ---------- */
+    -c-code-text: #6b3450;
+    -c-code-keyword: #a0459b;    /* 紫 */
+    -c-code-tag: #2f7fa8;        /* 天空蓝 */
+
+    /* ---------- 个性化页的配色缩略图 ---------- */
+    -c-preview-window: #fff8fb;
+    -c-preview-panel: #ffe0ec;
+    -c-preview-sidebar: #ffe0ec;
+    -c-preview-item: #fbd0e0;
+    -c-preview-item-selected: #f8cede;
+    -c-preview-line: #efb8cd;
+    -c-preview-block: #fbe0ea;
+    -c-preview-border: #f2bdd2;
+    -c-preview-accent: #e63a86;
+    -c-preview-text: #4a2338;
+    /* ---------- 窗口点缀与遮罩 ---------- */
+    -c-scrim: #4a2338;            /* 截图遮罩 */
+    -c-success-strong: #3f8f6d;   /* 历史作业确认按钮底色 */
+    -c-window-close: #ec6a86;     /* 窗口红绿灯：关闭 */
+    -c-window-min: #f0c05a;       /* 最小化 */
+    -c-window-max: #62b98c;       /* 最大化 */
+    -c-danger-text: #c8304f;      /* 错误标题文字 */
+    -c-shot-green-light: #6bbd9b; /* 截屏内成功对勾渐变的亮色 */
+    -c-shot-green-dark: #2f6b52;  /* 截屏内成功对勾渐变的暗色 */
+    -c-window-max-soft: #7fc9a2;  /* 关于/错误窗口的最大化点 */
+    -c-text-on-accent: #ffffff;   /* 强调/危险/成功底色上的文字 */
+}

@@ -13,7 +13,7 @@
 
 <!-- 个性化（配色方案）页面：标题 + 3 列配色卡片网格。
      颜色全部来自 theme/controls/app.css 的语义类，具体取值由各卡片挂载的
-     tokens.css（theme/classic、theme/cream）通过 .theme-scope 提供，
+     tokens.css（theme/classic、theme/cream、theme/pink）通过 .theme-scope 提供，
      因此新增配色方案只需再加一张卡并换一份 tokens.css。 -->
 <VBox prefWidth="462.0" spacing="14.0" styleClass="page-root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xfty.homeworkchecker.controller.settings.Personalization">
    <padding>
@@ -108,6 +108,43 @@
                         <StackPane prefHeight="30.0" prefWidth="156.0" styleClass="theme-preview-name" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
                            <children>
                               <Label styleClass="theme-preview-label" text="%settings.personalization.cream">
+                                 <font>
+                                    <Font size="12.5" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </StackPane>
+                     </children>
+                  </AnchorPane>
+               </children>
+            </StackPane>
+            <!-- 「粉色系」配色卡片：结构同样照搬经典卡，只换成粉色系令牌（二次元樱花粉整活配色） -->
+            <StackPane fx:id="pinkThemeCard" onMouseClicked="#onPinkThemeClicked" styleClass="theme-scope" stylesheets="@../../theme/pink/tokens.css" prefHeight="120.0" prefWidth="160.0" GridPane.columnIndex="2" GridPane.rowIndex="0">
+               <children>
+                  <AnchorPane maxHeight="116.0" maxWidth="156.0" prefHeight="116.0" prefWidth="156.0" styleClass="theme-preview-card">
+                     <children>
+                        <StackPane prefHeight="86.0" prefWidth="156.0" styleClass="theme-preview-panel" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <children>
+                              <AnchorPane maxHeight="76.0" maxWidth="138.0" prefHeight="76.0" prefWidth="138.0" styleClass="theme-preview-window">
+                                 <children>
+                                    <Rectangle arcHeight="4.0" arcWidth="4.0" height="11.0" layoutX="1.0" layoutY="1.0" styleClass="theme-preview-bar" width="136.0" />
+                                    <Circle layoutX="7.3" layoutY="4.8" radius="1.7" styleClass="theme-preview-dot-close" />
+                                    <Circle layoutX="13.3" layoutY="4.8" radius="1.7" styleClass="theme-preview-dot-max" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="63.0" layoutX="1.0" layoutY="12.0" styleClass="theme-preview-sidebar" width="32.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="7.0" layoutX="5.0" layoutY="18.0" styleClass="theme-preview-item-selected" width="24.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="7.0" layoutX="5.0" layoutY="29.0" styleClass="theme-preview-item" width="24.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="7.0" layoutX="5.0" layoutY="40.0" styleClass="theme-preview-item" width="24.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="7.0" layoutX="39.0" layoutY="17.0" styleClass="theme-preview-line" width="91.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="19.0" layoutX="39.0" layoutY="28.0" styleClass="theme-preview-block" width="91.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="10.0" layoutX="39.0" layoutY="53.0" styleClass="theme-preview-block" width="52.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="10.0" layoutX="97.0" layoutY="53.0" styleClass="theme-preview-accent" width="33.0" />
+                                 </children>
+                              </AnchorPane>
+                           </children>
+                        </StackPane>
+                        <StackPane prefHeight="30.0" prefWidth="156.0" styleClass="theme-preview-name" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+                           <children>
+                              <Label styleClass="theme-preview-label" text="%settings.personalization.pink">
                                  <font>
                                     <Font size="12.5" />
                                  </font>
