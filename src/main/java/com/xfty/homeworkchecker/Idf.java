@@ -13,7 +13,7 @@ import java.util.Locale;
 import java.util.ResourceBundle;
 
 public class Idf {
-    public static String softwareVersion = "1.7.0-rc3";
+    public static String softwareVersion = "1.8.0-alpha1";
     public static boolean UpdaterTestMode = false;
 
     /** 配色方案代码：HomeworkChecker 经典（深色） */
