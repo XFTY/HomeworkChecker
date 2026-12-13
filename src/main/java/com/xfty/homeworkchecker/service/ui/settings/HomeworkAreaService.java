@@ -8,8 +8,6 @@ import javafx.scene.text.Font;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.Objects;
-
 /**
  * HomeworkAreaService — 作业区字体/字号/图片卡片设置业务逻辑层
  * <p>
@@ -28,10 +26,19 @@ public class HomeworkAreaService {
     private final HomeworkDatabase homeworkDatabase = new HomeworkDatabase();
 
     /**
-     * 判断用户配置版本是否受支持
+     * 判断用户配置版本是否受支持。
+     * <p>
+     * v2 相对 v1 仅新增 theme 字段，v1 的键在 v2 中依旧可读，因此两个版本都能正常读写；
+     * 更低或更高的未知版本返回 false，由调用方停止写入以免破坏配置。
+     * </p>
      */
     public boolean isConfigVersionSupported() {
-        return Objects.equals(Idf.userConfig.get("configVersion"), 1);
+        if (Idf.userConfig == null) {
+            return false;
+        }
+        // 旧配置可能没有 configVersion 字段，按 v1 处理
+        int version = Idf.userConfig.getIntValue("configVersion", 1);
+        return version >= 1 && version <= 2;
     }
 
     /**

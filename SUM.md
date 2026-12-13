@@ -80,6 +80,7 @@ MainPage:
 | `HomeworkArea(Service).java` | 字体/字号/图片卡片设置，封装配置读写与 `updateConfig()` 持久化 |
 | `LoadHistoryHomework.java` | 依赖 `WeekdayCalculatorService`/`HomeworkContentFetcherService`/`ButtonStateManagerService` |
 | `DataBaseEditor(Service).java` | 数据库编辑器：列表渲染、查看/删除（含图片清理）、大小计算、retentionDays 持久化 |
+| `Personalization(Service).java` | 个性化设置页：配色方案卡片（经典/米白色）选中态，theme 代码持久化到 config.json |
 | `CloudSync.java` | 云同步设置页：总开关 + 服务器连接测试（OkHttp，复用截屏成功动画反馈） |
 
 ---
@@ -89,7 +90,7 @@ MainPage:
 首次启动由 `FileInitManager` 创建：
 
 ```
-config.json              # 用户配置(字体/字号/自动化清理)
+config.json              # 用户配置(字体/字号/自动化清理/theme 配色方案，configVersion=2)
 initTemple.txt           # 初始作业模板
 config/language.json     # 语言设置
 homeworkDatabase/        # 作业数据库(YYYYMMDD, JSON含SHA256)
@@ -107,6 +108,7 @@ repeatedly.start         # 激活信号文件(临时)
 - **一键截图**：Canvas 渲染文本为图片并存入剪贴板
 - **自动更新**：检测 GitHub Releases，下载 .msi 经 msiexec 静默安装（Windows 专属）
 - **多语言**：ResourceBundle + properties，仅维护 zh_CN/zh_HK/en_US
+- **配置版本迁移**：`FileInitManager.migrateConfig()` 启动时按 `configVersion` 升级（v1→v2 仅补 `theme` 字段），只追加不改用户已有设置
 - **首次向导**：5 步设置语言/字体/模板，含动画
 - **彩蛋**：About 页面快速连点触发 EggPlant 游戏
 - **自动缩进**：编辑区 Enter 保持当前行缩进
