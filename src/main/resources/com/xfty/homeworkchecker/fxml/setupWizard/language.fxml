@@ -8,11 +8,11 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
-<AnchorPane prefHeight="470.0" prefWidth="840.0" style="-fx-background-color: transparent;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="470.0" prefWidth="840.0" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" styleClass="bg-transparent" >
    <children>
       <VBox alignment="CENTER" prefHeight="470.0" prefWidth="840.0" spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-             <Label fx:id="languageTitle" text="%setup.language.title" textFill="WHITE">
+             <Label fx:id="languageTitle" text="%setup.language.title" >
                <font>
                   <Font size="22.0" />
                </font>
@@ -30,99 +30,99 @@
                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                </rowConstraints>
                <children>
-                  <AnchorPane fx:id="chineseButton" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #575757; -fx-background-radius: 10;">
+                  <AnchorPane fx:id="chineseButton" prefHeight="200.0" prefWidth="200.0" styleClass="choice-item" >
                      <children>
-                        <Label alignment="CENTER" text="%language.chinese.simplified" textFill="WHITE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <Label alignment="CENTER" text="%language.chinese.simplified" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <font>
                               <Font size="15.0" />
                            </font>
                         </Label>
                      </children>
                   </AnchorPane>
-                  <AnchorPane fx:id="traditionalChineseButton" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #575757; -fx-background-radius: 10;" GridPane.columnIndex="1">
+                  <AnchorPane fx:id="traditionalChineseButton" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" styleClass="choice-item" >
                      <children>
-                        <Label alignment="CENTER" text="%language.chinese.traditional" textFill="WHITE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <Label alignment="CENTER" text="%language.chinese.traditional" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <font>
                               <Font size="15.0" />
                            </font>
                         </Label>
                      </children>
                   </AnchorPane>
-                  <AnchorPane fx:id="englishButton" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #575757; -fx-background-radius: 10;" GridPane.columnIndex="2">
+                  <AnchorPane fx:id="englishButton" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" styleClass="choice-item" >
                      <children>
-                        <Label alignment="CENTER" text="%language.english" textFill="WHITE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <Label alignment="CENTER" text="%language.english" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <font>
                               <Font size="15.0" />
                            </font>
                         </Label>
                      </children>
                   </AnchorPane>
-                  <AnchorPane fx:id="spanishButton" visible="false" managed="false" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #575757; -fx-background-radius: 10;" GridPane.columnIndex="3">
+                  <AnchorPane fx:id="spanishButton" visible="false" managed="false" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="3" styleClass="choice-item" >
                      <children>
-                        <Label alignment="CENTER" text="%language.spanish" textFill="WHITE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <Label alignment="CENTER" text="%language.spanish" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <font>
                               <Font size="15.0" />
                            </font>
                         </Label>
                      </children>
                   </AnchorPane>
-                  <AnchorPane fx:id="frenchButton" visible="false" managed="false" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #575757; -fx-background-radius: 10;" GridPane.rowIndex="1">
+                  <AnchorPane fx:id="frenchButton" visible="false" managed="false" prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="1" styleClass="choice-item" >
                      <children>
-                        <Label alignment="CENTER" text="%language.french" textFill="WHITE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <Label alignment="CENTER" text="%language.french" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <font>
                               <Font size="15.0" />
                            </font>
                         </Label>
                      </children>
                   </AnchorPane>
-                  <AnchorPane fx:id="arabicButton" visible="false" managed="false" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #575757; -fx-background-radius: 10;" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                  <AnchorPane fx:id="arabicButton" visible="false" managed="false" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="choice-item" >
                      <children>
-                        <Label alignment="CENTER" text="%language.arabic" textFill="WHITE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <Label alignment="CENTER" text="%language.arabic" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <font>
                               <Font size="15.0" />
                            </font>
                         </Label>
                      </children>
                   </AnchorPane>
-                  <AnchorPane fx:id="russianButton" visible="false" managed="false" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #575757; -fx-background-radius: 10;" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                  <AnchorPane fx:id="russianButton" visible="false" managed="false" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="1" styleClass="choice-item" >
                      <children>
-                        <Label alignment="CENTER" text="%language.russian" textFill="WHITE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <Label alignment="CENTER" text="%language.russian" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <font>
                               <Font size="15.0" />
                            </font>
                         </Label>
                      </children>
                   </AnchorPane>
-                  <AnchorPane fx:id="bengaliButton" visible="false" managed="false" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #575757; -fx-background-radius: 10;" GridPane.columnIndex="3" GridPane.rowIndex="1">
+                  <AnchorPane fx:id="bengaliButton" visible="false" managed="false" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="3" GridPane.rowIndex="1" styleClass="choice-item" >
                      <children>
-                        <Label alignment="CENTER" text="%language.bengali" textFill="WHITE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <Label alignment="CENTER" text="%language.bengali" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <font>
                               <Font size="15.0" />
                            </font>
                         </Label>
                      </children>
                   </AnchorPane>
-                  <AnchorPane fx:id="germanButton" visible="false" managed="false" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #575757; -fx-background-radius: 10;" GridPane.rowIndex="2">
+                  <AnchorPane fx:id="germanButton" visible="false" managed="false" prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="2" styleClass="choice-item" >
                      <children>
-                        <Label alignment="CENTER" text="%language.german" textFill="WHITE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <Label alignment="CENTER" text="%language.german" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <font>
                               <Font size="15.0" />
                            </font>
                         </Label>
                      </children>
                   </AnchorPane>
-                  <AnchorPane fx:id="japaneseButton" visible="false" managed="false" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #575757; -fx-background-radius: 10;" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                  <AnchorPane fx:id="japaneseButton" visible="false" managed="false" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="2" styleClass="choice-item" >
                      <children>
-                        <Label alignment="CENTER" text="%language.japanese" textFill="WHITE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <Label alignment="CENTER" text="%language.japanese" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <font>
                               <Font size="15.0" />
                            </font>
                         </Label>
                      </children>
                   </AnchorPane>
-                  <AnchorPane fx:id="portugueseButton" visible="false" managed="false" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #575757; -fx-background-radius: 10;" GridPane.columnIndex="2" GridPane.rowIndex="2">
+                  <AnchorPane fx:id="portugueseButton" visible="false" managed="false" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="2" styleClass="choice-item" >
                      <children>
-                        <Label alignment="CENTER" text="%language.portuguese" textFill="WHITE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <Label alignment="CENTER" text="%language.portuguese" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <font>
                               <Font size="15.0" />
                            </font>

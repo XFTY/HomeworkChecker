@@ -11,20 +11,23 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<!-- 个性化（配色方案）页面：标题 + 3 列配色卡片网格 -->
-<VBox prefWidth="462.0" spacing="14.0" style="-fx-background-color: #1e1e1e;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xfty.homeworkchecker.controller.settings.Personalization">
+<!-- 个性化（配色方案）页面：标题 + 3 列配色卡片网格。
+     颜色全部来自 theme/controls/app.css 的语义类，具体取值由各卡片挂载的
+     tokens.css（theme/classic、theme/cream）通过 .theme-scope 提供，
+     因此新增配色方案只需再加一张卡并换一份 tokens.css。 -->
+<VBox prefWidth="462.0" spacing="14.0" styleClass="page-root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xfty.homeworkchecker.controller.settings.Personalization">
    <padding>
       <Insets bottom="10.0" left="14.0" right="14.0" top="10.0" />
    </padding>
    <children>
       <AnchorPane prefHeight="48.0" prefWidth="434.0">
          <children>
-            <Label text="%settings.personalization.header" textFill="WHITE" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <Label text="%settings.personalization.header" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
                <font>
                   <Font name="System Bold" size="15.0" />
                </font>
             </Label>
-            <Label text="%settings.personalization.description" textFill="WHITE" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="26.0" />
+            <Label text="%settings.personalization.description" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="26.0" />
          </children>
       </AnchorPane>
       <!-- 配色卡片网格：3 列，行数随方案数量增长（160×3 + 16×2 = 512，右侧可用宽 527） -->
@@ -35,38 +38,39 @@
             <ColumnConstraints prefWidth="160.0" />
          </columnConstraints>
          <children>
-            <!-- 主题卡片：外层 StackPane 只负责选中/悬停时的高亮外圈，内层 AnchorPane 才是卡片本体 -->
-            <StackPane fx:id="classicThemeCard" onMouseClicked="#onClassicThemeClicked" prefHeight="120.0" prefWidth="160.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+            <!-- 主题卡片：外层 StackPane 只负责选中/悬停时的高亮外圈（颜色由控制器按调色板绘制），
+                 内层 AnchorPane 才是卡片本体；theme-scope 让卡片内部取到本主题的令牌。 -->
+            <StackPane fx:id="classicThemeCard" onMouseClicked="#onClassicThemeClicked" styleClass="theme-scope" stylesheets="@../../theme/classic/tokens.css" prefHeight="120.0" prefWidth="160.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
                <children>
-                  <AnchorPane maxHeight="116.0" maxWidth="156.0" prefHeight="116.0" prefWidth="156.0" style="-fx-background-color: #1e1e1e; -fx-background-radius: 8;">
+                  <AnchorPane maxHeight="116.0" maxWidth="156.0" prefHeight="116.0" prefWidth="156.0" styleClass="theme-preview-card">
                      <children>
                         <!-- 预览区：占卡片高度约 74%，用一个缩小的界面示意整体观感 -->
-                        <StackPane prefHeight="86.0" prefWidth="156.0" style="-fx-background-color: #2a2a2a; -fx-background-radius: 8 8 0 0;" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <StackPane prefHeight="86.0" prefWidth="156.0" styleClass="theme-preview-panel" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <children>
-                              <AnchorPane maxHeight="76.0" maxWidth="138.0" prefHeight="76.0" prefWidth="138.0" style="-fx-background-color: #1e1e1e; -fx-background-radius: 6; -fx-border-color: #3e3e3e; -fx-border-radius: 6; -fx-border-width: 1;">
+                              <AnchorPane maxHeight="76.0" maxWidth="138.0" prefHeight="76.0" prefWidth="138.0" styleClass="theme-preview-window">
                                  <children>
                                     <!-- 顶栏：设置窗口的标题条颜色 -->
-                                    <Rectangle arcHeight="4.0" arcWidth="4.0" fill="#323232" height="11.0" layoutX="1.0" layoutY="1.0" width="136.0" />
-                                    <Circle fill="#f96057" layoutX="7.3" layoutY="4.8" radius="1.7" />
-                                    <Circle fill="#33c748" layoutX="13.3" layoutY="4.8" radius="1.7" />
+                                    <Rectangle arcHeight="4.0" arcWidth="4.0" height="11.0" layoutX="1.0" layoutY="1.0" styleClass="theme-preview-bar" width="136.0" />
+                                    <Circle layoutX="7.3" layoutY="4.8" radius="1.7" styleClass="theme-preview-dot-close" />
+                                    <Circle layoutX="13.3" layoutY="4.8" radius="1.7" styleClass="theme-preview-dot-max" />
                                     <!-- 左侧栏：控件底色，含一条选中态按钮 -->
-                                    <Rectangle arcHeight="6.0" arcWidth="6.0" fill="#262626" height="63.0" layoutX="1.0" layoutY="12.0" width="32.0" />
-                                    <Rectangle arcHeight="6.0" arcWidth="6.0" fill="#3a3a3a" height="7.0" layoutX="5.0" layoutY="18.0" width="24.0" />
-                                    <Rectangle arcHeight="6.0" arcWidth="6.0" fill="#2a2a2a" height="7.0" layoutX="5.0" layoutY="29.0" width="24.0" />
-                                    <Rectangle arcHeight="6.0" arcWidth="6.0" fill="#2a2a2a" height="7.0" layoutX="5.0" layoutY="40.0" width="24.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="63.0" layoutX="1.0" layoutY="12.0" styleClass="theme-preview-sidebar" width="32.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="7.0" layoutX="5.0" layoutY="18.0" styleClass="theme-preview-item-selected" width="24.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="7.0" layoutX="5.0" layoutY="29.0" styleClass="theme-preview-item" width="24.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="7.0" layoutX="5.0" layoutY="40.0" styleClass="theme-preview-item" width="24.0" />
                                     <!-- 右侧内容区：描边标题 + 内容块 + 强调色按钮 -->
-                                    <Rectangle arcHeight="6.0" arcWidth="6.0" fill="#3e3e3e" height="7.0" layoutX="39.0" layoutY="17.0" width="91.0" />
-                                    <Rectangle arcHeight="6.0" arcWidth="6.0" fill="#2a2a2a" height="19.0" layoutX="39.0" layoutY="28.0" width="91.0" />
-                                    <Rectangle arcHeight="6.0" arcWidth="6.0" fill="#2a2a2a" height="10.0" layoutX="39.0" layoutY="53.0" width="52.0" />
-                                    <Rectangle arcHeight="6.0" arcWidth="6.0" fill="#5a9cf0" height="10.0" layoutX="97.0" layoutY="53.0" width="33.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="7.0" layoutX="39.0" layoutY="17.0" styleClass="theme-preview-line" width="91.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="19.0" layoutX="39.0" layoutY="28.0" styleClass="theme-preview-block" width="91.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="10.0" layoutX="39.0" layoutY="53.0" styleClass="theme-preview-block" width="52.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="10.0" layoutX="97.0" layoutY="53.0" styleClass="theme-preview-accent" width="33.0" />
                                  </children>
                               </AnchorPane>
                            </children>
                         </StackPane>
-                        <!-- 名称区：占卡片高度约 26%，字号比预览里的色块更醒目易读 -->
-                        <StackPane prefHeight="30.0" prefWidth="156.0" style="-fx-background-color: #323232; -fx-background-radius: 0 0 8 8;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+                        <!-- 名称区：占卡片高度约 26% -->
+                        <StackPane prefHeight="30.0" prefWidth="156.0" styleClass="theme-preview-name" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
                            <children>
-                              <Label text="%settings.personalization.classic" textFill="#e8e8e8">
+                              <Label styleClass="theme-preview-label" text="%settings.personalization.classic">
                                  <font>
                                     <Font size="12.5" />
                                  </font>
@@ -77,35 +81,33 @@
                   </AnchorPane>
                </children>
             </StackPane>
-            <!-- 「米白色」配色卡片：结构与经典卡一致，仅换用米白色主题的色值
-                 页面底 #f7f3ea、面板 #efe9dd、顶栏/名称条 #e7e0d0、描边 #d6cdb9、
-                 内容块 #ece5d5、正文 #2f2b24、强调 #b07c3c -->
-            <StackPane fx:id="creamThemeCard" onMouseClicked="#onCreamThemeClicked" prefHeight="120.0" prefWidth="160.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <!-- 「米白色」配色卡片：与经典卡结构完全相同，只换成米白色令牌 -->
+            <StackPane fx:id="creamThemeCard" onMouseClicked="#onCreamThemeClicked" styleClass="theme-scope" stylesheets="@../../theme/cream/tokens.css" prefHeight="120.0" prefWidth="160.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
                <children>
-                  <AnchorPane maxHeight="116.0" maxWidth="156.0" prefHeight="116.0" prefWidth="156.0" style="-fx-background-color: #f7f3ea; -fx-background-radius: 8;">
+                  <AnchorPane maxHeight="116.0" maxWidth="156.0" prefHeight="116.0" prefWidth="156.0" styleClass="theme-preview-card">
                      <children>
-                        <StackPane prefHeight="86.0" prefWidth="156.0" style="-fx-background-color: #efe9dd; -fx-background-radius: 8 8 0 0;" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <StackPane prefHeight="86.0" prefWidth="156.0" styleClass="theme-preview-panel" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <children>
-                              <AnchorPane maxHeight="76.0" maxWidth="138.0" prefHeight="76.0" prefWidth="138.0" style="-fx-background-color: #fffdf7; -fx-background-radius: 6; -fx-border-color: #d6cdb9; -fx-border-radius: 6; -fx-border-width: 1;">
+                              <AnchorPane maxHeight="76.0" maxWidth="138.0" prefHeight="76.0" prefWidth="138.0" styleClass="theme-preview-window">
                                  <children>
-                                    <Rectangle arcHeight="4.0" arcWidth="4.0" fill="#e7e0d0" height="11.0" layoutX="1.0" layoutY="1.0" width="136.0" />
-                                    <Circle fill="#f96057" layoutX="7.3" layoutY="4.8" radius="1.7" />
-                                    <Circle fill="#33c748" layoutX="13.3" layoutY="4.8" radius="1.7" />
-                                    <Rectangle arcHeight="6.0" arcWidth="6.0" fill="#efe9dd" height="63.0" layoutX="1.0" layoutY="12.0" width="32.0" />
-                                    <Rectangle arcHeight="6.0" arcWidth="6.0" fill="#dfd6c2" height="7.0" layoutX="5.0" layoutY="18.0" width="24.0" />
-                                    <Rectangle arcHeight="6.0" arcWidth="6.0" fill="#e3dbc7" height="7.0" layoutX="5.0" layoutY="29.0" width="24.0" />
-                                    <Rectangle arcHeight="6.0" arcWidth="6.0" fill="#e3dbc7" height="7.0" layoutX="5.0" layoutY="40.0" width="24.0" />
-                                    <Rectangle arcHeight="6.0" arcWidth="6.0" fill="#cfc4ad" height="7.0" layoutX="39.0" layoutY="17.0" width="91.0" />
-                                    <Rectangle arcHeight="6.0" arcWidth="6.0" fill="#ece5d5" height="19.0" layoutX="39.0" layoutY="28.0" width="91.0" />
-                                    <Rectangle arcHeight="6.0" arcWidth="6.0" fill="#ece5d5" height="10.0" layoutX="39.0" layoutY="53.0" width="52.0" />
-                                    <Rectangle arcHeight="6.0" arcWidth="6.0" fill="#b07c3c" height="10.0" layoutX="97.0" layoutY="53.0" width="33.0" />
+                                    <Rectangle arcHeight="4.0" arcWidth="4.0" height="11.0" layoutX="1.0" layoutY="1.0" styleClass="theme-preview-bar" width="136.0" />
+                                    <Circle layoutX="7.3" layoutY="4.8" radius="1.7" styleClass="theme-preview-dot-close" />
+                                    <Circle layoutX="13.3" layoutY="4.8" radius="1.7" styleClass="theme-preview-dot-max" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="63.0" layoutX="1.0" layoutY="12.0" styleClass="theme-preview-sidebar" width="32.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="7.0" layoutX="5.0" layoutY="18.0" styleClass="theme-preview-item-selected" width="24.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="7.0" layoutX="5.0" layoutY="29.0" styleClass="theme-preview-item" width="24.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="7.0" layoutX="5.0" layoutY="40.0" styleClass="theme-preview-item" width="24.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="7.0" layoutX="39.0" layoutY="17.0" styleClass="theme-preview-line" width="91.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="19.0" layoutX="39.0" layoutY="28.0" styleClass="theme-preview-block" width="91.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="10.0" layoutX="39.0" layoutY="53.0" styleClass="theme-preview-block" width="52.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="10.0" layoutX="97.0" layoutY="53.0" styleClass="theme-preview-accent" width="33.0" />
                                  </children>
                               </AnchorPane>
                            </children>
                         </StackPane>
-                        <StackPane prefHeight="30.0" prefWidth="156.0" style="-fx-background-color: #e7e0d0; -fx-background-radius: 0 0 8 8;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+                        <StackPane prefHeight="30.0" prefWidth="156.0" styleClass="theme-preview-name" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
                            <children>
-                              <Label text="%settings.personalization.cream" textFill="#2f2b24">
+                              <Label styleClass="theme-preview-label" text="%settings.personalization.cream">
                                  <font>
                                     <Font size="12.5" />
                                  </font>

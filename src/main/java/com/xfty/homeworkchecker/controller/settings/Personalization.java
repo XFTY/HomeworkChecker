@@ -2,6 +2,7 @@ package com.xfty.homeworkchecker.controller.settings;
 
 import com.xfty.homeworkchecker.Idf;
 import com.xfty.homeworkchecker.service.ui.settings.PersonalizationService;
+import com.xfty.homeworkchecker.service.ui.theme.ThemeService;
 import javafx.fxml.FXML;
 import javafx.scene.Cursor;
 import javafx.scene.layout.StackPane;
@@ -17,18 +18,13 @@ import java.util.Map;
  */
 public class Personalization {
 
-    /** 卡片未被选中且未悬停时的高亮外圈颜色，与页面底色一致即视觉上不可见 */
-    private static final String RING_IDLE = "#1e1e1e";
-    /** 鼠标悬停在卡片上时的外圈颜色，给可点击区域一点提示 */
-    private static final String RING_HOVER = "#3e3e3e";
     /** 卡片本体圆角，外圈半径在其基础上加 2，使描边看起来均匀 */
     private static final double SURFACE_RADIUS = 8.0;
 
-    /** 各配色方案的强调色，选中外圈取其自身强调色，卡片观感与方案一致 */
-    private static final Map<String, String> THEME_ACCENTS = Map.of(
-        Idf.THEME_CLASSIC, "#5a9cf0",
-        Idf.THEME_CREAM, "#b07c3c"
-    );
+    /** 未被选中且未悬停时的外圈色：取当前主题页面底色，视觉上不可见 */
+    private final String ringIdle = ThemeService.palette().hex("bg");
+    /** 悬停时的外圈色：取当前主题描边色，给可点击区域一点提示 */
+    private final String ringHover = ThemeService.palette().hex("border");
 
     /** 「HomeworkChecker 经典」配色卡片 */
     @FXML
@@ -58,12 +54,12 @@ public class Personalization {
             card.setOnMouseEntered(event -> {
                 // 悬停只影响未选中的卡片，选中卡片保持强调色外圈
                 if (card != selectedCard) {
-                    applyCardStyle(card, RING_HOVER);
+                    applyCardStyle(card, ringHover);
                 }
             });
             card.setOnMouseExited(event -> {
                 if (card != selectedCard) {
-                    applyCardStyle(card, RING_IDLE);
+                    applyCardStyle(card, ringIdle);
                 }
             });
         });
@@ -101,10 +97,11 @@ public class Personalization {
         }
 
         if (selectedCard != null && selectedCard != card) {
-            applyCardStyle(selectedCard, RING_IDLE);
+            applyCardStyle(selectedCard, ringIdle);
         }
         selectedCard = card;
-        applyCardStyle(card, THEME_ACCENTS.getOrDefault(themeCode, RING_HOVER));
+        // 选中外圈取该配色方案自己的强调色（-c-preview-accent），与卡片缩略图一致
+        applyCardStyle(card, ThemeService.palette(themeCode).hex("preview-accent"));
 
         if (persist) {
             service.saveThemeCode(themeCode);
@@ -120,7 +117,7 @@ public class Personalization {
      */
     private void applyCardStyle(StackPane card, String ringColor) {
         card.setStyle(
-            "-fx-background-color: " + ringColor + ", #1e1e1e;"
+            "-fx-background-color: " + ringColor + ", " + ringIdle + ";"
                 + " -fx-background-insets: 0, 2;"
                 + " -fx-background-radius: " + (SURFACE_RADIUS + 2) + ", " + SURFACE_RADIUS + ";"
         );

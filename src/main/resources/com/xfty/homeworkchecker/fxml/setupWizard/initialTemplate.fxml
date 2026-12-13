@@ -6,21 +6,21 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
-<AnchorPane prefHeight="470.0" prefWidth="840.0" style="-fx-background-color: transparent;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="470.0" prefWidth="840.0" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" styleClass="bg-transparent" >
    <children>
       <VBox alignment="TOP_CENTER" prefHeight="470.0" prefWidth="840.0" spacing="15.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <Label text="%setup.template.title" textFill="WHITE">
+            <Label text="%setup.template.title" >
                <font>
                   <Font size="22.0" />
                </font>
             </Label>
-            <Label text="%setup.template.description" textFill="#9c9c9c" wrapText="true">
+            <Label text="%setup.template.description" wrapText="true" styleClass="text-muted" >
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <TextArea fx:id="templateText" prefHeight="300.0" prefWidth="700.0" style="-fx-background-color: #2a2a2a; -fx-text-fill: white; -fx-control-inner-background: #2a2a2a; -fx-background-radius: 8;" VBox.vgrow="ALWAYS" wrapText="true">
+            <TextArea fx:id="templateText" prefHeight="300.0" prefWidth="700.0" VBox.vgrow="ALWAYS" wrapText="true" styleClass="field-surface" >
                <font>
                   <Font size="15.0" />
                </font>

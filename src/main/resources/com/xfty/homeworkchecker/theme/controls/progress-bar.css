@@ -1,5 +1,5 @@
 /* 现代化扁平风格的 ProgressBar 样式，适配深色主题
- * 配色取自设置页现有色板：页面底色 #1e1e1e、滑轨 #3e3e3e、强调色 #5a9cf0。
+ * 配色取自设置页现有色板：页面底色 -c-bg、滑轨 -c-border、强调色 -c-accent-soft。
  * 去掉 Modena 默认的渐变、内阴影与边框，只保留纯色轨道与纯色进度条。
  * 通过 .flat-progress-bar 类名收窄作用域，避免影响其他位置的进度条。
  */
@@ -15,7 +15,7 @@
 
 /* 轨道：未完成部分的底色 */
 .flat-progress-bar .track {
-    -fx-background-color: #3e3e3e;
+    -fx-background-color: -c-border;
     /* 3px 圆角等于 6px 高度的一半，两端形成胶囊形 */
     -fx-background-radius: 3px;
     -fx-background-insets: 0;
@@ -27,7 +27,7 @@
 
 /* 已完成进度：单一强调色，不使用渐变与高光 */
 .flat-progress-bar .bar {
-    -fx-background-color: #5a9cf0;
+    -fx-background-color: -c-accent-soft;
     -fx-background-radius: 3px;
     -fx-background-insets: 0;
     -fx-border-width: 0;
@@ -37,7 +37,7 @@
 
 /* 检查中（progress = -1）的不确定进度：保持同一强调色，滚动动画仍由 JavaFX 皮肤驱动 */
 .flat-progress-bar:indeterminate .bar {
-    -fx-background-color: #5a9cf0;
+    -fx-background-color: -c-accent-soft;
     -fx-background-radius: 3px;
     -fx-background-insets: 0;
 }
@@ -48,5 +48,5 @@
 }
 
 .flat-progress-bar:disabled .bar {
-    -fx-background-color: #5a9cf0;
+    -fx-background-color: -c-accent-soft;
 }

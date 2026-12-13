@@ -21,7 +21,7 @@ JavaFX 25.0.1（controls/fxml/web）、FastJSON 2.0.47、OkHttp 4.12.0、CommonM
 **MVC + Service Layer**：
 
 - **Model**：`Idf`（全局状态池，静态变量共享配置/语言包/缓存）
-- **View**：25 FXML + 39 主题 CSS（darkness 默认）
+- **View**：25 FXML + 18 CSS（2 份主题令牌 + 16 份与主题无关的控件/语义样式）
 - **图标资源**：`resources/com/xfty/homeworkchecker/icon/` 下按主题分两套完整图标集——`darkness/`（白色线性图标）与 `light/`（黑色线性图标），两者文件名与子目录结构一一对应；彩色图标（`网络.png`、`card/删除.png`、`red.png`、`green.png`）两套共用且内容相同。`logo.png`、`logo-classic.png`、`background/` 不随主题变化，留在 `icon/` 根目录
 - **Controller**：`controller/` 处理 FXML 事件与 UI 状态
 - **Service**：`service/` 封装业务逻辑，`service/ui/` 按模块分子包
@@ -85,6 +85,22 @@ MainPage:
 
 ---
 
+## 主题与色彩令牌
+
+配色方案由 `theme/<主题>/tokens.css` 的 `-c-*` 令牌唯一定义，界面里不出现任何十六进制色值：
+
+| 路径 | 作用 |
+|---|---|
+| `theme/classic/tokens.css` | 经典（深色）配色令牌，`.root, .theme-scope` 作用域 |
+| `theme/cream/tokens.css` | 米白色配色令牌，按键名一一对应 |
+| `theme/controls/app.css` | 语义类（`.page-root`、`.window-titlebar`、`.nav-button`、`.choice-item`、`.theme-preview-*` 等），只引用令牌 |
+| `theme/controls/**` | 既有控件样式（choicebox/slider/datepicker/…），与主题解耦，仅引用令牌 |
+
+- `ThemeService.apply(Scene)`：按 `PersonalizationService.getThemeCode()` 给窗口挂上 `tokens.css` + `app.css`；所有 `new Scene(...)`（Entry、About、LoadHistoryHomework、DataBaseEditor 等 8 处）都要调用。
+- `ThemeService.palette()` / `ThemePalette`：解析 tokens.css 供 Java 取色（导航高亮动画、卡片选中环、截屏绘制、更新日志 HTML），CSS 与 Java 不各存一份色值。
+- 卡片/子树需要独立主题时挂 `styleClass="theme-scope"` + 对应 `tokens.css`（个性化页的两张配色卡即如此，缩略图由真实令牌渲染）。
+- FXML 的 `styleClass` 属性**不按空格拆分**；一个节点多个类必须用 `<styleClass><String fx:value="…"/></styleClass>`。
+
 ## 配置文件目录（`~/homeworkChecker/`）
 
 首次启动由 `FileInitManager` 创建：
@@ -108,6 +124,7 @@ repeatedly.start         # 激活信号文件(临时)
 - **一键截图**：Canvas 渲染文本为图片并存入剪贴板
 - **自动更新**：检测 GitHub Releases，下载 .msi 经 msiexec 静默安装（Windows 专属）
 - **多语言**：ResourceBundle + properties，仅维护 zh_CN/zh_HK/en_US
+- **主题令牌化**：全部界面色值集中在 `theme/<主题>/tokens.css`，换主题 = 换一份令牌；FXML/Java 不再写死颜色
 - **配置版本迁移**：`FileInitManager.migrateConfig()` 启动时按 `configVersion` 升级（v1→v2 仅补 `theme` 字段），只追加不改用户已有设置
 - **首次向导**：5 步设置语言/字体/模板，含动画
 - **彩蛋**：About 页面快速连点触发 EggPlant 游戏

@@ -1,0 +1,218 @@
+/*
+ * 通用语义样式类。
+ *
+ * 只作用结构、圆角与排版，颜色一律引用主题令牌 -c-*；
+ * FXML 中不再出现 style="-fx-...: #hex"，改挂本文件的类。
+ */
+
+/* 默认文字色：浅色主题为深棕、深色主题为白，均由令牌决定 */
+.label {
+    -fx-text-fill: -c-text;
+}
+.text-high {
+    -fx-text-fill: -c-text-high;
+}
+.text-secondary {
+    -fx-text-fill: -c-text-secondary;
+}
+.text-muted {
+    -fx-text-fill: -c-text-muted;
+}
+.text-subtle {
+    -fx-text-fill: -c-text-subtle;
+}
+.text-danger {
+    -fx-text-fill: -c-danger-text;
+}
+
+/* ---------- 窗口与页面 ---------- */
+/* 独立窗口根节点：底色 + 20px 圆角 */
+.window-root {
+    -fx-background-color: -c-bg;
+    -fx-background-radius: 20;
+}
+/* 窗口标题条：顶角跟随窗口圆角 */
+.window-titlebar {
+    -fx-background-color: -c-titlebar;
+    -fx-background-radius: 20 20 0 0;
+}
+/* 嵌入右侧区域的设置页根节点 */
+.page-root {
+    -fx-background-color: -c-bg;
+}
+/* 次级面板 */
+.panel-raised {
+    -fx-background-color: -c-bg-raised;
+}
+/* 圆角列表容器（数据库编辑器、更新页） */
+.list-panel {
+    -fx-background-color: -c-card;
+    -fx-background-radius: 20;
+}
+/* 普通面板（向导完成页等） */
+.surface-panel {
+    -fx-background-color: -c-surface;
+    -fx-background-radius: 10;
+}
+/* 透明背景（覆盖父容器默认底色用） */
+.bg-transparent {
+    -fx-background-color: transparent;
+}
+/* 去掉滚动面板自身的底色与描边，只保留内容 */
+.scroll-flat {
+    -fx-background: transparent;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+/* 截图遮罩 */
+.overlay-scrim {
+    -fx-background-color: -c-scrim;
+}
+
+/* ---------- 设置窗口左侧导航按钮 ---------- */
+/* 常态底色；悬停/选中的颜色由 IndexNavigationHelper 用调色板动态绘制 */
+.nav-button {
+    -fx-background-color: -c-bg;
+    -fx-background-radius: 10;
+}
+
+/* ---------- 选项按钮（语言列表、向导语言步骤） ---------- */
+.choice-item {
+    -fx-background-color: -c-choice;
+    -fx-background-radius: 10;
+}
+.choice-fill {
+    -fx-background-color: -c-choice;
+}
+
+/* ---------- 输入区 ---------- */
+.field-surface {
+    -fx-background-color: -c-surface;
+    -fx-text-fill: -c-text;
+    -fx-control-inner-background: -c-surface;
+    -fx-background-radius: 8;
+}
+
+/* ---------- 按钮 ---------- */
+.wizard-primary-button {
+    -fx-background-color: -c-accent;
+    -fx-background-radius: 8;
+    -fx-text-fill: -c-text-on-accent;
+    -fx-cursor: hand;
+}
+.wizard-secondary-button {
+    -fx-background-color: -c-selected;
+    -fx-background-radius: 8;
+    -fx-text-fill: -c-text;
+    -fx-cursor: hand;
+}
+.accent-fill {
+    -fx-background-color: -c-accent;
+}
+/* 历史作业确认按钮：沿用原有的纯绿底色 */
+.confirm-button {
+    -fx-background-color: -c-success-strong;
+}
+
+/* ---------- 数据库编辑器：历史作业行 ---------- */
+.history-row {
+    -fx-background-color: -c-surface;
+    -fx-background-radius: 10;
+    -fx-padding: 8 12 8 12;
+}
+
+/* ---------- 卡片保存确认弹窗按钮 ---------- */
+.confirm-dialog-button {
+    -fx-text-fill: -c-text;
+    -fx-background-radius: 5;
+    -fx-padding: 6 16;
+}
+.confirm-dialog-primary {
+    -fx-background-color: -c-success;
+    -fx-text-fill: -c-text-on-accent;
+}
+.confirm-dialog-danger {
+    -fx-background-color: -c-danger-hover;
+    -fx-text-fill: -c-text-on-accent;
+}
+.confirm-dialog-secondary {
+    -fx-background-color: -c-button-secondary;
+}
+
+/* ---------- 窗口右上角红绿灯 ---------- */
+.window-dot-close {
+    -fx-fill: -c-window-close;
+    -fx-stroke: -c-window-close;
+    -fx-stroke-type: inside;
+}
+.window-dot-min {
+    -fx-fill: -c-window-min;
+    -fx-stroke: -c-window-min;
+    -fx-stroke-type: inside;
+}
+.window-dot-max {
+    -fx-fill: -c-window-max;
+    -fx-stroke: -c-window-max;
+    -fx-stroke-type: inside;
+}
+/* 部分窗口的最大化按钮沿用更浅的绿色 */
+.window-dot-max-soft {
+    -fx-fill: -c-window-max-soft;
+    -fx-stroke: -c-window-max-soft;
+    -fx-stroke-type: inside;
+}
+
+/* ---------- 个性化页：配色方案缩略图 ----------
+ * 卡片根节点同时挂 theme-scope 与对应主题的 tokens.css，
+ * 因此下面这些类在经典卡与米白卡里会取到各自主题的令牌。
+ */
+.theme-preview-card {
+    -fx-background-color: -c-bg;
+    -fx-background-radius: 8;
+}
+.theme-preview-panel {
+    -fx-background-color: -c-surface;
+    -fx-background-radius: 8 8 0 0;
+}
+.theme-preview-window {
+    -fx-background-color: -c-preview-window;
+    -fx-background-radius: 6;
+    -fx-border-color: -c-preview-border;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+}
+.theme-preview-name {
+    -fx-background-color: -c-titlebar;
+    -fx-background-radius: 0 0 8 8;
+}
+.theme-preview-label {
+    -fx-text-fill: -c-preview-text;
+}
+.theme-preview-bar {
+    -fx-fill: -c-titlebar;
+}
+.theme-preview-sidebar {
+    -fx-fill: -c-preview-sidebar;
+}
+.theme-preview-item {
+    -fx-fill: -c-preview-item;
+}
+.theme-preview-item-selected {
+    -fx-fill: -c-preview-item-selected;
+}
+.theme-preview-line {
+    -fx-fill: -c-preview-line;
+}
+.theme-preview-block {
+    -fx-fill: -c-preview-block;
+}
+/* 缩略图圆点只有填充，不参与描边（与原样式一致） */
+.theme-preview-dot-close {
+    -fx-fill: -c-window-close;
+}
+.theme-preview-dot-max {
+    -fx-fill: -c-window-max;
+}
+.theme-preview-accent {
+    -fx-fill: -c-preview-accent;
+}
