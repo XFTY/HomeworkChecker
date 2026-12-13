@@ -21,7 +21,7 @@ JavaFX 25.0.1（controls/fxml/web）、FastJSON 2.0.47、OkHttp 4.12.0、CommonM
 **MVC + Service Layer**：
 
 - **Model**：`Idf`（全局状态池，静态变量共享配置/语言包/缓存）
-- **View**：24 FXML + 39 主题 CSS（darkness 默认）
+- **View**：25 FXML + 39 主题 CSS（darkness 默认）
 - **图标资源**：`resources/com/xfty/homeworkchecker/icon/` 下按主题分两套完整图标集——`darkness/`（白色线性图标）与 `light/`（黑色线性图标），两者文件名与子目录结构一一对应；彩色图标（`网络.png`、`card/删除.png`、`red.png`、`green.png`）两套共用且内容相同。`logo.png`、`logo-classic.png`、`background/` 不随主题变化，留在 `icon/` 根目录
 - **Controller**：`controller/` 处理 FXML 事件与 UI 状态
 - **Service**：`service/` 封装业务逻辑，`service/ui/` 按模块分子包
@@ -117,7 +117,7 @@ repeatedly.start         # 激活信号文件(临时)
 
 ## Controller ↔ FXML 映射
 
-**直接绑定（FXML 内 `fx:controller`）**：`mainPage`→MainPage；`about`/`settings/about`→About；`eggPlant`→EggPlant；`languageChooser`→languageChooser；`loadHistoryHomework`、`historyHomeworkChecker`；`settings/{index,homeworkArea,initTemplateEditor,updater,reset,dataBaseEditor,cloudsync}`；`setupWizard`→SetupWizardController。
+**直接绑定（FXML 内 `fx:controller`）**：`mainPage`→MainPage；`about`/`settings/about`→About；`eggPlant`→EggPlant；`languageChooser`→languageChooser；`loadHistoryHomework`、`historyHomeworkChecker`；`settings/{index,homeworkArea,personalization,initTemplateEditor,updater,reset,dataBaseEditor,cloudsync}`；`setupWizard`→SetupWizardController。
 
 **无独立控制器（被动态加载）**：`cardItem`（CardUiService）、`updateWhat`/`openSourceLicence`（About）、`setupWizard/{welcome,language,fontSettings,initialTemplate,finish}`（SetupWizardController）。
 
@@ -127,7 +127,7 @@ repeatedly.start         # 激活信号文件(临时)
 |---|---|---|
 | `Entry` | `setupWizard` / `mainPage` | 独立 `Stage` |
 | `TopButtonService.{Settings,HistoryHomework,About}Service` | `settings/index`、`loadHistoryHomework`、`about` | `PopupService.showPopup()`→`centerShowingArea` |
-| `Index` | `settings/{homeworkArea,dataBaseEditor,reset,updater,about,cloudsync}`、`languageChooser`、`historyHomeworkChecker` | `rightShowingArea.setContent()` |
+| `Index` | `settings/{homeworkArea,personalization,dataBaseEditor,reset,updater,about,cloudsync}`、`languageChooser`、`historyHomeworkChecker` | `rightShowingArea.setContent()` |
 | `LoadHistoryHomework` | `historyHomeworkChecker` | 独立模态 `Stage` |
 | `About` | `updateWhat`、`openSourceLicence`、`eggPlant` | 独立模态 `Stage` |
 

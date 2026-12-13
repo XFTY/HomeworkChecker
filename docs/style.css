@@ -422,6 +422,26 @@ body {
   animation: pulse 4s ease-in-out infinite;
 }
 
+/* Hero 主界面预览图：外框与卡片保持同一套玻璃质感 */
+.hero-shot {
+  margin: 3rem auto 0;
+  max-width: 860px;
+  padding: 0.5rem;
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+}
+
+.hero-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
 @keyframes pulse {
   0%, 100% { transform: scale(1); opacity: 0.5; }
   50% { transform: scale(1.1); opacity: 0.8; }
@@ -634,136 +654,364 @@ section {
   font-size: 0.95rem;
 }
 
-/* Download Section */
+/* Download Section：上下两个独立的「岛」 */
 .download {
   max-width: 1000px;
   margin: 0 auto;
 }
 
-.download-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-  margin-bottom: 1.5rem;
+.download-island {
+  padding: 1.75rem 2rem;
 }
 
-.download-card {
-  padding: 2.5rem 2rem;
-  text-align: center;
+/* 岛之间的水平分割靠留白完成，避免再画一条分隔线 */
+.download-island + .download-island {
+  margin-top: 2rem;
 }
 
-.download-header {
-  margin-bottom: 2rem;
+/* 锚点滚动时给固定导航栏留出高度 */
+.assets-island {
+  scroll-margin-top: 90px;
 }
 
-.download-icon {
-  width: 56px;
-  height: 56px;
-  margin-bottom: 1rem;
+.island-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
 }
 
-.download-header h3 {
-  font-size: 1.35rem;
-  margin-bottom: 0.75rem;
+.island-head h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
-.download-header p {
+.island-note {
+  margin-left: auto;
+  font-size: 0.85rem;
   color: var(--text-secondary);
-  font-size: 0.9rem;
-  line-height: 1.5;
 }
 
-.download-btn {
+/* 岛二标题栏里的「回到最新版本」按钮同样靠右 */
+.island-head > .btn {
+  margin-left: auto;
+}
+
+/* 加载中 / 加载失败的状态行 */
+.island-state {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  min-height: 48px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.mini-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(90, 156, 240, 0.25);
+  border-top-color: var(--accent-blue);
+  border-radius: 50%;
+  animation: loaderSpin 1s linear infinite;
+}
+
+/* ===== 岛一：系统识别与推荐 ===== */
+.recommend-body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.detected {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.detected-icon {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+}
+
+.detected-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.4;
+}
+
+.detected-os {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.detected-sub {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+/* 推荐文件信息与左侧系统识别之间用竖线分开 */
+.file-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--border-color);
+}
+
+.file-version {
+  font-size: 0.78rem;
+  color: var(--accent-blue);
+}
+
+.file-name {
+  font-family: 'JetBrains Mono', Consolas, Monaco, monospace;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.file-size {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+/* 推荐文件下方的哈希行：截断显示 + 复制按钮 */
+.file-hash {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.recommend-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* 次要操作按钮：透明底 + 细边框 */
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.btn-ghost:hover {
+  color: var(--text-primary);
+  border-color: rgba(90, 156, 240, 0.5);
+  background: rgba(90, 156, 240, 0.08);
+}
+
+.btn-small {
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+  border-radius: 10px;
+}
+
+.island-foot {
+  margin-top: 1.25rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  opacity: 0.75;
+}
+
+/* ===== 岛二：安装包行（最新版本与历史版本共用） ===== */
+.asset-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.asset-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  transition: background 0.2s ease;
+}
+
+.asset-row:hover {
+  background: rgba(90, 156, 240, 0.08);
+}
+
+/* SHA-256：截断显示 + 一键复制 */
+.asset-hash {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.875rem 2rem;
-  border-radius: 12px;
-  font-size: 1rem;
-  font-weight: 500;
-  text-decoration: none;
-  transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.hash {
+  font-family: 'JetBrains Mono', Consolas, Monaco, monospace;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  vertical-align: middle;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
   cursor: pointer;
-  border: none;
+  vertical-align: middle;
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
 
-.download-btn img {
-  width: 20px;
-  height: 20px;
+.copy-btn:hover {
+  background: rgba(90, 156, 240, 0.12);
+  border-color: rgba(90, 156, 240, 0.3);
 }
 
-/* Gitee 卡片 */
-.gitee-card {
-  --gitee: #e6461a;
-  --glow-color: rgba(230, 70, 26, 0.15);
-  --glow-shadow: rgba(230, 70, 26, 0.3);
+.copy-btn.copied {
+  border-color: rgba(90, 156, 240, 0.4);
 }
 
-.gitee-card:hover {
-  border-color: rgba(230, 70, 26, 0.25);
-  box-shadow: 
-    0 16px 48px rgba(0, 0, 0, 0.4),
-    0 0 40px rgba(230, 70, 26, 0.1),
-    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
-    0 1px 0 rgba(255, 255, 255, 0.2) inset;
+.copy-icon {
+  width: 14px;
+  height: 14px;
 }
 
-.gitee-icon {
+.os-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', Consolas, Monaco, monospace;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+/* ===== 岛二：历史版本 tag 列表 ===== */
+.version-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.version-item {
+  border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.02);
 }
 
-.gitee-btn {
-  background: var(--gitee, #e6461a);
-  color: white;
-  box-shadow: 0 4px 15px rgba(230, 70, 26, 0.3);
-}
-
-.gitee-btn:hover {
-  background: #f0552a;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(230, 70, 26, 0.4);
-}
-
-/* 系统要求卡片 */
-.system-req-card {
-  padding: 2rem 2.5rem;
-}
-
-.system-requirements {
+.version-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
   text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
 }
 
-.system-requirements h4 {
-  font-size: 1.1rem;
-  margin-bottom: 1rem;
+.version-head:hover {
+  background: rgba(90, 156, 240, 0.08);
+}
+
+.version-tag {
+  font-family: 'JetBrains Mono', Consolas, Monaco, monospace;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
-.system-requirements ul {
-  list-style: none;
-  padding: 0;
+.badge-latest {
+  padding: 0.05rem 0.45rem;
+  font-size: 0.7rem;
+  color: var(--accent-blue);
+  background: rgba(90, 156, 240, 0.15);
+  border: 1px solid rgba(90, 156, 240, 0.35);
+  border-radius: 999px;
 }
 
-.system-requirements li {
-  padding: 0.75rem 1rem 0.75rem 1.5rem;
-  margin-bottom: 0.5rem;
-  border-left: 3px solid var(--accent-blue);
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 0 8px 8px 0;
-  transition: all 0.25s ease;
+.version-date {
+  margin-left: auto;
+  font-size: 0.8rem;
   color: var(--text-secondary);
-  font-size: 0.95rem;
 }
 
-.system-requirements li:hover {
-  background: rgba(90, 156, 240, 0.08);
-  border-left-color: var(--accent-blue-hover);
-  transform: translateX(4px);
+.version-count {
+  min-width: 4.5rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-align: right;
 }
 
-.system-requirements li:last-child {
-  border-left-color: #888;
+.chevron {
+  width: 1rem;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  transition: transform 0.25s ease;
+}
+
+.chevron.open {
+  transform: rotate(90deg);
+}
+
+.version-assets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 0.25rem 0;
+}
+
+/* 平台与架构：旧版本命名无法解析时该格为空，保持与其他行对齐 */
+.asset-platform,
+.asset-size {
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* 文件名吃掉剩余宽度，其余单元格按内容宽度排布；
+   旧版本解析不出平台时不渲染该单元格，不会留下空白列 */
+.asset-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--text-primary);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.asset-name:hover {
+  color: var(--accent-blue);
+}
+
+.dl-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dl-icon {
+  width: 16px;
+  height: 16px;
 }
 
 /* Tech Stack Section */
@@ -901,14 +1149,53 @@ section {
     height: 350px !important;
   }
   
-  .download-grid {
+  /* 移动端：岛一的三列（系统 / 文件 / 按钮）改为纵向排列 */
+  .recommend-body {
     grid-template-columns: 1fr;
+    gap: 1rem;
   }
-  
-  .download-card {
-    padding: 2rem 1.5rem;
+
+  .file-meta {
+    padding-left: 0;
+    border-left: none;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border-color);
   }
-  
+
+  .download-island {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .version-date {
+    display: none;
+  }
+
+  /* 窄屏：第一行放图标、文件名、体积与下载，哈希换到第二行，避免整行溢出 */
+  .asset-row {
+    flex-wrap: wrap;
+    gap: 0.3rem 0.6rem;
+    padding: 0.5rem 0.5rem;
+  }
+
+  /* 平台文字在窄屏省略，图标已能区分平台 */
+  .asset-row .asset-platform {
+    display: none;
+  }
+
+  .asset-row .asset-name {
+    flex: 1 1 0;
+    min-width: 40%;
+  }
+
+  .asset-row .asset-hash {
+    flex: 1 1 100%;
+  }
+
+  .hero-shot {
+    margin-top: 2rem;
+    padding: 0.35rem;
+  }
+
   .features-grid,
   .tech-grid {
     grid-template-columns: 1fr;

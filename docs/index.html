@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HomeworkChecker - 教室作业展示利器</title>
+  <meta name="description" content="HomeworkChecker：把当天的作业投到教室大屏上的桌面软件。支持隐式保存、提醒卡片、每日自动刷新、历史作业查询与一键截屏。">
+  <title>HomeworkChecker - 教室大屏作业展示</title>
   <link rel="icon" href="pic/icons/logo.png" type="image/png">
   <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
   <!-- Vue 3 -->
@@ -70,21 +71,25 @@
       <p class="hero-subtitle">{{ t('subtitle') }}</p>
       <div class="hero-features">
         <div class="feature-tag">
-          <img src="pic/icons/数据.png" alt="保存">
+          <img src="pic/icons/数据.png" alt="隐式保存">
           <span>{{ t('autoSave') }}</span>
         </div>
         <div class="feature-tag">
-          <img src="pic/icons/历史.png" alt="历史">
-          <span>{{ t('historyQuery') }}</span>
+          <img src="pic/icons/关于.png" alt="提醒卡片">
+          <span>{{ t('reminderCard') }}</span>
         </div>
         <div class="feature-tag">
-          <img src="pic/icons/网络.png" alt="多语言">
-          <span>{{ t('multiLang') }}</span>
+          <img src="pic/icons/历史.png" alt="历史作业">
+          <span>{{ t('historyHomework') }}</span>
         </div>
       </div>
       <div class="hero-buttons">
         <a href="#download" class="btn btn-primary">{{ t('downloadNow') }}</a>
-        <a href="https://github.com/XFTY/HomeworkChecker" target="_blank" class="btn btn-secondary">{{ t('viewDocs') }}</a>
+        <a href="https://github.com/XFTY/HomeworkChecker" target="_blank" class="btn btn-secondary">{{ t('viewSource') }}</a>
+      </div>
+      <!-- 主界面预览图：取自 README 首图 -->
+      <div class="hero-shot">
+        <img src="pic/new-readme/title.png" alt="HomeworkChecker 主界面">
       </div>
     </div>
     <div class="hero-glow"></div>
@@ -104,26 +109,34 @@
       
       <div class="glass-card feature-card">
         <div class="card-icon">
-          <img src="pic/icons/历史.png" alt="历史查询">
+          <img src="pic/icons/关于.png" alt="提醒卡片">
         </div>
-        <h3>{{ t('historyQueryTitle') }}</h3>
-        <p>{{ t('historyQueryDesc') }}</p>
-      </div>
-      
-      <div class="glass-card feature-card">
-        <div class="card-icon">
-          <img src="pic/icons/网络.png" alt="多语言">
-        </div>
-        <h3>{{ t('multiLangTitle') }}</h3>
-        <p>{{ t('multiLangDesc') }}</p>
+        <h3>{{ t('reminderCardTitle') }}</h3>
+        <p>{{ t('reminderCardDesc') }}</p>
       </div>
       
       <div class="glass-card feature-card">
         <div class="card-icon">
           <img src="pic/icons/lock/lock.png" alt="锁定机制">
         </div>
-        <h3>{{ t('lockMechanismTitle') }}</h3>
-        <p>{{ t('lockMechanismDesc') }}</p>
+        <h3>{{ t('lockTitle') }}</h3>
+        <p>{{ t('lockDesc') }}</p>
+      </div>
+      
+      <div class="glass-card feature-card">
+        <div class="card-icon">
+          <img src="pic/icons/重置.png" alt="每日自动刷新">
+        </div>
+        <h3>{{ t('dailyRefreshTitle') }}</h3>
+        <p>{{ t('dailyRefreshDesc') }}</p>
+      </div>
+      
+      <div class="glass-card feature-card">
+        <div class="card-icon">
+          <img src="pic/icons/历史.png" alt="历史作业查询">
+        </div>
+        <h3>{{ t('historyHomeworkTitle') }}</h3>
+        <p>{{ t('historyHomeworkDesc') }}</p>
       </div>
       
       <div class="glass-card feature-card">
@@ -132,14 +145,6 @@
         </div>
         <h3>{{ t('screenshotTitle') }}</h3>
         <p>{{ t('screenshotDesc') }}</p>
-      </div>
-      
-      <div class="glass-card feature-card">
-        <div class="card-icon">
-          <img src="pic/icons/设置.png" alt="个性化设置">
-        </div>
-        <h3>{{ t('customSettingsTitle') }}</h3>
-        <p>{{ t('customSettingsDesc') }}</p>
       </div>
     </div>
   </section>
@@ -151,7 +156,7 @@
       <el-carousel :interval="4000" motion-blur height="500px">
         <el-carousel-item v-for="(item, index) in screenshots" :key="index">
           <div class="glass-card screenshot-card">
-            <img :src="item.image" :alt="t(item.title)">
+            <img :src="item.image" :alt="t(item.caption)">
             <div class="screenshot-caption">{{ t(item.caption) }}</div>
           </div>
         </el-carousel-item>
@@ -159,43 +164,147 @@
     </div>
   </section>
 
-  <!-- Download Section -->
+  <!-- Download Section：上下两个独立的「岛」 -->
   <section id="download" class="download">
     <h2 class="section-title">{{ t('downloadNow') }}</h2>
-    <div class="download-grid">
-      <div class="glass-card download-card">
-        <div class="download-header">
-          <img src="pic/icons/进入.png" alt="" class="download-icon">
-          <h3>GitHub Releases</h3>
-          <p>{{ t('githubReleasesDesc') }}</p>
-        </div>
-        <a href="https://github.com/XFTY/HomeworkChecker/releases" target="_blank" class="btn btn-primary btn-large download-btn">
-          <img src="pic/icons/进入.png" alt="下载">
-          {{ t('goToGithub') }}
-        </a>
+
+    <!-- 岛一：按访问者系统推荐最新安装包 -->
+    <div class="glass-card download-island recommend-island">
+      <div class="island-head">
+        <h3>{{ t('recommendTitle') }}</h3>
+        <span class="island-note">{{ t('recommendNote') }}</span>
       </div>
-      <div class="glass-card download-card gitee-card">
-        <div class="download-header">
-          <img src="pic/icons/进入.png" alt="" class="download-icon">
-          <h3>Gitee Releases</h3>
-          <p>{{ t('giteeReleasesDesc') }}</p>
-        </div>
-        <a href="https://gitee.com/XFTYC/HomeworkChecker/releases" target="_blank" class="btn btn-large download-btn gitee-btn">
-          <img src="pic/icons/进入.png" alt="下载">
-          {{ t('goToGitee') }}
-        </a>
+
+      <!-- 正在请求 GitHub API -->
+      <div v-if="dlState === 'loading'" class="island-state">
+        <span class="mini-spinner"></span>
+        <span>{{ t('dlLoading') }}</span>
       </div>
+
+      <!-- 请求失败且无可用缓存：退回到 Releases 页面 -->
+      <div v-else-if="dlState === 'error'" class="island-state">
+        <span>{{ t('dlError') }}</span>
+        <a class="btn btn-secondary btn-small" :href="releasesPageUrl" target="_blank" rel="noopener">{{ t('gotoReleases') }}</a>
+      </div>
+
+      <!-- 识别成功 -->
+      <div v-else class="recommend-body">
+        <div class="detected">
+          <img class="detected-icon" :src="platformIcon(detected.os)" :alt="platformLabel(detected.os)">
+          <div class="detected-text">
+            <span class="detected-os">{{ detectedLabel }}</span>
+            <span class="detected-sub">{{ t('detectedHint') }}</span>
+          </div>
+        </div>
+
+        <div class="file-meta">
+          <template v-if="recommended">
+            <span class="file-version">v{{ latest.label }}</span>
+            <span class="file-name">{{ recommended.name }}</span>
+            <span class="file-size">{{ formatSize(recommended.size) }}</span>
+            <span v-if="recommended.sha256" class="file-hash">
+              {{ t('colHash') }}
+              <code class="hash" :title="recommended.sha256">{{ shortHash(recommended.sha256) }}</code>
+              <button class="copy-btn" :class="{ copied: copiedHash === recommended.sha256 }" :aria-label="t('copyHash')" :title="copiedHash === recommended.sha256 ? t('copied') : t('copyHash')" @click="copyHash(recommended.sha256)">
+                <img v-if="copiedHash !== recommended.sha256" class="copy-icon" src="https://api.iconify.design/mdi/content-copy.svg?color=%239a9a9a" alt="">
+                <img v-else class="copy-icon" src="https://api.iconify.design/mdi/check.svg?color=%235a9cf0" alt="">
+              </button>
+            </span>
+          </template>
+          <template v-else>
+            <span class="file-name">{{ t('noMatch') }}</span>
+          </template>
+        </div>
+
+        <div class="recommend-actions">
+          <a v-if="recommended" class="btn btn-primary" :href="recommended.url">
+            <img src="https://api.iconify.design/mdi/download.svg?color=%23ffffff" alt="">
+            {{ t('download') }}
+          </a>
+          <button v-else class="btn btn-secondary" @click="scrollToAssets">{{ t('browseAll') }}</button>
+          <button class="btn btn-ghost" @click="toggleHistoryView">{{ showHistory ? t('backLatest') : t('historyDownload') }}</button>
+        </div>
+      </div>
+
+      <p class="island-foot">{{ t('apiNote') }}</p>
     </div>
-    <div class="glass-card system-req-card">
-      <div class="system-requirements">
-        <h4>{{ t('systemRequirements') }}</h4>
-        <ul>
-          <li>{{ t('osRequirement') }}</li>
-          <li>{{ t('no32bitNote') }}</li>
-          <li>{{ t('cpuRequirement') }}</li>
-          <li>{{ t('diskRequirement') }}</li>
-          <li>{{ t('macLinuxComing') }}</li>
-        </ul>
+
+    <!-- 岛二：最新版本全部安装包（表格）/ 历史版本 tag 列表 -->
+    <div id="assets-island" class="glass-card download-island assets-island">
+      <div class="island-head">
+        <h3>{{ showHistory ? t('historyTitle') : t('latestAssetsTitle') }}</h3>
+        <button v-if="showHistory" class="btn btn-ghost btn-small" @click="backToLatest">{{ t('backLatest') }}</button>
+        <span v-else-if="latest" class="island-note">
+          v{{ latest.label }} · {{ assets.length }} {{ t('fileCount') }}
+        </span>
+        <span v-else-if="dlState === 'ready'" class="island-note">{{ t('noVersions') }}</span>
+      </div>
+
+      <div v-if="dlState === 'loading'" class="island-state">
+        <span class="mini-spinner"></span>
+        <span>{{ t('dlLoading') }}</span>
+      </div>
+
+      <div v-else-if="dlState === 'error'" class="island-state">
+        <span>{{ t('dlError') }}</span>
+        <a class="btn btn-secondary btn-small" :href="releasesPageUrl" target="_blank" rel="noopener">{{ t('gotoReleases') }}</a>
+      </div>
+
+      <!-- 最新版本：每个安装包一行，与历史版本共用同一套行样式 -->
+      <div v-else-if="!showHistory" class="asset-list">
+        <div v-for="asset in assets" :key="asset.name" class="asset-row">
+          <img class="os-icon" :src="platformIcon(asset.os)" :alt="platformLabel(asset.os)">
+          <span v-if="asset.os !== 'unknown'" class="asset-platform">{{ platformLabel(asset.os) }} · {{ archLabel(asset.arch) }}</span>
+          <span class="asset-name mono">{{ asset.name }}</span>
+          <span class="asset-hash">
+            <template v-if="asset.sha256">
+              <code class="hash" :title="asset.sha256">{{ shortHash(asset.sha256) }}</code>
+              <button class="copy-btn" :class="{ copied: copiedHash === asset.sha256 }" :aria-label="t('copyHash')" :title="copiedHash === asset.sha256 ? t('copied') : t('copyHash')" @click="copyHash(asset.sha256)">
+                <img v-if="copiedHash !== asset.sha256" class="copy-icon" src="https://api.iconify.design/mdi/content-copy.svg?color=%239a9a9a" alt="">
+                <img v-else class="copy-icon" src="https://api.iconify.design/mdi/check.svg?color=%235a9cf0" alt="">
+              </button>
+            </template>
+            <span v-else class="hash">-</span>
+          </span>
+          <span class="asset-size">{{ formatSize(asset.size) }}</span>
+          <a class="dl-link" :href="asset.url" :title="t('download')">
+            <img class="dl-icon" src="https://api.iconify.design/mdi/download.svg?color=%235a9cf0" alt="">
+          </a>
+        </div>
+      </div>
+
+      <!-- 历史版本：点击 tag 展开该版本的全部文件 -->
+      <div v-else class="version-list">
+        <div v-for="version in versions" :key="version.tag" class="version-item">
+          <button class="version-head" @click="toggleTag(version.tag)">
+            <span class="version-tag">v{{ version.label }}</span>
+            <span v-if="latest && version.tag === latest.tag" class="badge-latest">{{ t('latestBadge') }}</span>
+            <span class="version-date">{{ formatDate(version.published_at) }}</span>
+            <span class="version-count">{{ version.assets.length }} {{ t('fileCount') }}</span>
+            <span class="chevron" :class="{ open: isOpen(version.tag) }">›</span>
+          </button>
+          <div v-show="isOpen(version.tag)" class="version-assets">
+            <!-- 复制按钮不能放进链接里，因此整行用 div，仅文件名与下载图标是链接 -->
+            <div v-for="asset in version.assets" :key="asset.name" class="asset-row">
+              <img class="os-icon" :src="platformIcon(asset.os)" :alt="platformLabel(asset.os)">
+              <span v-if="asset.os !== 'unknown'" class="asset-platform">{{ platformLabel(asset.os) }} · {{ archLabel(asset.arch) }}</span>
+              <a class="asset-name mono" :href="asset.url">{{ asset.name }}</a>
+              <span class="asset-hash">
+                <code v-if="asset.sha256" class="hash" :title="asset.sha256">{{ shortHash(asset.sha256) }}</code>
+                <span v-else class="hash">-</span>
+                <button v-if="asset.sha256" class="copy-btn" :class="{ copied: copiedHash === asset.sha256 }" :aria-label="t('copyHash')" :title="copiedHash === asset.sha256 ? t('copied') : t('copyHash')" @click="copyHash(asset.sha256)">
+                  <img v-if="copiedHash !== asset.sha256" class="copy-icon" src="https://api.iconify.design/mdi/content-copy.svg?color=%239a9a9a" alt="">
+                  <img v-else class="copy-icon" src="https://api.iconify.design/mdi/check.svg?color=%235a9cf0" alt="">
+                </button>
+              </span>
+              <span class="asset-size">{{ formatSize(asset.size) }}</span>
+              <a class="dl-link" :href="asset.url" :title="t('download')">
+                <img class="dl-icon" src="https://api.iconify.design/mdi/download.svg?color=%235a9cf0" alt="">
+              </a>
+            </div>
+          </div>
+        </div>
+        <p v-if="!versions.length" class="island-state">{{ t('noVersions') }}</p>
       </div>
     </div>
   </section>
@@ -226,7 +335,7 @@
         <h3>{{ t('keyDependencies') }}</h3>
         <div class="tech-items">
           <div class="tech-item">
-            <span class="tech-name">FastJSON2</span>
+            <span class="tech-name">FastJSON2 2.0.47</span>
             <span class="tech-desc">{{ t('jsonParse') }}</span>
           </div>
           <div class="tech-item">
@@ -234,11 +343,11 @@
             <span class="tech-desc">{{ t('httpRequest') }}</span>
           </div>
           <div class="tech-item">
-            <span class="tech-name">Logback</span>
+            <span class="tech-name">Logback 1.5.13</span>
             <span class="tech-desc">{{ t('logging') }}</span>
           </div>
           <div class="tech-item">
-            <span class="tech-name">CommonMark</span>
+            <span class="tech-name">CommonMark 0.21.0</span>
             <span class="tech-desc">{{ t('markdownRender') }}</span>
           </div>
         </div>

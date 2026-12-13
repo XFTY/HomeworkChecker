@@ -36,6 +36,8 @@ public class Index implements Initializable {
     @FXML
     private AnchorPane languageSettingsButton;
     @FXML
+    private AnchorPane personalizationButton;
+    @FXML
     private AnchorPane initialDataButton;
     @FXML
     private AnchorPane dataBaseEditorButton;
@@ -71,6 +73,12 @@ public class Index implements Initializable {
     @FXML
     private void onLanguageSettingsClicked() {
         loadSection("languageChooser", "fxml/languageChooser.fxml", languageSettingsButton);
+    }
+
+    /** 个性化：切换右侧为配色方案选择界面 */
+    @FXML
+    private void onPersonalizationClicked() {
+        loadSection("personalization", "/com/xfty/homeworkchecker/fxml/settings/personalization.fxml", personalizationButton);
     }
 
     @FXML
@@ -142,7 +150,7 @@ public class Index implements Initializable {
         }
 
         for (AnchorPane btn : new AnchorPane[]{
-            fontSettingsButton, languageSettingsButton, initialDataButton,
+            fontSettingsButton, languageSettingsButton, personalizationButton, initialDataButton,
             dataBaseEditorButton, resetButton, updaterButton, aboutSettingsButton,
             cloudSyncSettingsButton
         }) {
