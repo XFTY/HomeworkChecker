@@ -24,6 +24,12 @@ public class FileInitManager {
     private static final Logger logger = LoggerFactory.getLogger(FileInitManager.class);
 
     /**
+     * 程序当前支持的 config.json 版本。
+     * 升级时同步修改：modelConfig.json 的 configVersion、本常量、{@link #migrateConfig} 内的升级步骤。
+     */
+    private static final int CURRENT_CONFIG_VERSION = 2;
+
+    /**
      * 检测是否为首次运行（判断 ~/homeworkChecker/ 目录是否存在）
      *
      * @return true 表示首次运行
@@ -178,12 +184,53 @@ public class FileInitManager {
             JSONObject configJson = JSON.parseObject(configContent);
             JSONObject modelConfigJson = JSON.parseObject(modelConfigContent);
 
-            // 检查 config.json 是否包含 modelConfig.json 中的所有键
+            // 低版本配置升级到当前版本（仅追加新键，不删除用户已有设置）
+            migrateConfig(configJson, configFile);
+
+            // 检查 config.json 是否包含 modelConfig.json 中的所有键（迁移后检查，避免误报新增键）
             checkKeys(modelConfigJson, configJson, "");
 
             logger.info("Configuration file check completed");
         } catch (Exception e) {
             logger.error("Error checking config file", e);
+        }
+    }
+
+    /**
+     * 将低版本 config.json 升级到 {@link #CURRENT_CONFIG_VERSION}，并把结果写回文件。
+     * <p>
+     * 各版本变更：
+     * <ul>
+     *   <li>v1 → v2：新增 {@code theme} 配色方案字段，缺失时写入默认的经典配色。</li>
+     * </ul>
+     * 升级只追加键，用户原有的字体、数据库路径等设置保持不变；已是当前版本时直接返回。
+     * </p>
+     *
+     * @param configJson 已解析的用户配置
+     * @param configFile 用户 config.json 文件
+     */
+    private void migrateConfig(JSONObject configJson, File configFile) {
+        try {
+            // 旧版配置可能没有 configVersion 字段，按 v1 处理
+            int version = configJson.getIntValue("configVersion", 1);
+            if (version >= CURRENT_CONFIG_VERSION) {
+                return;
+            }
+
+            // v1 → v2：补上配色方案字段，默认沿用经典（深色）配色
+            if (version < 2) {
+                String theme = configJson.getString("theme");
+                if (theme == null || theme.isBlank()) {
+                    configJson.put("theme", Idf.THEME_CLASSIC);
+                }
+            }
+
+            configJson.put("configVersion", CURRENT_CONFIG_VERSION);
+            FileUtils.writeStringToFile(configFile, configJson.toJSONString(), StandardCharsets.UTF_8);
+            logger.info("Migrated config.json from version {} to {}", version, CURRENT_CONFIG_VERSION);
+        } catch (Exception e) {
+            // 升级失败时不阻塞启动：读取侧对缺失的 theme 有默认值兜底
+            logger.error("Error migrating config.json", e);
         }
     }
 

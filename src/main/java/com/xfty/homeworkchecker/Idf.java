@@ -16,6 +16,11 @@ public class Idf {
     public static String softwareVersion = "1.7.0-rc3";
     public static boolean UpdaterTestMode = false;
 
+    /** 配色方案代码：HomeworkChecker 经典（深色） */
+    public static final String THEME_CLASSIC = "classic";
+    /** 配色方案代码：米白色（暖色浅色调） */
+    public static final String THEME_CREAM = "cream";
+
     public static String year;
     public static String month;
     public static String day;
