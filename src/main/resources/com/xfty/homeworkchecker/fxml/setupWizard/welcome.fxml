@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
-<AnchorPane prefHeight="470.0" prefWidth="840.0" style="-fx-background-color: transparent;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="470.0" prefWidth="840.0" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" styleClass="bg-transparent" >
    <children>
       <VBox fx:id="rootContainer" alignment="CENTER" prefHeight="470.0" prefWidth="840.0" spacing="15.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
@@ -18,19 +18,19 @@
                         <Image url="@../../icon/logo.png" />
                      </image>
                   </ImageView>
-                  <Label fx:id="appNameLabel" text="HomeworkChecker" textFill="WHITE">
+                  <Label fx:id="appNameLabel" text="HomeworkChecker" >
                      <font>
                         <Font size="28.0" />
                      </font>
                   </Label>
                </children>
             </Pane>
-            <Label fx:id="welcomeTitle" textFill="WHITE">
+            <Label fx:id="welcomeTitle" >
                <font>
                   <Font size="48.0" />
                </font>
             </Label>
-            <Label fx:id="welcomeSubtitle" textFill="#9c9c9c">
+            <Label fx:id="welcomeSubtitle" styleClass="text-muted" >
                <font>
                   <Font size="18.0" />
                </font>

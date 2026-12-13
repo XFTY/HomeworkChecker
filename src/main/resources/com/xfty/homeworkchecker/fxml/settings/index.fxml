@@ -11,19 +11,19 @@
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="509.0" prefWidth="818.0" style="-fx-background-color: #1e1e1e; -fx-background-radius: 20;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xfty.homeworkchecker.controller.settings.Index">
+<AnchorPane prefHeight="509.0" prefWidth="818.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xfty.homeworkchecker.controller.settings.Index" styleClass="window-root" >
    <children>
-      <AnchorPane fx:id="topTag" layoutX="66.0" layoutY="44.0" prefHeight="34.0" prefWidth="488.0" style="-fx-background-color: #323232; -fx-background-radius: 20 20 0 0;" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <AnchorPane fx:id="topTag" layoutX="66.0" layoutY="44.0" prefHeight="34.0" prefWidth="488.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" styleClass="window-titlebar" >
          <children>
             <HBox alignment="CENTER_LEFT" layoutY="45.0" prefHeight="34.0" prefWidth="60.0" spacing="7.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="0.0">
                <children>
-                   <Circle fx:id="windowCloseButton" fill="#f96057" radius="8.0" stroke="#f96057" strokeType="INSIDE" />
-                   <Circle fx:id="windowZoomButton" fill="#33c748" radius="8.0" stroke="#33c748" strokeType="INSIDE" />
+                   <Circle fx:id="windowCloseButton" radius="8.0" strokeType="INSIDE" styleClass="window-dot-close" />
+                   <Circle fx:id="windowZoomButton" radius="8.0" strokeType="INSIDE" styleClass="window-dot-max" />
                </children>
             </HBox>
             <HBox alignment="CENTER" layoutX="106.0" layoutY="-36.0" prefHeight="100.0" prefWidth="200.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="100.0" AnchorPane.rightAnchor="100.0" AnchorPane.topAnchor="0.0">
                <children>
-                  <Label text="%settings.title" textFill="WHITE">
+                  <Label text="%settings.title" >
                      <font>
                         <Font size="15.0" />
                      </font>
@@ -32,18 +32,18 @@
             </HBox>
          </children>
       </AnchorPane>
-      <ScrollPane fx:id="rightShowingArea" fitToHeight="true" fitToWidth="true" layoutX="248.8" layoutY="92.0" prefHeight="476.0" prefWidth="569.0" style="-fx-background-radius: 0,0,0,0;" stylesheets="@../../theme/darkness/scroolPane/scroolPane.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="249.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="33.0">
+      <ScrollPane fx:id="rightShowingArea" fitToHeight="true" fitToWidth="true" layoutX="248.8" layoutY="92.0" prefHeight="476.0" prefWidth="569.0" style="-fx-background-radius: 0,0,0,0;" stylesheets="@../../theme/controls/scroolPane/scroolPane.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="249.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="33.0">
          <content>
             <AnchorPane prefHeight="255.0" prefWidth="555.0">
                <children>
                   <VBox alignment="TOP_CENTER" layoutX="228.0" prefHeight="144.0" prefWidth="555.0" spacing="10.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                      <children>
-                        <Label text="%settings.index.welcome" textFill="WHITE">
+                        <Label text="%settings.index.welcome" >
                            <font>
                               <Font size="22.0" />
                            </font>
                         </Label>
-                        <Label text="%settings.index.clickToStart" textFill="WHITE">
+                        <Label text="%settings.index.clickToStart" >
                            <font>
                               <Font size="14.0" />
                            </font>
@@ -59,20 +59,20 @@
                </children>
             </AnchorPane>
          </content></ScrollPane>
-      <ScrollPane fitToWidth="true" layoutY="34.0" prefHeight="476.0" prefWidth="249.0" stylesheets="@../../theme/darkness/scroolPane/scroolPane.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="33.0">
+      <ScrollPane fitToWidth="true" layoutY="34.0" prefHeight="476.0" prefWidth="249.0" stylesheets="@../../theme/controls/scroolPane/scroolPane.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="33.0">
          <content>
             <VBox alignment="TOP_CENTER" prefHeight="461.0" prefWidth="235.0" spacing="5.0">
                <children>
-                  <AnchorPane fx:id="fontSettingsButton" onMouseClicked="#onFontSettingsClicked" prefHeight="45.0" prefWidth="263.0" style="-fx-background-color: #1e1e1e; -fx-background-radius: 10;">
+                  <AnchorPane fx:id="fontSettingsButton" onMouseClicked="#onFontSettingsClicked" prefHeight="45.0" prefWidth="263.0" styleClass="nav-button" >
                      <children>
-                        <HBox alignment="CENTER_LEFT" layoutX="84.0" layoutY="24.0" prefHeight="46.0" prefWidth="196.0" spacing="10.0" style="-fx-background-color: transparent;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <HBox alignment="CENTER_LEFT" layoutX="84.0" layoutY="24.0" prefHeight="46.0" prefWidth="196.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0" styleClass="bg-transparent" >
                            <children>
                               <ImageView fitHeight="28.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../../icon/darkness/字体.png" />
                                  </image>
                               </ImageView>
-                              <Label prefHeight="20.0" prefWidth="207.0" text="%settings.index.font" textFill="WHITE">
+                              <Label prefHeight="20.0" prefWidth="207.0" text="%settings.index.font" >
                                  <font>
                                     <Font size="15.0" />
                                  </font>
@@ -99,16 +99,16 @@
                         </HBox>
                      </children>
                   </AnchorPane>
-                  <AnchorPane fx:id="languageSettingsButton" onMouseClicked="#onLanguageSettingsClicked" prefHeight="45.0" prefWidth="263.0" style="-fx-background-color: #1e1e1e; -fx-background-radius: 10;">
+                  <AnchorPane fx:id="languageSettingsButton" onMouseClicked="#onLanguageSettingsClicked" prefHeight="45.0" prefWidth="263.0" styleClass="nav-button" >
                      <children>
-                        <HBox alignment="CENTER_LEFT" layoutX="84.0" layoutY="24.0" prefHeight="46.0" prefWidth="188.0" spacing="10.0" style="-fx-background-color: transparent;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <HBox alignment="CENTER_LEFT" layoutX="84.0" layoutY="24.0" prefHeight="46.0" prefWidth="188.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0" styleClass="bg-transparent" >
                            <children>
                               <ImageView fitHeight="28.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../../icon/darkness/操作-翻译.png" />
                                  </image>
                               </ImageView>
-                              <Label prefHeight="20.0" prefWidth="207.0" text="%settings.index.language" textFill="WHITE">
+                              <Label prefHeight="20.0" prefWidth="207.0" text="%settings.index.language" >
                                  <font>
                                     <Font size="15.0" />
                                  </font>
@@ -136,16 +136,16 @@
                      </children>
                   </AnchorPane>
                    <!-- 个性化：配色方案选择入口，位于“语言”与“初始内容”之间 -->
-                   <AnchorPane fx:id="personalizationButton" onMouseClicked="#onPersonalizationClicked" prefHeight="45.0" prefWidth="263.0" style="-fx-background-color: #1e1e1e; -fx-background-radius: 10;">
+                   <AnchorPane fx:id="personalizationButton" onMouseClicked="#onPersonalizationClicked" prefHeight="45.0" prefWidth="263.0" styleClass="nav-button" >
                      <children>
-                        <HBox alignment="CENTER_LEFT" layoutX="84.0" layoutY="24.0" prefHeight="46.0" prefWidth="188.0" spacing="10.0" style="-fx-background-color: transparent;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <HBox alignment="CENTER_LEFT" layoutX="84.0" layoutY="24.0" prefHeight="46.0" prefWidth="188.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0" styleClass="bg-transparent" >
                            <children>
                               <ImageView fitHeight="28.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../../icon/darkness/主题_调色盘.png" />
                                  </image>
                               </ImageView>
-                              <Label prefHeight="20.0" prefWidth="207.0" text="%settings.index.personalization" textFill="WHITE">
+                              <Label prefHeight="20.0" prefWidth="207.0" text="%settings.index.personalization" >
                                  <font>
                                     <Font size="15.0" />
                                  </font>
@@ -172,16 +172,16 @@
                         </HBox>
                      </children>
                   </AnchorPane>
-                   <AnchorPane fx:id="initialDataButton" onMouseClicked="#onSetInitialDataClicked" prefHeight="45.0" prefWidth="263.0" style="-fx-background-color: #1e1e1e; -fx-background-radius: 10;">
+                   <AnchorPane fx:id="initialDataButton" onMouseClicked="#onSetInitialDataClicked" prefHeight="45.0" prefWidth="263.0" styleClass="nav-button" >
                      <children>
-                        <HBox alignment="CENTER_LEFT" layoutX="84.0" layoutY="24.0" prefHeight="46.0" prefWidth="192.0" spacing="10.0" style="-fx-background-color: transparent;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <HBox alignment="CENTER_LEFT" layoutX="84.0" layoutY="24.0" prefHeight="46.0" prefWidth="192.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0" styleClass="bg-transparent" >
                            <children>
                               <ImageView fitHeight="28.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../../icon/darkness/历史.png" />
                                  </image>
                               </ImageView>
-                              <Label prefHeight="20.0" prefWidth="207.0" text="%settings.index.initialContent" textFill="WHITE">
+                              <Label prefHeight="20.0" prefWidth="207.0" text="%settings.index.initialContent" >
                                  <font>
                                     <Font size="15.0" />
                                  </font>
@@ -208,16 +208,16 @@
                         </HBox>
                      </children>
                   </AnchorPane>
-                   <AnchorPane fx:id="dataBaseEditorButton" onMouseClicked="#onDataBaseEditorClicked" prefHeight="45.0" prefWidth="263.0" style="-fx-background-color: #1e1e1e; -fx-background-radius: 10;">
+                   <AnchorPane fx:id="dataBaseEditorButton" onMouseClicked="#onDataBaseEditorClicked" prefHeight="45.0" prefWidth="263.0" styleClass="nav-button" >
                      <children>
-                        <HBox alignment="CENTER_LEFT" layoutX="84.0" layoutY="24.0" prefHeight="46.0" prefWidth="188.0" spacing="10.0" style="-fx-background-color: transparent;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <HBox alignment="CENTER_LEFT" layoutX="84.0" layoutY="24.0" prefHeight="46.0" prefWidth="188.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0" styleClass="bg-transparent" >
                            <children>
                               <ImageView fitHeight="28.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../../icon/darkness/数据.png" />
                                  </image>
                               </ImageView>
-                              <Label prefHeight="20.0" prefWidth="207.0" text="%settings.index.databaseEditor" textFill="WHITE">
+                              <Label prefHeight="20.0" prefWidth="207.0" text="%settings.index.databaseEditor" >
                                  <font>
                                     <Font size="15.0" />
                                  </font>
@@ -244,16 +244,16 @@
                         </HBox>
                      </children>
                   </AnchorPane>
-                  <AnchorPane fx:id="updaterButton" onMouseClicked="#onUpdaterClicked" prefHeight="45.0" prefWidth="263.0" style="-fx-background-color: #1e1e1e; -fx-background-radius: 10;">
+                  <AnchorPane fx:id="updaterButton" onMouseClicked="#onUpdaterClicked" prefHeight="45.0" prefWidth="263.0" styleClass="nav-button" >
                      <children>
-                        <HBox alignment="CENTER_LEFT" layoutX="84.0" layoutY="24.0" prefHeight="46.0" prefWidth="186.0" spacing="10.0" style="-fx-background-color: transparent;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <HBox alignment="CENTER_LEFT" layoutX="84.0" layoutY="24.0" prefHeight="46.0" prefWidth="186.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0" styleClass="bg-transparent" >
                            <children>
                               <ImageView fitHeight="28.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../../icon/darkness/检测更新.png" />
                                  </image>
                               </ImageView>
-                              <Label prefHeight="20.0" prefWidth="207.0" text="%settings.index.updater" textFill="WHITE">
+                              <Label prefHeight="20.0" prefWidth="207.0" text="%settings.index.updater" >
                                  <font>
                                     <Font size="15.0" />
                                  </font>
@@ -280,16 +280,16 @@
                         </HBox>
                      </children>
                   </AnchorPane>
-                  <AnchorPane fx:id="resetButton" onMouseClicked="#onResetClicked" prefHeight="45.0" prefWidth="263.0" style="-fx-background-color: #1e1e1e; -fx-background-radius: 10;">
+                  <AnchorPane fx:id="resetButton" onMouseClicked="#onResetClicked" prefHeight="45.0" prefWidth="263.0" styleClass="nav-button" >
                      <children>
-                        <HBox alignment="CENTER_LEFT" layoutX="84.0" layoutY="24.0" prefHeight="46.0" prefWidth="186.0" spacing="10.0" style="-fx-background-color: transparent;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <HBox alignment="CENTER_LEFT" layoutX="84.0" layoutY="24.0" prefHeight="46.0" prefWidth="186.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0" styleClass="bg-transparent" >
                            <children>
                               <ImageView fitHeight="28.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../../icon/darkness/重置.png" />
                                  </image>
                               </ImageView>
-                              <Label prefHeight="20.0" prefWidth="207.0" text="%settings.index.reset" textFill="WHITE">
+                              <Label prefHeight="20.0" prefWidth="207.0" text="%settings.index.reset" >
                                  <font>
                                     <Font size="15.0" />
                                  </font>
@@ -316,16 +316,16 @@
                         </HBox>
                      </children>
                    </AnchorPane>
-                   <AnchorPane fx:id="aboutSettingsButton" onMouseClicked="#onAboutSettingsClicked" prefHeight="45.0" prefWidth="263.0" style="-fx-background-color: #1e1e1e; -fx-background-radius: 10;">
+                   <AnchorPane fx:id="aboutSettingsButton" onMouseClicked="#onAboutSettingsClicked" prefHeight="45.0" prefWidth="263.0" styleClass="nav-button" >
                       <children>
-                         <HBox alignment="CENTER_LEFT" layoutX="84.0" layoutY="24.0" prefHeight="46.0" prefWidth="186.0" spacing="10.0" style="-fx-background-color: transparent;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
+                         <HBox alignment="CENTER_LEFT" layoutX="84.0" layoutY="24.0" prefHeight="46.0" prefWidth="186.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0" styleClass="bg-transparent" >
                             <children>
                                <ImageView fitHeight="28.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                                   <image>
                                      <Image url="@../../icon/darkness/关于.png" />
                                   </image>
                                </ImageView>
-                               <Label prefHeight="20.0" prefWidth="207.0" text="%settings.index.about" textFill="WHITE">
+                               <Label prefHeight="20.0" prefWidth="207.0" text="%settings.index.about" >
                                   <font>
                                      <Font size="15.0" />
                                   </font>
@@ -352,16 +352,16 @@
                          </HBox>
                       </children>
                    </AnchorPane>
-                   <AnchorPane fx:id="cloudSyncSettingsButton" disable="true" onMouseClicked="#onCloudSyncSettingsClicked" opacity="0.0" prefHeight="45.0" prefWidth="263.0" style="-fx-background-color: #1e1e1e; -fx-background-radius: 10;">
+                   <AnchorPane fx:id="cloudSyncSettingsButton" disable="true" onMouseClicked="#onCloudSyncSettingsClicked" opacity="0.0" prefHeight="45.0" prefWidth="263.0" styleClass="nav-button" >
                      <children>
-                        <HBox alignment="CENTER_LEFT" layoutX="84.0" layoutY="24.0" prefHeight="46.0" prefWidth="186.0" spacing="10.0" style="-fx-background-color: transparent;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <HBox alignment="CENTER_LEFT" layoutX="84.0" layoutY="24.0" prefHeight="46.0" prefWidth="186.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0" styleClass="bg-transparent" >
                            <children>
                               <ImageView fitHeight="28.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../../icon/darkness/云.png" />
                                  </image>
                               </ImageView>
-                              <Label prefHeight="20.0" prefWidth="207.0" text="云同步服务" textFill="WHITE">
+                              <Label prefHeight="20.0" prefWidth="207.0" text="云同步服务" >
                                  <font>
                                     <Font size="15.0" />
                                  </font>

@@ -130,7 +130,7 @@ public class CardRenderer {
         timeRow.setAlignment(Pos.CENTER_LEFT);
         timeRow.getStyleClass().add("card-timestamp-row");
 
-        ImageView timeIcon = CardUiFactory.buildIcon("icon/darkness/card/时间.png", cardFontSize * 0.8);
+        ImageView timeIcon = CardUiFactory.buildIcon("card/时间.png", cardFontSize * 0.8);
         timeRow.getChildren().addAll(timeIcon, timeLabel);
 
         // persistent 表示该卡片跨日期保留，界面上用额外标签提示用户
@@ -249,7 +249,7 @@ public class CardRenderer {
 
         // 按钮图标略小于正文基础字号
         double btnIconSize = cardFontSize * 0.9;
-        Button deleteBtn = CardUiFactory.buildIconButton("icon/darkness/card/删除.png", btnIconSize, "card-action-button", "danger");
+        Button deleteBtn = CardUiFactory.buildIconButton("card/删除.png", btnIconSize, "card-action-button", "danger");
         // 解锁状态下点击删除按钮先展示卡片内确认层，确认后才真正删除
         deleteBtn.setOnAction(e -> {
             if (!Idf.editableProperty.get()) {
@@ -263,7 +263,7 @@ public class CardRenderer {
         if (isImageCard) {
             buttonBar.getChildren().add(deleteBtn);
         } else {
-            Button editBtn = CardUiFactory.buildIconButton("icon/darkness/card/编辑.png", btnIconSize, "card-action-button");
+            Button editBtn = CardUiFactory.buildIconButton("card/编辑.png", btnIconSize, "card-action-button");
             editBtn.setOnAction(e -> onEdit.accept(currentIndex));
             // 登记编辑按钮引用：某张卡片进入编辑态时，CardListAnimator 会渐隐其他卡片的编辑按钮
             cardRoot.getProperties().put(CardUiFactory.EDIT_BUTTON_PROPERTY, editBtn);

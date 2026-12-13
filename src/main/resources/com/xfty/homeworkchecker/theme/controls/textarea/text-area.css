@@ -1,12 +1,12 @@
 /* 现代化扁平风格的TextArea样式，适配深色主题 */
 .text-area {
     /* 基础样式 */
-    -fx-background-color: #2d2d2d;
-    -fx-text-fill: #ffffff;
+    -fx-background-color: -c-surface-alt;
+    -fx-text-fill: -c-text;
     
     /* 边框设置 */
     -fx-border-width: 1px;
-    -fx-border-color: #3e3e3e;
+    -fx-border-color: -c-border;
     -fx-background-radius: 6px;
     -fx-border-radius: 6px;
     
@@ -17,32 +17,32 @@
 /* TextArea内部文本区域样式 */
 .text-area .content {
     /* 文本区域背景 */
-    -fx-background-color: #2d2d2d;
-    -fx-text-fill: #ffffff;
+    -fx-background-color: -c-surface-alt;
+    -fx-text-fill: -c-text;
 }
 
 /* 滚动条样式 */
 .text-area .scroll-bar:horizontal .thumb,
 .text-area .scroll-bar:vertical .thumb {
-    -fx-background-color: #5a5a5a;
+    -fx-background-color: -c-border-strong;
     -fx-background-insets: 0;
     -fx-background-radius: 3px;
 }
 
 .text-area .scroll-bar:horizontal .thumb:hover,
 .text-area .scroll-bar:vertical .thumb:hover {
-    -fx-background-color: #6a6a6a;
+    -fx-background-color: -c-thumb-hover;
 }
 
 .text-area .scroll-bar:horizontal .thumb:pressed,
 .text-area .scroll-bar:vertical .thumb:pressed {
-    -fx-background-color: #4a4a4a;
+    -fx-background-color: -c-hover;
 }
 
 /* 滚动条轨道 */
 .text-area .scroll-bar:horizontal .track,
 .text-area .scroll-bar:vertical .track {
-    -fx-background-color: #3a3a3a;
+    -fx-background-color: -c-selected;
     -fx-border-color: transparent;
     -fx-pref-width: 14px;
     -fx-pref-height: 14px;
@@ -58,7 +58,7 @@
 /* 箭头按钮 */
 .text-area .scroll-bar .increment-arrow,
 .text-area .scroll-bar .decrement-arrow {
-    -fx-background-color: #ffffff;
+    -fx-background-color: -c-text;
     -fx-shape: "M 0 0 L 4 4 L 0 8 Z";
     -fx-scale-shape: false;
     -fx-padding: 3px;
@@ -66,26 +66,26 @@
 
 /* 焦点状态 */
 .text-area:focused {
-    -fx-border-color: #5a9cf0;
+    -fx-border-color: -c-accent-soft;
     -fx-border-width: 1px;
 }
 
 /* 禁用状态 */
 .text-area:disabled {
     -fx-opacity: 1.0;
-    -fx-border-color: #2d2d2d;
+    -fx-border-color: -c-surface-alt;
 }
 
 /* 自定义右键菜单 */
 .edit-main-context-menu {
-    -fx-background-color: #2d2d2d;
-    -fx-border-color: #3e3e3e;
+    -fx-background-color: -c-surface-alt;
+    -fx-border-color: -c-border;
     -fx-border-width: 1px;
     -fx-border-radius: 6px;
     -fx-background-radius: 6px;
     -fx-padding: 4px 0;
     -fx-min-width: 200px;
-    -fx-text-fill: #ffffff;
+    -fx-text-fill: -c-text;
 }
 
 .edit-main-context-menu .menu-item {
@@ -95,23 +95,23 @@
 }
 
 .edit-main-context-menu .menu-item .label {
-    -fx-text-fill: #ffffff;
+    -fx-text-fill: -c-text;
 }
 
 .edit-main-context-menu .menu-item:hover {
-    -fx-background-color: #3a3a3a;
+    -fx-background-color: -c-selected;
 }
 
 .edit-main-context-menu .menu-item:focused {
-    -fx-background-color: #3e3e3e;
+    -fx-background-color: -c-border;
 }
 
 .edit-main-context-menu .menu-item:disabled .label {
-    -fx-text-fill: #666666;
+    -fx-text-fill: -c-button-secondary-hover;
     -fx-opacity: 1.0;
 }
 
 .edit-main-context-menu .separator .line {
-    -fx-background-color: #3e3e3e;
+    -fx-background-color: -c-border;
     -fx-padding: 0 16px;
 }

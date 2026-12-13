@@ -125,7 +125,7 @@ public class CardConfirmViews {
         // 标题行：垃圾桶图标 +「确认删除？」，标题字号大于说明文字
         HBox titleRow = new HBox(8);
         titleRow.setAlignment(Pos.CENTER_LEFT);
-        ImageView trashIcon = CardUiFactory.buildIcon("icon/darkness/card/删除.png", cardFontSize * 1.1);
+        ImageView trashIcon = CardUiFactory.buildIcon("card/删除.png", cardFontSize * 1.1);
         Label titleLabel = new Label(Idf.userLanguageBundle.getString("card.delete.confirm.title"));
         titleLabel.getStyleClass().add("card-delete-confirm-title");
         titleLabel.setFont(Font.font(cardFontFamily, FontWeight.BOLD, cardFontSize));
@@ -348,19 +348,19 @@ public class CardConfirmViews {
                                 boolean hasFullContent) {
         // 弹窗根容器：深色背景 + 20px 圆角，固定 400x200 便于居中展示
         AnchorPane root = new AnchorPane();
-        root.setStyle("-fx-background-color: #1e1e1e; -fx-background-radius: 20;");
+        root.getStyleClass().add("window-root");
         root.setPrefSize(400, 200);
 
         // 标题：白色 18px，距顶部与左侧各 20px
         Label titleLabel = new Label(Idf.userLanguageBundle.getString("card.save.confirm.title"));
-        titleLabel.setTextFill(Color.WHITE);
+
         titleLabel.setFont(new Font(18));
         AnchorPane.setTopAnchor(titleLabel, 20.0);
         AnchorPane.setLeftAnchor(titleLabel, 20.0);
 
         // 提示文案：浅灰色 14px，允许自动换行，占据标题下方区域
         Label messageLabel = new Label(Idf.userLanguageBundle.getString("card.save.confirm.message"));
-        messageLabel.setTextFill(Color.web("#cccccc"));
+        messageLabel.getStyleClass().add("text-secondary");
         messageLabel.setFont(new Font(14));
         messageLabel.setWrapText(true);
         AnchorPane.setTopAnchor(messageLabel, 55.0);
@@ -372,22 +372,19 @@ public class CardConfirmViews {
             ? Idf.userLanguageBundle.getString("card.save.confirm.save")
             : Idf.userLanguageBundle.getString("card.save.confirm.return.edit");
         Button saveBtn = new Button(saveText);
-        saveBtn.getStyleClass().addAll("card-edit-text-button", "primary");
+        saveBtn.getStyleClass().addAll("card-edit-text-button", "primary", "confirm-dialog-button", "confirm-dialog-primary");
         saveBtn.setOnAction(e -> onSave.run());
-        // 绿色主按钮（#4CAF50）
-        saveBtn.setStyle("-fx-text-fill: white; -fx-background-color: #4CAF50; -fx-background-radius: 5; -fx-padding: 6 16;");
+        // 绿色主按钮（-c-success）
 
         Button discardBtn = new Button(Idf.userLanguageBundle.getString("card.save.confirm.discard"));
-        discardBtn.getStyleClass().addAll("card-edit-text-button", "danger");
+        discardBtn.getStyleClass().addAll("card-edit-text-button", "danger", "confirm-dialog-button", "confirm-dialog-danger");
         discardBtn.setOnAction(e -> onDiscard.run());
-        // 红色危险按钮（#f44336）
-        discardBtn.setStyle("-fx-text-fill: white; -fx-background-color: #f44336; -fx-background-radius: 5; -fx-padding: 6 16;");
+        // 红色危险按钮（-c-danger-hover）
 
         Button cancelBtn = new Button(Idf.userLanguageBundle.getString("card.cancel"));
-        cancelBtn.getStyleClass().addAll("card-edit-text-button");
+        cancelBtn.getStyleClass().addAll("card-edit-text-button", "confirm-dialog-button", "confirm-dialog-secondary");
         cancelBtn.setOnAction(e -> onCancel.run());
-        // 灰色次要按钮（#555555）
-        cancelBtn.setStyle("-fx-text-fill: white; -fx-background-color: #555555; -fx-background-radius: 5; -fx-padding: 6 16;");
+        // 灰色次要按钮（-c-button-secondary）
 
         // 按钮靠右排列，距底部与左右各 20px
         HBox buttonBar = new HBox(10, saveBtn, discardBtn, cancelBtn);

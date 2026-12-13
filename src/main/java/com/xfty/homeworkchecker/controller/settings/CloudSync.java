@@ -1,5 +1,6 @@
 package com.xfty.homeworkchecker.controller.settings;
 
+import com.xfty.homeworkchecker.service.ui.theme.ThemeService;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -241,8 +242,9 @@ public class CloudSync implements Initializable{
         String originalText = testConnectButton.getText();
         String originalStyle = testConnectButton.getStyle();
 
-        Color lightGreen = Color.web("#66bb6a");
-        Color darkGreen = Color.web("#1b5e20");
+        // 连接成功的高亮使用主题里的成功渐变绿
+        Color lightGreen = ThemeService.palette().color("shot-green-light");
+        Color darkGreen = ThemeService.palette().color("shot-green-dark");
 
         testConnectButton.setText(SUCCESS_TEXT);
 
@@ -297,7 +299,7 @@ public class CloudSync implements Initializable{
     }
 
     /**
-     * 读取按钮当前背景色，取不到时回退到默认深灰 #2d2d2d。
+     * 读取按钮当前背景色，取不到时回退到主题的正文区底色。
      *
      * @return 按钮背景色
      */
@@ -309,6 +311,6 @@ public class CloudSync implements Initializable{
                 return (Color) fill;
             }
         }
-        return Color.web("#2d2d2d");
+        return ThemeService.palette().color("surface-alt");
     }
 }

@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.web.WebView?>
-<AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="409.0" prefWidth="550.0" style="-fx-background-color: #1e1e1e;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xfty.homeworkchecker.controller.settings.Updater">
+<AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="409.0" prefWidth="550.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xfty.homeworkchecker.controller.settings.Updater" styleClass="page-root" >
    <children>
-      <Label layoutX="14.0" layoutY="21.0" text="%updater.title" textFill="WHITE" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="21.0">
+      <Label layoutX="14.0" layoutY="21.0" text="%updater.title" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="21.0">
          <font>
             <Font size="18.0" />
          </font>
@@ -20,23 +21,28 @@
                   <Image url="@../../icon/darkness/检测更新.png" />
                </image>
             </ImageView>
-            <Label fx:id="updaterTitle" layoutX="40.0" layoutY="17.0" text="" textFill="WHITE">
+            <Label fx:id="updaterTitle" layoutX="40.0" layoutY="17.0" text="" >
                <font>
                   <Font size="15.0" />
                </font>
             </Label>
-            <Label fx:id="updaterSubTitle" layoutX="40.0" layoutY="37.0" text="" textFill="#9c9c9c" />
+            <Label fx:id="updaterSubTitle" layoutX="40.0" layoutY="37.0" text="" styleClass="text-muted" />
             <!-- 扁平化进度条：6px 胶囊高度，纯色轨道 + 纯色强调色进度，配色见 progress-bar.css -->
             <!-- 皮肤默认高度约 19px，需同时锁定 min/max，否则 prefHeight 会被抬高 -->
-            <ProgressBar fx:id="updaterProcess" layoutY="64.0" maxHeight="6.0" minHeight="6.0" prefHeight="6.0" prefWidth="540.0" progress="0.0" styleClass="flat-progress-bar" stylesheets="@../../theme/darkness/progress-bar.css" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.20000000000004547" />
+            <ProgressBar fx:id="updaterProcess" layoutY="64.0" maxHeight="6.0" minHeight="6.0" prefHeight="6.0" prefWidth="540.0" progress="0.0" styleClass="flat-progress-bar" stylesheets="@../../theme/controls/progress-bar.css" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.20000000000004547" />
          </children>
       </AnchorPane>
       <AnchorPane fx:id="updaterBody" prefHeight="270.0" prefWidth="413.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="132.0">
          <children>
             <HBox alignment="CENTER_RIGHT" prefHeight="33.0" prefWidth="200.0" spacing="5.0" AnchorPane.bottomAnchor="14.0" AnchorPane.rightAnchor="14.0">
                <children>
-                  <Button fx:id="updaterCheckUpdate" mnemonicParsing="false" styleClass="functional-button" stylesheets="@../../theme/darkness/button/functional-button.css" text="%updater.checkUpdate" />
-                  <Button fx:id="updaterInstallNow" disable="true" mnemonicParsing="false" style="-fx-background-color: #0080ff;" styleClass="functional-button" stylesheets="@../../theme/darkness/button/functional-button.css" text="%updater.installNow" />
+                  <Button fx:id="updaterCheckUpdate" mnemonicParsing="false" styleClass="functional-button" stylesheets="@../../theme/controls/button/functional-button.css" text="%updater.checkUpdate" />
+                  <Button fx:id="updaterInstallNow" disable="true" mnemonicParsing="false" stylesheets="@../../theme/controls/button/functional-button.css" text="%updater.installNow">
+                     <styleClass>
+                        <String fx:value="functional-button" />
+                        <String fx:value="accent-fill" />
+                     </styleClass>
+                  </Button>
                </children>
             </HBox>
             <WebView fx:id="updaterWebView" opacity="0.0" prefHeight="195.0" prefWidth="384.0" AnchorPane.bottomAnchor="55.0" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="23.0" />

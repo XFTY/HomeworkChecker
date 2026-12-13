@@ -1,5 +1,6 @@
 package com.xfty.homeworkchecker.controller;
 
+import com.xfty.homeworkchecker.service.ui.theme.ThemeService;
 import com.alibaba.fastjson2.JSONArray;
 import com.xfty.homeworkchecker.Idf;
 import com.xfty.homeworkchecker.service.ui.loadHistoryHomework.ButtonStateManagerService;
@@ -235,7 +236,10 @@ public class LoadHistoryHomework implements Initializable {
             Stage stageNl = new Stage();
             stageNl.setTitle(Idf.userLanguageBundle.getString("loadhistory.window.title"));
             stageNl.initModality(Modality.APPLICATION_MODAL);
-            stageNl.setScene(new Scene(root));
+            Scene historyScene = new Scene(root);
+            // 历史作业窗口按当前配色方案装配主题
+            ThemeService.apply(historyScene);
+            stageNl.setScene(historyScene);
 
             Label showDate = (Label) root.lookup("#showDate");
             showDate.setText(date + " | "+Idf.userLanguageBundle.getString("loadhistory.window.titleD"));

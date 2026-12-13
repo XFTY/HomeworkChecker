@@ -1,4 +1,5 @@
 package com.xfty.homeworkchecker.service.ui.mainPage.toolbar;
+import com.xfty.homeworkchecker.service.ui.theme.ThemeService;
 import com.xfty.homeworkchecker.service.ui.mainPage.card.ReminderCardService;
 
 import com.xfty.homeworkchecker.Idf;
@@ -127,12 +128,12 @@ public class ScreenshotService {
             Canvas canvas = new Canvas(imageWidth, totalHeight);
             GraphicsContext gc = canvas.getGraphicsContext2D();
 
-            // 日期栏背景（#1e1e1e）
-            gc.setFill(Color.web("#1e1e1e"));
+            // 日期栏背景（-c-bg）
+            gc.setFill(ThemeService.palette().color("bg"));
             gc.fillRect(0, 0, imageWidth, headerHeight);
 
-            // 日期栏底部 1 逻辑像素的分隔线（#3a3a3a）
-            gc.setStroke(Color.web("#3a3a3a"));
+            // 日期栏底部 1 逻辑像素的分隔线（-c-selected）
+            gc.setStroke(ThemeService.palette().color("selected"));
             gc.setLineWidth(renderScale);
             gc.strokeLine(0, headerHeight - renderScale / 2, imageWidth, headerHeight - renderScale / 2);
 
@@ -141,15 +142,15 @@ public class ScreenshotService {
             Text measureText = new Text(dateText);
             measureText.setFont(dateFont);
             double textHeight = measureText.getLayoutBounds().getHeight();
-            gc.setFill(Color.WHITE);
+            gc.setFill(ThemeService.palette().color("text"));
             gc.fillText(dateText, 16 * renderScale, (headerHeight - textHeight) / 2 + textHeight * 0.85);
 
-            // 正文背景（#2d2d2d）
-            gc.setFill(Color.web("#2d2d2d"));
+            // 正文背景（-c-surface-alt）
+            gc.setFill(ThemeService.palette().color("surface-alt"));
             gc.fillRect(0, headerHeight, imageWidth, contentAreaHeight);
 
             // 逐行绘制正文；0.85 行高同样是基线位置修正
-            gc.setFill(Color.WHITE);
+            gc.setFill(ThemeService.palette().color("text"));
             gc.setFont(contentFont);
             double y = headerHeight + padding + lineHeight * 0.85;
             for (String line : wrappedLines) {
@@ -220,11 +221,11 @@ public class ScreenshotService {
                         double imgW = dims[0];
                         double imgH = dims[1];
 
-                        // 分隔条背景（#252525），顶部一条 1 逻辑像素高光（#555555）
-                        finalGc.setFill(Color.web("#252525"));
+                        // 分隔条背景（-c-bg-raised），顶部一条 1 逻辑像素高光（-c-button-secondary）
+                        finalGc.setFill(ThemeService.palette().color("bg-raised"));
                         finalGc.fillRect(0, currentY, imageWidth, separatorHeight);
 
-                        finalGc.setStroke(Color.web("#555555"));
+                        finalGc.setStroke(ThemeService.palette().color("button-secondary"));
                         finalGc.setLineWidth(renderScale);
                         finalGc.strokeLine(0, currentY + renderScale / 2, imageWidth, currentY + renderScale / 2);
 
@@ -234,7 +235,7 @@ public class ScreenshotService {
                         Text labelMeasure = new Text(labelText);
                         labelMeasure.setFont(contentFont);
                         double labelH = labelMeasure.getLayoutBounds().getHeight();
-                        finalGc.setFill(Color.web("#cccccc"));
+                        finalGc.setFill(ThemeService.palette().color("text-secondary"));
                         finalGc.fillText(labelText, padding,
                             currentY + (separatorHeight - labelH) / 2 + labelH * 0.85);
 
@@ -359,8 +360,8 @@ public class ScreenshotService {
         String originalStyle = screenShotButton.getStyle();
 
         // 浅绿（闪烁高亮）与深绿（闪烁暗部）
-        Color lightGreen = Color.web("#66bb6a");
-        Color darkGreen = Color.web("#1b5e20");
+        Color lightGreen = ThemeService.palette().color("shot-green-light");
+        Color darkGreen = ThemeService.palette().color("shot-green-dark");
 
         String successText = Idf.userLanguageBundle.getString("mainpage.snapshot.success.button");
         screenShotButton.setText(successText);
@@ -419,7 +420,7 @@ public class ScreenshotService {
     /**
      * 读取截屏按钮当前的背景色，用于动画起点/终点。
      * <p>
-     * 若按钮没有背景或背景不是纯色，则回退为默认深灰 {@code #2d2d2d}。
+     * 若按钮没有背景或背景不是纯色，则回退为正文区底色 {@code -c-surface-alt}。
      * </p>
      *
      * @return 按钮当前背景色
@@ -432,7 +433,7 @@ public class ScreenshotService {
                 return (Color) fill;
             }
         }
-        return Color.web("#2d2d2d");
+        return ThemeService.palette().color("surface-alt");
     }
 
     /**

@@ -4,14 +4,14 @@
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
-<AnchorPane style="-fx-background-color: #1e1e1e;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xfty.homeworkchecker.controller.settings.InitTemplateEditor">
+<AnchorPane xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xfty.homeworkchecker.controller.settings.InitTemplateEditor" styleClass="page-root" >
    <children>
-      <Label fx:id="showDate" layoutX="14.0" layoutY="10.0" textFill="WHITE">
+      <Label fx:id="showDate" layoutX="14.0" layoutY="10.0" >
          <font>
             <Font size="21.0" />
          </font>
       </Label>
-      <Label fx:id="statusDisplay" layoutX="14.0" layoutY="38.0" textFill="WHITE" />
-      <TextArea fx:id="editMain" wrapText="true" stylesheets="@../../theme/darkness/textarea/text-area.css" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="5.0" AnchorPane.topAnchor="60.0" />
+      <Label fx:id="statusDisplay" layoutX="14.0" layoutY="38.0" />
+      <TextArea fx:id="editMain" wrapText="true" stylesheets="@../../theme/controls/textarea/text-area.css" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="5.0" AnchorPane.topAnchor="60.0" />
    </children>
 </AnchorPane>

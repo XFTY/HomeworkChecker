@@ -1,5 +1,7 @@
 package com.xfty.homeworkchecker.service.ui.mainPage.card;
 
+import com.xfty.homeworkchecker.service.ui.theme.ThemeService;
+import com.xfty.homeworkchecker.service.ui.theme.ThemeIcons;
 import com.xfty.homeworkchecker.Entry;
 import com.xfty.homeworkchecker.model.CardItem;
 import javafx.scene.control.Button;
@@ -41,14 +43,14 @@ public final class CardUiFactory {
     /**
      * 从 classpath 加载图标并设置尺寸。
      *
-     * @param path 资源类路径（相对于 classpath 根）
+     * @param path 相对于图标主题目录的路径，如 {@code card/警告.png}（目录由配色方案决定）
      * @param size 图标边长（像素）
      * @return 设置好尺寸的 ImageView
-     * @throws NullPointerException 当资源不存在时（提前暴露资源缺失问题）
      */
     public static ImageView buildIcon(String path, double size) {
-        ImageView view = new ImageView(new Image(Objects.requireNonNull(
-            Entry.class.getResourceAsStream(path))));
+        ImageView view = new ImageView();
+        // 由主题服务按当前配色方案选择 darkness / light 图标，并记录逻辑路径便于切换时刷新
+        ThemeIcons.setIcon(view, path);
         view.getStyleClass().add("card-icon");
         view.setFitWidth(size);
         view.setFitHeight(size);
@@ -80,9 +82,9 @@ public final class CardUiFactory {
      */
     public static ImageView buildSeverityIcon(CardItem.Severity severity, double size) {
         String iconPath = switch (severity) {
-            case WARNING -> "icon/darkness/card/警告.png";
-            case CRITICAL -> "icon/darkness/card/严重.png";
-            default -> "icon/darkness/card/提示.png";
+            case WARNING -> "card/警告.png";
+            case CRITICAL -> "card/严重.png";
+            default -> "card/提示.png";
         };
         return buildIcon(iconPath, size);
     }

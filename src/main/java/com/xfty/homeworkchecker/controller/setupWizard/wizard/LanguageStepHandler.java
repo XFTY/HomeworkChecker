@@ -1,5 +1,6 @@
 package com.xfty.homeworkchecker.controller.setupWizard.wizard;
 
+import com.xfty.homeworkchecker.service.ui.theme.ThemeService;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
@@ -53,13 +54,13 @@ public class LanguageStepHandler {
                 button.setOnMouseEntered(e -> {
                     String selectedCode = getSelectedLanguageCode();
                     if (!code.equals(selectedCode)) {
-                        button.setStyle("-fx-background-color: #4a4a4a; -fx-background-radius: 10;");
+                        button.setStyle("-fx-background-color: " + ThemeService.palette().hex("hover") + "; -fx-background-radius: 10;");
                     }
                 });
                 button.setOnMouseExited(e -> {
                     String selectedCode = getSelectedLanguageCode();
                     if (!code.equals(selectedCode)) {
-                        button.setStyle("-fx-background-color: #575757; -fx-background-radius: 10;");
+                        button.setStyle("-fx-background-color: " + ThemeService.palette().hex("choice") + "; -fx-background-radius: 10;");
                     }
                 });
             }
@@ -123,13 +124,13 @@ public class LanguageStepHandler {
         if (grid != null) {
             for (Node node : grid.getChildren()) {
                 if (node instanceof AnchorPane btn) {
-                    btn.setStyle("-fx-background-color: #575757; -fx-background-radius: 10;");
+                    btn.setStyle("-fx-background-color: " + ThemeService.palette().hex("choice") + "; -fx-background-radius: 10;");
                 }
             }
         }
         AnchorPane selectedBtn = (AnchorPane) root.lookup("#" + getLanguageButtonId(languageCode));
         if (selectedBtn != null) {
-            selectedBtn.setStyle("-fx-background-color: #3a3a3a; -fx-background-radius: 10;");
+            selectedBtn.setStyle("-fx-background-color: " + ThemeService.palette().hex("selected") + "; -fx-background-radius: 10;");
         }
 
         if (onLanguageChanged != null) {
