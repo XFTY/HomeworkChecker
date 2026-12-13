@@ -98,6 +98,7 @@ MainPage:
 
 - `ThemeService.apply(Scene)`：按 `PersonalizationService.getThemeCode()` 给窗口挂上 `tokens.css` + `app.css` 并同步图标；所有 `new Scene(...)`（Entry、About、LoadHistoryHomework、DataBaseEditor 等 8 处）都要调用。首次调用发生在 skin 构建之前，图标另排一次 `Platform.runLater` 补刷。
 - **即时换肤**：`ThemeService.applyTheme(code)` 写 config、摘掉旧主题令牌、给所有 `Window` 重挂新令牌、重刷图标，再通知订阅者重绘 Java 侧颜色（导航高亮、配色卡外圈）。订阅用弱引用，订阅方需用字段持有回调，否则会被回收。
+- **动态加载要补图标**：设置弹窗（`PopupService.showPopup`）、设置子页（`Index.loadSection`）、向导步骤（`SetupWizardController.loadStep`）都是运行中才解析的，挂载后必须调用 `ThemeIcons.applyToCurrentTheme(root)`；该方法会先 `applyCss()` 触发 skin 构建，并在下一帧再补一次，否则 ScrollPane 内的图标遍历不到。
 - **图标随主题**：两套同名资源 `icon/darkness/**`（经典，白色线性）与 `icon/light/**`（米白色，深色线性）。Java 侧禁止写死 `icon/darkness/`，统一用 `ThemeIcons.setIcon(view, "card/警告.png")`（记录逻辑路径，切换时按路径重载）或 `ThemeService.iconResource(...)`；FXML 里的 `<Image>` 由 `ThemeIcons` 按 URL 目录替换。
 - `ThemeService.palette()` / `ThemePalette`：解析 tokens.css 供 Java 取色（导航高亮动画、卡片选中环、截屏绘制、更新日志 HTML），CSS 与 Java 不各存一份色值。
 - 卡片/子树需要独立主题时挂 `styleClass="theme-scope"` + 对应 `tokens.css`（个性化页的两张配色卡即如此，缩略图由真实令牌渲染）。

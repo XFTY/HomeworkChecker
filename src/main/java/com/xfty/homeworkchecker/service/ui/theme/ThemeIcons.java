@@ -1,6 +1,7 @@
 package com.xfty.homeworkchecker.service.ui.theme;
 
 import com.xfty.homeworkchecker.Idf;
+import javafx.application.Platform;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Labeled;
@@ -46,6 +47,27 @@ public final class ThemeIcons {
         if (image != null) {
             view.setImage(image);
         }
+    }
+
+    /**
+     * 按当前主题给动态加载的子树换图标。
+     * <p>
+     * 设置弹窗、设置子页、向导步骤等都是在运行中才解析的，解析时图标一定是
+     * FXML 里写的那一套（darkness），因此每次动态挂载后都要调用本方法。
+     * </p>
+     *
+     * @param root 新挂载的子树根节点
+     */
+    public static void applyToCurrentTheme(Parent root) {
+        if (root == null) {
+            return;
+        }
+        String code = ThemeService.currentThemeCode();
+        // 先跑一次 CSS，让 ScrollPane 等容器把 skin 建出来，否则遍历不到内部图标
+        root.applyCss();
+        apply(root, code);
+        // 部分容器要等下一帧才完成布局，再补一次
+        Platform.runLater(() -> apply(root, code));
     }
 
     /**
