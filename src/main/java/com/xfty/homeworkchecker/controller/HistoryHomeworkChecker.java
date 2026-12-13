@@ -1,5 +1,7 @@
 package com.xfty.homeworkchecker.controller;
 
+import com.xfty.homeworkchecker.service.ui.theme.ThemeService;
+import com.xfty.homeworkchecker.service.ui.theme.ThemeIcons;
 import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
 import com.xfty.homeworkchecker.Entry;
@@ -207,7 +209,7 @@ public class HistoryHomeworkChecker implements Initializable {
         timeRow.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
         timeRow.getStyleClass().add("card-timestamp-row");
 
-        ImageView timeIcon = buildIcon("icon/darkness/card/时间.png", cardFontSize * 0.8);
+        ImageView timeIcon = buildIcon("card/时间.png", cardFontSize * 0.8);
         timeRow.getChildren().addAll(timeIcon, timeLabel);
 
         if (item.isPersistent()) {
@@ -285,9 +287,9 @@ public class HistoryHomeworkChecker implements Initializable {
      */
     private ImageView buildSeverityIcon(CardItem.Severity severity, double size) {
         String iconPath = switch (severity) {
-            case WARNING -> "icon/darkness/card/警告.png";
-            case CRITICAL -> "icon/darkness/card/严重.png";
-            default -> "icon/darkness/card/提示.png";
+            case WARNING -> "card/警告.png";
+            case CRITICAL -> "card/严重.png";
+            default -> "card/提示.png";
         };
         return buildIcon(iconPath, size);
     }
@@ -301,8 +303,9 @@ public class HistoryHomeworkChecker implements Initializable {
      * @throws NullPointerException 当资源不存在时（提前暴露资源缺失问题）
      */
     private ImageView buildIcon(String path, double size) {
-        ImageView view = new ImageView(new Image(Objects.requireNonNull(
-            Entry.class.getResourceAsStream(path))));
+        ImageView view = new ImageView();
+        // 图标目录由当前配色方案决定
+        ThemeIcons.setIcon(view, path);
         view.getStyleClass().add("card-icon");
         view.setFitWidth(size);
         view.setFitHeight(size);

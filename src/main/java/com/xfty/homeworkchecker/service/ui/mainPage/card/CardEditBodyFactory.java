@@ -70,11 +70,11 @@ public final class CardEditBodyFactory {
         HBox severityBar = new HBox(6);
         severityBar.getStyleClass().add("card-severity-bar");
 
-        ToggleButton infoBtn = CardUiFactory.buildSeverityToggle("icon/darkness/card/提示.png", iconSize * 0.85, severityGroup);
+        ToggleButton infoBtn = CardUiFactory.buildSeverityToggle("card/提示.png", iconSize * 0.85, severityGroup);
         infoBtn.setUserData(CardItem.Severity.INFO);
-        ToggleButton warningBtn = CardUiFactory.buildSeverityToggle("icon/darkness/card/警告.png", iconSize * 0.75, severityGroup);
+        ToggleButton warningBtn = CardUiFactory.buildSeverityToggle("card/警告.png", iconSize * 0.75, severityGroup);
         warningBtn.setUserData(CardItem.Severity.WARNING);
-        ToggleButton criticalBtn = CardUiFactory.buildSeverityToggle("icon/darkness/card/严重.png", iconSize * 0.75, severityGroup);
+        ToggleButton criticalBtn = CardUiFactory.buildSeverityToggle("card/严重.png", iconSize * 0.75, severityGroup);
         criticalBtn.setUserData(CardItem.Severity.CRITICAL);
 
         switch (item.getSeverity()) {
