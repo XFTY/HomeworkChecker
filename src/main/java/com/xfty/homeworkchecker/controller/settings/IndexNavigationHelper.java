@@ -1,6 +1,5 @@
 package com.xfty.homeworkchecker.controller.settings;
 
-import com.xfty.homeworkchecker.service.ui.theme.ThemePalette;
 import com.xfty.homeworkchecker.service.ui.theme.ThemeService;
 import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
@@ -15,6 +14,8 @@ import javafx.scene.paint.Color;
 import javafx.util.Duration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 设置窗口左侧导航的选中/悬停效果。
@@ -27,26 +28,61 @@ public class IndexNavigationHelper {
 
     private static final Logger logger = LoggerFactory.getLogger(IndexNavigationHelper.class);
 
-    /** 常态底色（-c-bg） */
-    private final String defaultBackground;
-    /** 选中底色（-c-selected） */
-    private final String highlightBackground;
-    /** 悬停底色（-c-surface） */
-    private final String hoverBackground;
-    /** 按下底色（-c-hover） */
-    private final String pressedBackground;
+    /** 由本类接管底色的导航按钮，主题切换后需要整体重绘 */
+    private final List<AnchorPane> registeredButtons = new ArrayList<>();
+    /** 主题切换回调；用字段持有强引用，否则弱引用注册的 lambda 会被立即回收 */
+    private final Runnable themeChangeListener;
 
     private final ScrollPane rightShowingArea;
     private AnchorPane currentSelectedButton;
 
     public IndexNavigationHelper(ScrollPane rightShowingArea) {
         this.rightShowingArea = rightShowingArea;
+        // 主题切换后按新调色板重绘导航底色（颜色按需读取，不缓存）
+        this.themeChangeListener = this::refreshThemeColors;
+        ThemeService.addThemeChangeListener(themeChangeListener);
+    }
 
-        ThemePalette palette = ThemeService.palette();
-        this.defaultBackground = palette.hex("bg");
-        this.highlightBackground = palette.hex("selected");
-        this.hoverBackground = palette.hex("surface");
-        this.pressedBackground = palette.hex("hover");
+    /** 常态底色（-c-bg） */
+    private String defaultBackground() {
+        return ThemeService.palette().hex("bg");
+    }
+
+    /** 选中底色（-c-selected） */
+    private String highlightBackground() {
+        return ThemeService.palette().hex("selected");
+    }
+
+    /** 悬停底色（-c-surface） */
+    private String hoverBackground() {
+        return ThemeService.palette().hex("surface");
+    }
+
+    /** 按下底色（-c-hover） */
+    private String pressedBackground() {
+        return ThemeService.palette().hex("hover");
+    }
+
+    /**
+     * 主题切换后重绘导航按钮：先全部恢复常态底色，再按当前选中项重新高亮。
+     */
+    private void refreshThemeColors() {
+        for (AnchorPane button : registeredButtons) {
+            applyBackground(button, defaultBackground());
+        }
+        if (currentSelectedButton != null) {
+            applyBackground(currentSelectedButton, highlightBackground());
+        }
+    }
+
+    /**
+     * 直接把底色写到按钮内联样式（不播放过渡），用于主题切换后的即时重绘。
+     *
+     * @param button 导航按钮
+     * @param color  目标底色
+     */
+    private void applyBackground(AnchorPane button, String color) {
+        button.setStyle("-fx-background-color: " + color + "; -fx-background-radius: 10;");
     }
 
     public void applyFadeAnimation(Parent newContent) {
@@ -94,11 +130,11 @@ public class IndexNavigationHelper {
         logger.debug("Highlighting button: {}", selectedButton);
 
         if (currentSelectedButton != null) {
-            animateBackgroundColor(currentSelectedButton, defaultBackground, null);
+            animateBackgroundColor(currentSelectedButton, defaultBackground(), null);
         }
 
         if (selectedButton != null) {
-            animateBackgroundColor(selectedButton, highlightBackground, null);
+            animateBackgroundColor(selectedButton, highlightBackground(), null);
             currentSelectedButton = selectedButton;
         }
         logger.debug("Button highlighted successfully");
@@ -106,28 +142,30 @@ public class IndexNavigationHelper {
 
     public void setupButtonHoverEffect(AnchorPane button) {
         final Timeline[] currentAnimation = {null};
+        // 登记以便主题切换时统一重绘
+        registeredButtons.add(button);
 
         button.setOnMouseEntered(event -> {
             if (button != currentSelectedButton) {
-                animateBackgroundColor(button, hoverBackground, currentAnimation);
+                animateBackgroundColor(button, hoverBackground(), currentAnimation);
             }
         });
 
         button.setOnMouseExited(event -> {
             if (button != currentSelectedButton) {
-                animateBackgroundColor(button, defaultBackground, currentAnimation);
+                animateBackgroundColor(button, defaultBackground(), currentAnimation);
             }
         });
 
         button.setOnMousePressed(event -> {
-            animateBackgroundColor(button, pressedBackground, currentAnimation);
+            animateBackgroundColor(button, pressedBackground(), currentAnimation);
         });
 
         button.setOnMouseReleased(event -> {
             if (button == currentSelectedButton) {
-                animateBackgroundColor(button, highlightBackground, currentAnimation);
+                animateBackgroundColor(button, highlightBackground(), currentAnimation);
             } else {
-                animateBackgroundColor(button, defaultBackground, currentAnimation);
+                animateBackgroundColor(button, defaultBackground(), currentAnimation);
             }
         });
     }
@@ -148,13 +186,13 @@ public class IndexNavigationHelper {
                     String hexColor = currentStyle.substring(start, end);
                     startColor = Color.web(hexColor);
                 } else {
-                    startColor = Color.web(defaultBackground);
+                    startColor = Color.web(defaultBackground());
                 }
             } else {
-                startColor = Color.web(defaultBackground);
+                startColor = Color.web(defaultBackground());
             }
         } catch (Exception e) {
-            startColor = Color.web(defaultBackground);
+            startColor = Color.web(defaultBackground());
         }
 
         final Color finalStartColor = startColor;

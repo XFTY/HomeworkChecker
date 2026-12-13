@@ -125,7 +125,7 @@ public class CardConfirmViews {
         // 标题行：垃圾桶图标 +「确认删除？」，标题字号大于说明文字
         HBox titleRow = new HBox(8);
         titleRow.setAlignment(Pos.CENTER_LEFT);
-        ImageView trashIcon = CardUiFactory.buildIcon("icon/darkness/card/删除.png", cardFontSize * 1.1);
+        ImageView trashIcon = CardUiFactory.buildIcon("card/删除.png", cardFontSize * 1.1);
         Label titleLabel = new Label(Idf.userLanguageBundle.getString("card.delete.confirm.title"));
         titleLabel.getStyleClass().add("card-delete-confirm-title");
         titleLabel.setFont(Font.font(cardFontFamily, FontWeight.BOLD, cardFontSize));

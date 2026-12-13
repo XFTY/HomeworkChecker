@@ -22,9 +22,14 @@ public class Personalization {
     private static final double SURFACE_RADIUS = 8.0;
 
     /** 未被选中且未悬停时的外圈色：取当前主题页面底色，视觉上不可见 */
-    private final String ringIdle = ThemeService.palette().hex("bg");
+    private String ringIdle() {
+        return ThemeService.palette().hex("bg");
+    }
+
     /** 悬停时的外圈色：取当前主题描边色，给可点击区域一点提示 */
-    private final String ringHover = ThemeService.palette().hex("border");
+    private String ringHover() {
+        return ThemeService.palette().hex("border");
+    }
 
     /** 「HomeworkChecker 经典」配色卡片 */
     @FXML
@@ -41,6 +46,9 @@ public class Personalization {
     /** 当前选中的卡片 */
     private StackPane selectedCard;
 
+    /** 主题切换回调；字段持有强引用，避免弱引用注册的 lambda 被回收 */
+    private Runnable themeChangeListener;
+
     /**
      * 初始化：登记配色卡片、绑定悬停效果，并按已保存的配置选中对应卡片。
      */
@@ -54,18 +62,22 @@ public class Personalization {
             card.setOnMouseEntered(event -> {
                 // 悬停只影响未选中的卡片，选中卡片保持强调色外圈
                 if (card != selectedCard) {
-                    applyCardStyle(card, ringHover);
+                    applyCardStyle(card, ringHover());
                 }
             });
             card.setOnMouseExited(event -> {
                 if (card != selectedCard) {
-                    applyCardStyle(card, ringIdle);
+                    applyCardStyle(card, ringIdle());
                 }
             });
         });
 
         // 启动时只回显已保存的选择，不重复写配置
         selectCard(service.getThemeCode(), false);
+
+        // 主题切换后按新令牌重绘外圈（未选中卡的外圈取新主题底色）
+        themeChangeListener = () -> selectCard(service.getThemeCode(), false);
+        ThemeService.addThemeChangeListener(themeChangeListener);
     }
 
     /**
@@ -97,14 +109,15 @@ public class Personalization {
         }
 
         if (selectedCard != null && selectedCard != card) {
-            applyCardStyle(selectedCard, ringIdle);
+            applyCardStyle(selectedCard, ringIdle());
         }
         selectedCard = card;
         // 选中外圈取该配色方案自己的强调色（-c-preview-accent），与卡片缩略图一致
         applyCardStyle(card, ThemeService.palette(themeCode).hex("preview-accent"));
 
         if (persist) {
-            service.saveThemeCode(themeCode);
+            // 立即生效：写配置 + 刷新所有窗口的令牌与图标 + 通知 Java 侧重绘
+            ThemeService.applyTheme(themeCode);
         }
     }
 
@@ -117,7 +130,7 @@ public class Personalization {
      */
     private void applyCardStyle(StackPane card, String ringColor) {
         card.setStyle(
-            "-fx-background-color: " + ringColor + ", " + ringIdle + ";"
+            "-fx-background-color: " + ringColor + ", " + ringIdle() + ";"
                 + " -fx-background-insets: 0, 2;"
                 + " -fx-background-radius: " + (SURFACE_RADIUS + 2) + ", " + SURFACE_RADIUS + ";"
         );
