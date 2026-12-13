@@ -1,6 +1,5 @@
 package com.xfty.homeworkchecker.service.ui.theme;
 
-import com.xfty.homeworkchecker.Idf;
 import javafx.application.Platform;
 import javafx.scene.Node;
 import javafx.scene.Parent;
@@ -11,8 +10,8 @@ import javafx.scene.image.ImageView;
 /**
  * ThemeIcons — 让场景里的图标跟随配色方案。
  * <p>
- * 图标目录约定：{@code icon/darkness/**}（经典，白色线性图标）与
- * {@code icon/light/**}（米白色，深色线性图标），两者文件名与子目录一一对应。
+ * 图标目录约定：{@code icon/darkness/**}（深色主题，白色线性图标）与
+ * {@code icon/light/**}（浅色主题，深色线性图标），两者文件名与子目录一一对应。
  * 本类遍历场景树，把图标换成当前主题对应的那一套：
  * <ul>
  *   <li>Java 侧创建的图标通过 {@link #setIcon(ImageView, String)} 记录逻辑路径，
@@ -29,7 +28,7 @@ public final class ThemeIcons {
 
     /** 经典主题目录名 */
     private static final String DIR_DARKNESS = "darkness";
-    /** 米白色主题目录名 */
+    /** 浅色主题目录名（米白色、粉色系） */
     private static final String DIR_LIGHT = "light";
 
     private ThemeIcons() {
@@ -80,7 +79,8 @@ public final class ThemeIcons {
         if (root == null) {
             return;
         }
-        applyNode(root, Idf.THEME_CREAM.equals(themeCode) ? DIR_LIGHT : DIR_DARKNESS);
+        // 目录映射集中在 ThemeService.iconDirectory：经典走 darkness，浅色主题（米白/粉）走 light
+        applyNode(root, ThemeService.iconDirectory(themeCode));
     }
 
     /**
