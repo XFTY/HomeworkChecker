@@ -1,5 +1,6 @@
 package com.xfty.homeworkchecker.controller.settings;
 
+import com.xfty.homeworkchecker.service.ui.theme.ThemeService;
 import com.alibaba.fastjson2.JSONArray;
 import com.xfty.homeworkchecker.Entry;
 import com.xfty.homeworkchecker.Idf;
@@ -191,7 +192,8 @@ public class DataBaseEditor implements Initializable {
         List<String> files = service.scanHomeworkFiles();
         if (files.isEmpty()) {
             Label emptyLabel = new Label(getString("settings.databaseeditor.noHistory"));
-            emptyLabel.setTextFill(javafx.scene.paint.Color.web("#7a7a7a"));
+            // 空列表提示使用弱化文字色，颜色由主题令牌决定
+            emptyLabel.getStyleClass().add("text-subtle");
             emptyLabel.setFont(new Font(13));
             emptyLabel.setAlignment(Pos.CENTER);
             emptyLabel.setMaxWidth(Double.MAX_VALUE);
@@ -208,7 +210,8 @@ public class DataBaseEditor implements Initializable {
     private HBox createHistoryItem(String fileName) {
         HBox row = new HBox(10);
         row.setAlignment(Pos.CENTER_LEFT);
-        row.setStyle("-fx-background-color: #2a2a2a; -fx-background-radius: 10; -fx-padding: 8 12 8 12;");
+        // 行底色、圆角与内边距由主题语义类提供
+        row.getStyleClass().add("history-row");
         row.setPrefHeight(44);
 
         String formattedDate = formatDateString(fileName);
@@ -221,13 +224,13 @@ public class DataBaseEditor implements Initializable {
 
         Button viewBtn = new Button(getString("settings.databaseeditor.view"));
         viewBtn.getStyleClass().add("functional-button");
-        viewBtn.getStylesheets().add(Entry.class.getResource("theme/darkness/button/functional-button.css").toExternalForm());
+        viewBtn.getStylesheets().add(Entry.class.getResource("theme/controls/button/functional-button.css").toExternalForm());
         viewBtn.setFont(new Font(12));
         viewBtn.setOnAction(e -> onViewHomework(fileName));
 
         Button deleteBtn = new Button(getString("settings.databaseeditor.delete"));
         deleteBtn.getStyleClass().add("danger-button");
-        deleteBtn.getStylesheets().add(Entry.class.getResource("theme/darkness/button/danger-button.css").toExternalForm());
+        deleteBtn.getStylesheets().add(Entry.class.getResource("theme/controls/button/danger-button.css").toExternalForm());
         deleteBtn.setFont(new Font(12));
         deleteBtn.setOnAction(e -> onDeleteHomework(fileName));
 
@@ -256,7 +259,10 @@ public class DataBaseEditor implements Initializable {
             Stage stage = new Stage();
             stage.setTitle(getString("loadhistory.window.title"));
             stage.initModality(Modality.APPLICATION_MODAL);
-            stage.setScene(new Scene(root));
+            Scene historyScene = new Scene(root);
+            // 历史作业预览窗口按当前配色方案装配主题
+            ThemeService.apply(historyScene);
+            stage.setScene(historyScene);
 
             Label showDate = (Label) root.lookup("#showDate");
             if (showDate != null) {

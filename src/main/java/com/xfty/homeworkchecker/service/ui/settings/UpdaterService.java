@@ -1,5 +1,7 @@
 package com.xfty.homeworkchecker.service.ui.settings;
 
+import com.xfty.homeworkchecker.service.ui.theme.ThemeService;
+import com.xfty.homeworkchecker.service.ui.theme.ThemePalette;
 import com.xfty.homeworkchecker.Idf;
 import com.xfty.homeworkchecker.service.updater.HttpClientService;
 import javafx.application.Platform;
@@ -488,21 +490,23 @@ public class UpdaterService {
             htmlBody = "<p>No release notes available.</p>";
         }
         
+        // 更新日志由 WebView 渲染，取不到 CSS 令牌，因此从主题调色板取值拼进 HTML
+        ThemePalette palette = ThemeService.palette();
         return "<!DOCTYPE html>" +
                 "<html>" +
                 "<head>" +
                 "<style>" +
-                "body { font-family: 'Microsoft YaHei', Arial, sans-serif; padding: 20px; color: #ffffff; background-color: #1e1e1e; }" +
-                ".header { border-bottom: 2px solid #0080ff; padding-bottom: 10px; margin-bottom: 20px; }" +
-                ".version { font-size: 28px; font-weight: bold; color: #0080ff; }" +
-                ".label { font-size: 14px; color: #9c9c9c; margin-top: 5px; }" +
-                "h1, h2, h3 { color: #0080ff; margin-top: 20px; }" +
+                "body { font-family: 'Microsoft YaHei', Arial, sans-serif; padding: 20px; color: " + palette.hex("text") + "; background-color: " + palette.hex("bg") + "; }" +
+                ".header { border-bottom: 2px solid " + palette.hex("accent") + "; padding-bottom: 10px; margin-bottom: 20px; }" +
+                ".version { font-size: 28px; font-weight: bold; color: " + palette.hex("accent") + "; }" +
+                ".label { font-size: 14px; color: " + palette.hex("text-muted") + "; margin-top: 5px; }" +
+                "h1, h2, h3 { color: " + palette.hex("accent") + "; margin-top: 20px; }" +
                 "p { line-height: 1.6; }" +
                 "ul, ol { padding-left: 20px; }" +
                 "li { margin: 5px 0; }" +
-                "code { background-color: #2d2d2d; padding: 2px 6px; border-radius: 3px; }" +
-                "pre { background-color: #2d2d2d; padding: 10px; border-radius: 5px; overflow-x: auto; }" +
-                "a { color: #0080ff; text-decoration: none; }" +
+                "code { background-color: " + palette.hex("surface-alt") + "; padding: 2px 6px; border-radius: 3px; }" +
+                "pre { background-color: " + palette.hex("surface-alt") + "; padding: 10px; border-radius: 5px; overflow-x: auto; }" +
+                "a { color: " + palette.hex("accent") + "; text-decoration: none; }" +
                 "a:hover { text-decoration: underline; }" +
                 "</style>" +
                 "</head>" +

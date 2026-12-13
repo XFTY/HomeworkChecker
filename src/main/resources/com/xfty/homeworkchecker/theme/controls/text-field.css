@@ -1,9 +1,9 @@
 /* 现代化扁平风格的 TextField 样式，适配深色主题 */
 .text-field {
     /* 基础样式 */
-    -fx-background-color: #2d2d2d;
-    -fx-text-fill: #ffffff;
-    -fx-prompt-text-fill: #6a6a6a;
+    -fx-background-color: -c-surface-alt;
+    -fx-text-fill: -c-text;
+    -fx-prompt-text-fill: -c-thumb-hover;
     -fx-font-family: "System";
     -fx-font-size: 13px;
 
@@ -11,7 +11,7 @@
     -fx-background-radius: 6px;
     -fx-border-radius: 6px;
     -fx-border-width: 1px;
-    -fx-border-color: #4a4a4a;
+    -fx-border-color: -c-hover;
 
     /* 内边距 */
     -fx-padding: 4px 8px;
@@ -19,17 +19,17 @@
 
 /* 悬停状态 */
 .text-field:hover {
-    -fx-border-color: #6a6a6a;
+    -fx-border-color: -c-thumb-hover;
 }
 
 /* 焦点状态 */
 .text-field:focused {
-    -fx-border-color: #5a9cf0;
-    -fx-background-color: #333333;
+    -fx-border-color: -c-accent-soft;
+    -fx-background-color: -c-card;
 }
 
 /* 禁用状态 */
 .text-field:disabled {
     -fx-opacity: 0.6;
-    -fx-background-color: #2a2a2a;
+    -fx-background-color: -c-surface;
 }

@@ -13,6 +13,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.shape.Circle;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import com.xfty.homeworkchecker.service.ui.theme.ThemeIcons;
 
 /**
  * PopupService — 弹窗管理服务
@@ -67,6 +68,8 @@ public class PopupService {
             centerShowingArea.setScaleY(0.8);
             centerShowingArea.getChildren().clear();
             centerShowingArea.getChildren().add(root);
+            // 弹窗内容是运行中才解析的，图标需要按当前配色方案再刷一次
+            ThemeIcons.applyToCurrentTheme(root);
             
             GaussianBlur gaussianBlur = new GaussianBlur();
             gaussianBlur.setRadius(0);

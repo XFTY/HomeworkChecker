@@ -1,5 +1,6 @@
 package com.xfty.homeworkchecker;
 
+import com.xfty.homeworkchecker.service.ui.theme.ThemeService;
 import com.xfty.homeworkchecker.controller.MainPage;
 import com.xfty.homeworkchecker.controller.setupWizard.SetupWizardController;
 import com.xfty.homeworkchecker.service.FileInitManager;
@@ -105,6 +106,8 @@ public class Entry extends Application {
         try {
             FXMLLoader loader = new FXMLLoader(Entry.class.getResource("fxml/setupWizard.fxml"));
             Scene wizardScene = new Scene(loader.load(), 900, 650);
+            // 向导窗口同样按当前配色方案挂载主题令牌
+            ThemeService.apply(wizardScene);
             SetupWizardController controller = loader.getController();
 
             // 向导完成回调：参数依次为语言代码、字体族、编辑区字号、初始模板内容
@@ -164,6 +167,8 @@ public class Entry extends Application {
                 fxmlLoader.setResources(ResourceBundle.getBundle("com/xfty/homeworkchecker/i18n/language", locale));
             }
             Scene scene = new Scene(fxmlLoader.load(), 1000, 600);
+            // 主窗口按已保存的配色方案装配主题
+            ThemeService.apply(scene);
 
             stage.setTitle(Idf.userLanguageBundle != null ? Idf.userLanguageBundle.getString("entry.window.title") : "HomeworkChecker");
             stage.setScene(scene);
@@ -348,6 +353,8 @@ public class Entry extends Application {
             // 初始透明，随后淡入，实现平滑过渡
             newRoot.setOpacity(0.0);
             Scene newScene = new Scene(newRoot, 1000, 600);
+            // 语言切换后重建的场景同样装配主题
+            ThemeService.apply(newScene);
 
             stage.setTitle(Idf.userLanguageBundle != null ? Idf.userLanguageBundle.getString("entry.window.title") : "HomeworkChecker");
             stage.setScene(newScene);

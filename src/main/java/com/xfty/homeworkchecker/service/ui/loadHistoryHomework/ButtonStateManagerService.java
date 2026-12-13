@@ -1,5 +1,6 @@
 package com.xfty.homeworkchecker.service.ui.loadHistoryHomework;
 
+import com.xfty.homeworkchecker.service.ui.theme.ThemeIcons;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -18,30 +19,6 @@ import java.util.Objects;
 public class ButtonStateManagerService {
     
     private static final Logger logger = LoggerFactory.getLogger(ButtonStateManagerService.class);
-    
-    private static final Image GREEN_IMAGE;
-    private static final Image RED_IMAGE;
-    
-    static {
-        Image greenImage = null;
-        Image redImage = null;
-        
-        try {
-            // Use URL instead of InputStream for better error handling
-            greenImage = new Image(Objects.requireNonNull(
-                com.xfty.homeworkchecker.Entry.class.getResource("/com/xfty/homeworkchecker/icon/darkness/green.png")).toExternalForm());
-            redImage = new Image(Objects.requireNonNull(
-                com.xfty.homeworkchecker.Entry.class.getResource("/com/xfty/homeworkchecker/icon/darkness/red.png")).toExternalForm());
-            logger.debug("Button images loaded successfully");
-        } catch (NullPointerException e) {
-            logger.error("Failed to load button images. Check if image files exist in resources", e);
-        } catch (Exception e) {
-            logger.error("Unexpected error while loading button images", e);
-        }
-        
-        GREEN_IMAGE = greenImage;
-        RED_IMAGE = redImage;
-    }
     
     /**
      * 设置按钮的状态（启用/禁用）和对应的 ImageView 图标（绿灯/红灯）
@@ -73,14 +50,10 @@ public class ButtonStateManagerService {
      * @param imageView ImageView 对象
      */
     public void enableButton(Button button, ImageView imageView) {
-        if (GREEN_IMAGE == null) {
-            logger.error("Green image not loaded, cannot enable button");
-            return;
-        }
-        
         logger.trace("Enabling button with green light");
         try {
-            imageView.setImage(GREEN_IMAGE);
+            // 绿灯图标按当前配色方案加载，主题切换后由 ThemeIcons 负责刷新
+            ThemeIcons.setIcon(imageView, "green.png");
             button.setDisable(false);
         } catch (Exception e) {
             logger.error("Failed to enable button", e);
@@ -93,14 +66,10 @@ public class ButtonStateManagerService {
      * @param imageView ImageView 对象
      */
     public void disableButton(Button button, ImageView imageView) {
-        if (RED_IMAGE == null) {
-            logger.error("Red image not loaded, cannot disable button");
-            return;
-        }
-        
         logger.trace("Disabling button with red light");
         try {
-            imageView.setImage(RED_IMAGE);
+            // 红灯图标按当前配色方案加载
+            ThemeIcons.setIcon(imageView, "red.png");
             button.setDisable(true);
         } catch (Exception e) {
             logger.error("Failed to disable button", e);
