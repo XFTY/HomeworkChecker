@@ -25,6 +25,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.Locale;
 import java.util.ResourceBundle;
+import com.xfty.homeworkchecker.service.ui.theme.ThemeIcons;
 
 public class Index implements Initializable {
 
@@ -128,6 +129,8 @@ public class Index implements Initializable {
                 loader.setResources(ResourceBundle.getBundle("com/xfty/homeworkchecker/i18n/language", locale));
             }
             Parent root = loader.load();
+            // 子页在运行中解析，图标按当前配色方案刷新
+            ThemeIcons.applyToCurrentTheme(root);
             navHelper.applyFadeAnimation(root);
         } catch (IOException e) {
             logger.error("Failed to load section: {}", fxmlPath, e);

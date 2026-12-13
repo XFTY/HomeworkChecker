@@ -28,6 +28,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.ResourceBundle;
+import com.xfty.homeworkchecker.service.ui.theme.ThemeIcons;
 
 public class SetupWizardController implements Initializable {
 
@@ -191,6 +192,8 @@ public class SetupWizardController implements Initializable {
                 loader.setResources(wizardBundle);
             }
             Parent stepRoot = loader.load();
+            // 步骤页在运行中解析，图标按当前配色方案刷新
+            ThemeIcons.applyToCurrentTheme(stepRoot);
 
             switch (step) {
                 case 0 -> welcomeStepHandler.setupStep(stepRoot);
