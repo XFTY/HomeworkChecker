@@ -1,0 +1,97 @@
+/*
+ * 米白色配色令牌表。
+ *
+ * 与 theme/classic/tokens.css 保持同名令牌，只替换取值：
+ * 结构色一律转为米白/暖灰，文字转深棕，强调色为暖棕。
+ * 半透明遮罩在浅色底上改为深色泛光，保证对比度。
+ */
+.root,
+.theme-scope {
+    /* ---------- 结构 ---------- */
+    -c-bg: #f7f3ea;              /* 页面底色（米白） */
+    -c-bg-raised: #f2ece0;       /* 次级面板 */
+    -c-surface: #efe9dd;         /* 控件底 */
+    -c-surface-alt: #eae3d4;     /* 正文/代码块底 */
+    -c-card: #e7e0d0;            /* 列表块/卡片容器 */
+    -c-titlebar: #e7e0d0;        /* 标题条 */
+    -c-border: #d6cdb9;          /* 常规描边 */
+    -c-border-strong: #bdae92;   /* 强调描边、滚动条滑块 */
+    -c-divider: #d6cdb9;
+    -c-selected: #dfd6c2;        /* 选中态底色 */
+    -c-selected-strong: #d3c6ab; /* 日历选中日 */
+    -c-hover: #e8e1d2;
+    -c-pressed: #d8cfbc;
+    -c-choice: #e3dbc7;          /* 选项按钮 */
+    -c-thumb-hover: #b0a289;
+    -c-button-secondary: #dfd6c2;
+    -c-button-secondary-hover: #d3c6ab;
+
+    /* ---------- 文本 ---------- */
+    -c-text: #2f2b24;            /* 主文字（深棕） */
+    -c-text-high: #3b362d;
+    -c-text-secondary: #4a4438;
+    -c-text-muted: #6f6555;
+    -c-text-subtle: #857c6c;
+    -c-prompt: #9a9082;
+
+    /* ---------- 强调色与状态 ---------- */
+    -c-accent: #b07c3c;          /* 暖棕强调 */
+    -c-accent-soft: #b07c3c;
+    -c-accent-alt: #c08d4d;
+    -c-focus: #b07c3c;
+    -c-danger: #b3403c;
+    -c-danger-hover: #c4554f;
+    -c-danger-deep: #8f2f2b;
+    -c-danger-bright: #d9635c;
+    -c-danger-soft: #b3403c;
+    -c-danger-soft-hover: #c4554f;
+    -c-success: #5b8f4e;
+    -c-success-soft: #6d9c5d;
+    -c-success-light: #8fb682;
+    -c-warning: #c99a2e;
+
+    /* ---------- 卡片严重度底色（浅色底上的淡彩） ---------- */
+    -c-sev-info: #dfe6f2;
+    -c-sev-info-hover: #d2dcee;
+    -c-sev-warning: #f3e8cf;
+    -c-sev-warning-hover: #ecdfc0;
+    -c-sev-critical: #f2ddda;
+    -c-sev-critical-hover: #ebd0cc;
+
+    /* ---------- 半透明遮罩与泛光 ---------- */
+    -c-overlay: rgba(47, 43, 36, 0.55);
+    -c-tint-weak: rgba(47, 43, 36, 0.06);
+    -c-tint: rgba(47, 43, 36, 0.09);
+    -c-tint-strong: rgba(47, 43, 36, 0.16);
+    -c-tint-danger: rgba(179, 64, 60, 0.16);
+    -c-tint-accent: rgba(176, 124, 60, 0.16);
+    -c-tint-success: rgba(109, 156, 93, 0.18);
+
+    /* ---------- 更新日志/许可证 HTML ---------- */
+    -c-code-text: #4a4438;
+    -c-code-keyword: #8a5a1f;
+    -c-code-tag: #6b7f3f;
+
+    /* ---------- 个性化页的配色缩略图 ---------- */
+    -c-preview-window: #fffdf7;
+    -c-preview-panel: #efe9dd;
+    -c-preview-sidebar: #efe9dd;
+    -c-preview-item: #e3dbc7;
+    -c-preview-item-selected: #dfd6c2;
+    -c-preview-line: #cfc4ad;
+    -c-preview-block: #ece5d5;
+    -c-preview-border: #d6cdb9;
+    -c-preview-accent: #b07c3c;
+    -c-preview-text: #2f2b24;
+    /* ---------- 窗口点缀与遮罩 ---------- */
+    -c-scrim: #2f2b24;
+    -c-success-strong: #5b8f4e;
+    -c-window-close: #cf5a52;
+    -c-window-min: #d4a63a;
+    -c-window-max: #58a05c;
+    -c-danger-text: #b3403c;    /* 错误标题文字 */
+    -c-shot-green-light: #6a9c5a;  /* 截屏内成功对勾渐变的亮色 */
+    -c-shot-green-dark: #3f6b37;   /* 截屏内成功对勾渐变的暗色 */
+    -c-window-max-soft: #7cb87f;   /* 关于/错误窗口的最大化点 */
+    -c-text-on-accent: #ffffff; /* 强调/危险/成功底色上的文字 */
+}

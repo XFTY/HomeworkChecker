@@ -1,6 +1,6 @@
 .empty-placeholder-label {
     -fx-font-size: 14;
-    -fx-text-fill: #999999;
+    -fx-text-fill: -c-text-muted;
 }
 
 .card-item {
@@ -10,49 +10,49 @@
 }
 
 .card-item.drag-over {
-    -fx-border-color: #4A90D9;
+    -fx-border-color: -c-focus;
     -fx-border-width: 0 0 0 4;
     -fx-border-radius: 8;
 }
 
 .card-item.info {
-    -fx-background-color: #263b63;
+    -fx-background-color: -c-sev-info;
 }
 
 .card-item.info:hover {
-    -fx-background-color: #2f4c7e;
+    -fx-background-color: -c-sev-info-hover;
 }
 
 .card-item.warning {
-    -fx-background-color: #4f3f24;
+    -fx-background-color: -c-sev-warning;
 }
 
 .card-item.warning:hover {
-    -fx-background-color: #635330;
+    -fx-background-color: -c-sev-warning-hover;
 }
 
 .card-item.critical {
-    -fx-background-color: #522626;
+    -fx-background-color: -c-sev-critical;
 }
 
 .card-item.critical:hover {
-    -fx-background-color: #663030;
+    -fx-background-color: -c-sev-critical-hover;
 }
 
 /* 锁定状态下卡片保持原色，悬停不再高亮 */
 .card-item.info.locked,
 .card-item.info.locked:hover {
-    -fx-background-color: #263b63;
+    -fx-background-color: -c-sev-info;
 }
 
 .card-item.warning.locked,
 .card-item.warning.locked:hover {
-    -fx-background-color: #4f3f24;
+    -fx-background-color: -c-sev-warning;
 }
 
 .card-item.critical.locked,
 .card-item.critical.locked:hover {
-    -fx-background-color: #522626;
+    -fx-background-color: -c-sev-critical;
 }
 
 .card-body {
@@ -70,39 +70,39 @@
 }
 
 .card-title {
-    -fx-text-fill: #ffffff;
+    -fx-text-fill: -c-text;
     -fx-wrap-text: true;
 }
 
 .card-content {
-    -fx-text-fill: #dddddd;
+    -fx-text-fill: -c-text-secondary;
     -fx-wrap-text: true;
 }
 
 .card-timestamp {
-    -fx-text-fill: #888888;
+    -fx-text-fill: -c-text-subtle;
 }
 
 .scroll-pane .scroll-bar:horizontal .thumb,
 .scroll-pane .scroll-bar:vertical .thumb {
-    -fx-background-color: #5a5a5a;
+    -fx-background-color: -c-border-strong;
     -fx-background-insets: 0;
     -fx-background-radius: 3px;
 }
 
 .scroll-pane .scroll-bar:horizontal .thumb:hover,
 .scroll-pane .scroll-bar:vertical .thumb:hover {
-    -fx-background-color: #6a6a6a;
+    -fx-background-color: -c-thumb-hover;
 }
 
 .scroll-pane .scroll-bar:horizontal .thumb:pressed,
 .scroll-pane .scroll-bar:vertical .thumb:pressed {
-    -fx-background-color: #4a4a4a;
+    -fx-background-color: -c-hover;
 }
 
 .scroll-pane .scroll-bar:horizontal .track,
 .scroll-pane .scroll-bar:vertical .track {
-    -fx-background-color: #3a3a3a;
+    -fx-background-color: -c-selected;
     -fx-border-color: transparent;
     -fx-pref-width: 14px;
     -fx-pref-height: 14px;
@@ -116,7 +116,7 @@
 
 .scroll-pane .scroll-bar .increment-arrow,
 .scroll-pane .scroll-bar .decrement-arrow {
-    -fx-background-color: #ffffff;
+    -fx-background-color: -c-text;
     -fx-shape: "M 0 0 L 4 4 L 0 8 Z";
     -fx-scale-shape: false;
     -fx-padding: 3px;
@@ -128,11 +128,11 @@
 }
 
 .card-timestamp-row.persistent .card-timestamp {
-    -fx-text-fill: #8BC34A;
+    -fx-text-fill: -c-success-soft;
 }
 
 .card-persistent-label {
-    -fx-text-fill: #8BC34A;
+    -fx-text-fill: -c-success-soft;
 }
 
 .card-button-bar {
@@ -143,7 +143,7 @@
 
 /* 卡片内删除确认层：深色半透明遮罩覆盖在模糊的卡片内容上 */
 .card-delete-confirm {
-    -fx-background-color: rgba(0, 0, 0, 0.72);
+    -fx-background-color: -c-overlay;
     -fx-background-radius: 8;
 }
 
@@ -153,15 +153,15 @@
 }
 
 .card-delete-confirm-title {
-    -fx-text-fill: #ffffff;
+    -fx-text-fill: -c-text;
 }
 
 .card-delete-confirm-message {
-    -fx-text-fill: #dddddd;
+    -fx-text-fill: -c-text-secondary;
 }
 
 .card-delete-confirm-button {
-    -fx-text-fill: #ffffff;
+    -fx-text-fill: -c-text;
     -fx-background-radius: 5;
     -fx-background-insets: 0;
     -fx-padding: 5 14;
@@ -169,19 +169,19 @@
 }
 
 .card-delete-confirm-button.danger {
-    -fx-background-color: #D94A4A;
+    -fx-background-color: -c-danger-soft;
 }
 
 .card-delete-confirm-button.danger:hover {
-    -fx-background-color: #E25B5B;
+    -fx-background-color: -c-danger-soft-hover;
 }
 
 .card-delete-confirm-button.secondary {
-    -fx-background-color: #555555;
+    -fx-background-color: -c-button-secondary;
 }
 
 .card-delete-confirm-button.secondary:hover {
-    -fx-background-color: #666666;
+    -fx-background-color: -c-button-secondary-hover;
 }
 
 .card-action-button {
@@ -194,11 +194,11 @@
 }
 
 .card-action-button:hover {
-    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-background-color: -c-tint;
 }
 
 .card-action-button.danger:hover {
-    -fx-background-color: rgba(217, 74, 74, 0.2);
+    -fx-background-color: -c-tint-danger;
 }
 
 .card-severity-bar {
@@ -217,19 +217,19 @@
 }
 
 .card-severity-toggle:hover {
-    -fx-background-color: rgba(255, 255, 255, 0.08);
+    -fx-background-color: -c-tint-weak;
     -fx-opacity: 0.8;
 }
 
 .card-severity-toggle:selected {
-    -fx-background-color: rgba(255, 255, 255, 0.18);
+    -fx-background-color: -c-tint-strong;
     -fx-opacity: 1.0;
 }
 
 .card-edit-input {
-    -fx-background-color: rgba(255, 255, 255, 0.08);
-    -fx-text-fill: #ffffff;
-    -fx-prompt-text-fill: #777777;
+    -fx-background-color: -c-tint-weak;
+    -fx-text-fill: -c-text;
+    -fx-prompt-text-fill: -c-prompt;
     -fx-border-color: transparent;
     -fx-border-radius: 4;
     -fx-background-radius: 4;
@@ -246,52 +246,52 @@
 }
 
 .card-edit-input:focused {
-    -fx-border-color: #4A90D9;
+    -fx-border-color: -c-focus;
 }
 
 .card-edit-text-button {
     -fx-background-color: transparent;
-    -fx-text-fill: #aaaaaa;
+    -fx-text-fill: -c-text-muted;
     -fx-padding: 4 12;
     -fx-cursor: hand;
     -fx-background-radius: 4;
 }
 
 .card-edit-text-button:hover {
-    -fx-background-color: rgba(255, 255, 255, 0.1);
-    -fx-text-fill: #ffffff;
+    -fx-background-color: -c-tint;
+    -fx-text-fill: -c-text;
 }
 
 .card-edit-text-button.primary:hover {
-    -fx-background-color: rgba(74, 144, 217, 0.2);
-    -fx-text-fill: #4A90D9;
+    -fx-background-color: -c-tint-accent;
+    -fx-text-fill: -c-focus;
 }
 
 .card-edit-text-button.danger:hover {
-    -fx-background-color: rgba(217, 74, 74, 0.2);
-    -fx-text-fill: #D94A4A;
+    -fx-background-color: -c-tint-danger;
+    -fx-text-fill: -c-danger-soft;
 }
 
 .card-edit-text-button.persistent-toggle {
-    -fx-text-fill: #8BC34A;
+    -fx-text-fill: -c-success-soft;
 }
 
 .card-edit-text-button.persistent-toggle:hover {
-    -fx-background-color: rgba(139, 195, 74, 0.2);
-    -fx-text-fill: #A5D6A7;
+    -fx-background-color: -c-tint-success;
+    -fx-text-fill: -c-success-light;
 }
 
 .card-image-resize-label {
-    -fx-text-fill: #aaaaaa;
+    -fx-text-fill: -c-text-muted;
     -fx-font-size: 12px;
 }
 
 .card-image-separator {
-    -fx-background-color: #ffffff;
+    -fx-background-color: -c-text;
 }
 
 .slider.card-image-slider .track {
-    -fx-background-color: #3e3e3e;
+    -fx-background-color: -c-border;
     -fx-background-radius: 3px;
     -fx-background-insets: 0;
     -fx-border-width: 0;
@@ -299,16 +299,16 @@
 }
 
 .slider.card-image-slider .fill {
-    -fx-background-color: #ffffff;
+    -fx-background-color: -c-text;
     -fx-background-radius: 3px;
     -fx-background-insets: 0;
 }
 
 .slider.card-image-slider .thumb {
-    -fx-background-color: #ffffff;
+    -fx-background-color: -c-text;
     -fx-background-insets: 0;
     -fx-background-radius: 6px;
-    -fx-border-color: #ffffff;
+    -fx-border-color: -c-text;
     -fx-border-width: 1px;
     -fx-border-radius: 6px;
     -fx-pref-width: 12px;
@@ -316,14 +316,14 @@
 }
 
 .slider.card-image-slider .thumb:hover {
-    -fx-background-color: #ffffff;
+    -fx-background-color: -c-text;
     -fx-scale-x: 1.1;
     -fx-scale-y: 1.1;
 }
 
 .slider.card-image-slider .thumb:pressed {
-    -fx-background-color: #f0f0f0;
-    -fx-border-color: #ffffff;
+    -fx-background-color: -c-text-high;
+    -fx-border-color: -c-text;
 }
 
 .slider.card-image-slider:disabled {
@@ -331,14 +331,14 @@
 }
 
 .slider.card-image-slider:disabled .track {
-    -fx-background-color: #3a3a3a;
+    -fx-background-color: -c-selected;
 }
 
 .slider.card-image-slider:disabled .fill {
-    -fx-background-color: #4a4a4a;
+    -fx-background-color: -c-hover;
 }
 
 .slider.card-image-slider:disabled .thumb {
-    -fx-background-color: #5a5a5a;
-    -fx-border-color: #4a4a4a;
+    -fx-background-color: -c-border-strong;
+    -fx-border-color: -c-hover;
 }

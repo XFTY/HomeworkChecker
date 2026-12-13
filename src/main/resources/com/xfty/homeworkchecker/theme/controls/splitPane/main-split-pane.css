@@ -1,5 +1,5 @@
 .split-pane {
-    -fx-background-color: #1e1e1e;
+    -fx-background-color: -c-bg;
 }
 
 .split-pane > .split-pane-divider {
@@ -8,7 +8,7 @@
 }
 
 .split-pane > .split-pane-divider:hover {
-    -fx-background-color: #555555;
+    -fx-background-color: -c-button-secondary;
 }
 
 .split-pane > .split-pane-divider > .horizontal-grabber {

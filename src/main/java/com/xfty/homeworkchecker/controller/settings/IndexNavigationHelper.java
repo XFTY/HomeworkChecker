@@ -1,5 +1,7 @@
 package com.xfty.homeworkchecker.controller.settings;
 
+import com.xfty.homeworkchecker.service.ui.theme.ThemePalette;
+import com.xfty.homeworkchecker.service.ui.theme.ThemeService;
 import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
@@ -14,20 +16,37 @@ import javafx.util.Duration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+/**
+ * 设置窗口左侧导航的选中/悬停效果。
+ * <p>
+ * 背景色来自当前主题令牌（{@link ThemeService#palette()}），不在此处写死色值；
+ * 颜色过渡仍由 Timeline 完成，因此需要 Java 侧直接取色。
+ * </p>
+ */
 public class IndexNavigationHelper {
 
     private static final Logger logger = LoggerFactory.getLogger(IndexNavigationHelper.class);
 
-    static final String DEFAULT_BACKGROUND = "#1e1e1e";
-    static final String HIGHLIGHT_BACKGROUND = "#3a3a3a";
-    static final String HOVER_BACKGROUND = "#2a2a2a";
-    static final String PRESSED_BACKGROUND = "#4a4a4a";
+    /** 常态底色（-c-bg） */
+    private final String defaultBackground;
+    /** 选中底色（-c-selected） */
+    private final String highlightBackground;
+    /** 悬停底色（-c-surface） */
+    private final String hoverBackground;
+    /** 按下底色（-c-hover） */
+    private final String pressedBackground;
 
     private final ScrollPane rightShowingArea;
     private AnchorPane currentSelectedButton;
 
     public IndexNavigationHelper(ScrollPane rightShowingArea) {
         this.rightShowingArea = rightShowingArea;
+
+        ThemePalette palette = ThemeService.palette();
+        this.defaultBackground = palette.hex("bg");
+        this.highlightBackground = palette.hex("selected");
+        this.hoverBackground = palette.hex("surface");
+        this.pressedBackground = palette.hex("hover");
     }
 
     public void applyFadeAnimation(Parent newContent) {
@@ -75,11 +94,11 @@ public class IndexNavigationHelper {
         logger.debug("Highlighting button: {}", selectedButton);
 
         if (currentSelectedButton != null) {
-            animateBackgroundColor(currentSelectedButton, DEFAULT_BACKGROUND, null);
+            animateBackgroundColor(currentSelectedButton, defaultBackground, null);
         }
 
         if (selectedButton != null) {
-            animateBackgroundColor(selectedButton, HIGHLIGHT_BACKGROUND, null);
+            animateBackgroundColor(selectedButton, highlightBackground, null);
             currentSelectedButton = selectedButton;
         }
         logger.debug("Button highlighted successfully");
@@ -90,25 +109,25 @@ public class IndexNavigationHelper {
 
         button.setOnMouseEntered(event -> {
             if (button != currentSelectedButton) {
-                animateBackgroundColor(button, HOVER_BACKGROUND, currentAnimation);
+                animateBackgroundColor(button, hoverBackground, currentAnimation);
             }
         });
 
         button.setOnMouseExited(event -> {
             if (button != currentSelectedButton) {
-                animateBackgroundColor(button, DEFAULT_BACKGROUND, currentAnimation);
+                animateBackgroundColor(button, defaultBackground, currentAnimation);
             }
         });
 
         button.setOnMousePressed(event -> {
-            animateBackgroundColor(button, PRESSED_BACKGROUND, currentAnimation);
+            animateBackgroundColor(button, pressedBackground, currentAnimation);
         });
 
         button.setOnMouseReleased(event -> {
             if (button == currentSelectedButton) {
-                animateBackgroundColor(button, HIGHLIGHT_BACKGROUND, currentAnimation);
+                animateBackgroundColor(button, highlightBackground, currentAnimation);
             } else {
-                animateBackgroundColor(button, DEFAULT_BACKGROUND, currentAnimation);
+                animateBackgroundColor(button, defaultBackground, currentAnimation);
             }
         });
     }
@@ -129,13 +148,13 @@ public class IndexNavigationHelper {
                     String hexColor = currentStyle.substring(start, end);
                     startColor = Color.web(hexColor);
                 } else {
-                    startColor = Color.web(DEFAULT_BACKGROUND);
+                    startColor = Color.web(defaultBackground);
                 }
             } else {
-                startColor = Color.web(DEFAULT_BACKGROUND);
+                startColor = Color.web(defaultBackground);
             }
         } catch (Exception e) {
-            startColor = Color.web(DEFAULT_BACKGROUND);
+            startColor = Color.web(defaultBackground);
         }
 
         final Color finalStartColor = startColor;

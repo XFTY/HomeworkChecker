@@ -1,0 +1,99 @@
+/*
+ * 经典配色（HomeworkChecker 经典 / darkness）令牌表。
+ *
+ * 规则：
+ *  1. 所有界面色值只能来自本文件；FXML、Java 与其余 CSS 一律引用 -c-* 变量。
+ *  2. .root 供窗口级样式表使用（Scene 根节点自带 root 伪类）；
+ *     .theme-scope 供子树级复用（如个性化页的主题预览卡片）。
+ *  3. 新增主题须提供同名令牌，值不同、名字一致。
+ */
+.root,
+.theme-scope {
+    /* ---------- 结构 ---------- */
+    -c-bg: #1e1e1e;              /* 窗口/页面底色 */
+    -c-bg-raised: #252525;        /* 次级面板（侧栏、历史窗口内容区） */
+    -c-surface: #2a2a2a;          /* 控件底（输入框、卡片块） */
+    -c-surface-alt: #2d2d2d;      /* 正文/代码块底 */
+    -c-card: #333333;             /* 列表块/卡片容器 */
+    -c-titlebar: #323232;         /* 标题条 */
+    -c-border: #3e3e3e;           /* 常规描边 */
+    -c-border-strong: #5a5a5a;    /* 强调描边、滚动条滑块 */
+    -c-divider: #474747;          /* 分隔线 */
+    -c-selected: #3a3a3a;         /* 选中态底色 */
+    -c-selected-strong: #334152;  /* 日历选中日 */
+    -c-hover: #4a4a4a;            /* 悬停/按下底色 */
+    -c-pressed: #1a1a1a;          /* 按钮按下态 */
+    -c-choice: #575757;           /* 选项按钮（语言列表等） */
+    -c-thumb-hover: #6a6a6a;      /* 滚动条滑块悬停 */
+    -c-button-secondary: #555555; /* 次要按钮 */
+    -c-button-secondary-hover: #666666;
+
+    /* ---------- 文本 ---------- */
+    -c-text: #ffffff;             /* 主文字 */
+    -c-text-high: #e8e8e8;        /* 次高文字 */
+    -c-text-secondary: #dddddd;   /* 正文/说明 */
+    -c-text-muted: #aaaaaa;       /* 弱化文字 */
+    -c-text-subtle: #7a7a7a;      /* 提示、时间戳 */
+    -c-prompt: #777777;           /* 输入框占位符 */
+
+    /* ---------- 强调色与状态 ---------- */
+    -c-accent: #0080ff;           /* 主强调（按钮、链接） */
+    -c-accent-soft: #5a9cf0;      /* 柔和强调（选中描边） */
+    -c-accent-alt: #4a8ce0;       /* 滑块填充 */
+    -c-focus: #4A90D9;            /* 聚焦描边 */
+    -c-danger: #d32f2f;
+    -c-danger-hover: #f44336;
+    -c-danger-deep: #b71c1c;
+    -c-danger-bright: #ff5252;
+    -c-danger-soft: #D94A4A;
+    -c-danger-soft-hover: #E25B5B;
+    -c-success: #4CAF50;
+    -c-success-soft: #8BC34A;
+    -c-success-light: #A5D6A7;
+    -c-warning: #f8ce52;
+
+    /* ---------- 卡片严重度底色 ---------- */
+    -c-sev-info: #263b63;
+    -c-sev-info-hover: #2f4c7e;
+    -c-sev-warning: #4f3f24;
+    -c-sev-warning-hover: #635330;
+    -c-sev-critical: #522626;
+    -c-sev-critical-hover: #663030;
+
+    /* ---------- 半透明遮罩与泛光 ---------- */
+    -c-overlay: rgba(0, 0, 0, 0.72);              /* 卡片删除确认遮罩 */
+    -c-tint-weak: rgba(255, 255, 255, 0.08);      /* 弱按钮底 */
+    -c-tint: rgba(255, 255, 255, 0.1);            /* 图标按钮悬停 */
+    -c-tint-strong: rgba(255, 255, 255, 0.18);    /* 图标按钮选中 */
+    -c-tint-danger: rgba(217, 74, 74, 0.2);
+    -c-tint-accent: rgba(74, 144, 217, 0.2);
+    -c-tint-success: rgba(139, 195, 74, 0.2);
+
+    /* ---------- 更新日志/许可证 HTML ---------- */
+    -c-code-text: #d4d4d4;
+    -c-code-keyword: #569cd6;
+    -c-code-tag: #9cdcfe;
+
+    /* ---------- 个性化页的配色缩略图 ---------- */
+    -c-preview-window: #1e1e1e;        /* 缩略图窗口底 */
+    -c-preview-panel: #2a2a2a;         /* 缩略图外层面板 */
+    -c-preview-sidebar: #262626;       /* 缩略图侧栏 */
+    -c-preview-item: #2a2a2a;          /* 缩略图侧栏条目 */
+    -c-preview-item-selected: #3a3a3a; /* 缩略图侧栏选中条目 */
+    -c-preview-line: #3e3e3e;          /* 缩略图标题行 */
+    -c-preview-block: #2a2a2a;         /* 缩略图内容块 */
+    -c-preview-border: #3e3e3e;        /* 缩略图窗口描边 */
+    -c-preview-accent: #5a9cf0;        /* 缩略图强调按钮 */
+    -c-preview-text: #e8e8e8;          /* 缩略图卡片名称文字 */
+    /* ---------- 窗口点缀与遮罩 ---------- */
+    -c-scrim: #000000;            /* 截图遮罩 */
+    -c-success-strong: #008000;   /* 历史作业确认按钮底色 */
+    -c-window-close: #f96057;     /* 窗口红绿灯：关闭 */
+    -c-window-min: #f8ce52;       /* 最小化 */
+    -c-window-max: #33c748;       /* 最大化 */
+    -c-danger-text: #e53935;    /* 错误标题文字 */
+    -c-shot-green-light: #66bb6a;  /* 截屏内成功对勾渐变的亮色 */
+    -c-shot-green-dark: #1b5e20;   /* 截屏内成功对勾渐变的暗色 */
+    -c-window-max-soft: #5fcf65;   /* 关于/错误窗口的最大化点 */
+    -c-text-on-accent: #ffffff; /* 强调/危险/成功底色上的文字 */
+}

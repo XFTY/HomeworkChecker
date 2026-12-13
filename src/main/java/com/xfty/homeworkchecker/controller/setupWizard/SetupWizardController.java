@@ -1,5 +1,6 @@
 package com.xfty.homeworkchecker.controller.setupWizard;
 
+import com.xfty.homeworkchecker.service.ui.theme.ThemeService;
 import com.xfty.homeworkchecker.Entry;
 import com.xfty.homeworkchecker.controller.setupWizard.wizard.FinishStepHandler;
 import com.xfty.homeworkchecker.controller.setupWizard.wizard.FontSettingsStepHandler;
@@ -234,14 +235,17 @@ public class SetupWizardController implements Initializable {
             Circle circle = stepCircles.get(i);
             if (circle == null) continue;
             if (i < currentStep) {
-                circle.setFill(Color.web("#4CAF50"));
-                circle.setStroke(Color.web("#4CAF50"));
+                // 已完成步骤：成功色
+                circle.setFill(ThemeService.palette().color("success"));
+                circle.setStroke(ThemeService.palette().color("success"));
             } else if (i == currentStep) {
-                circle.setFill(Color.web("#0080ff"));
-                circle.setStroke(Color.web("#0080ff"));
+                // 当前步骤：强调色
+                circle.setFill(ThemeService.palette().color("accent"));
+                circle.setStroke(ThemeService.palette().color("accent"));
             } else {
-                circle.setFill(Color.web("#1e1e1e"));
-                circle.setStroke(Color.web("#575757"));
+                // 未到达步骤：页面底色 + 选项底色描边
+                circle.setFill(ThemeService.palette().color("bg"));
+                circle.setStroke(ThemeService.palette().color("choice"));
             }
         }
         updateStepLabels();

@@ -1,0 +1,66 @@
+/* 现代化扁平风格的功能性按钮样式 */
+.functional-button {
+    /* 基础样式 */
+    -fx-background-color: -c-surface-alt;
+    -fx-text-fill: -c-text;
+    -fx-font-family: "System";
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+    
+    /* 扁平化设计 - 移除边框 */
+    -fx-border-width: 0;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+    
+    /* 内边距 */
+    -fx-padding: 6px 12px;
+    
+    /* 过渡效果 */
+    -fx-effect: null;
+}
+
+/* 悬停状态 - 鼠标悬停时的柔和反应 */
+.functional-button:hover {
+    -fx-background-color: -c-border;
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+/* 按下状态 */
+.functional-button:pressed {
+    -fx-background-color: -c-pressed;
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+/* 禁用状态 */
+.functional-button:disabled {
+    -fx-background-color: -c-selected;
+    -fx-text-fill: -c-text-subtle;
+    -fx-opacity: 0.7;
+}
+
+/* 焦点状态 */
+.functional-button:focused {
+    -fx-background-color: -c-surface-alt;
+    -fx-border-width: 1px;
+    -fx-border-color: -c-border-strong;
+}
+
+/* 强调色功能按钮（如“立即更新”）：需压过上面的基础底色 */
+.functional-button.accent-fill {
+    -fx-background-color: -c-accent;
+    -fx-text-fill: -c-text-on-accent;
+}
+
+/* 禁用态沿用基础按钮的弱化文字，避免强调底把禁用色盖掉 */
+.functional-button.accent-fill:disabled,
+.functional-button.confirm-button:disabled {
+    -fx-text-fill: -c-text-subtle;
+}
+
+/* 历史作业的确认按钮：沿用原有纯绿底色 */
+.functional-button.confirm-button {
+    -fx-background-color: -c-success-strong;
+    -fx-text-fill: -c-text-on-accent;
+}
