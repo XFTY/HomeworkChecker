@@ -77,7 +77,7 @@ MainPage:
 | `UpdaterService.java` | 依赖 `HttpClientService`、OkHttp 下载、CommonMark 渲染；内部 `generateUpdateInfoHtml()` 替代旧 `HtmlBuilder` |
 | `SetupWizardController.java` | 5 步向导，依赖 `Entry` 加载子步骤 FXML |
 | `Settings/Index.java` | 设置面板导航，动态加载子页面到右侧（含 about.fxml） |
-| `HomeworkArea(Service).java` | 字体/字号/图片卡片设置，封装配置读写与 `updateConfig()` 持久化 |
+| `HomeworkArea(Service).java` | 字体/字号/图片卡片设置，封装配置读写与 `updateConfig()` 持久化；字体选择控件为 `FontFamilyPicker`（ComboBox 派生，下拉限高并内置滚动条，样式见 `choicebox.css` + `app.css` 弹出层段） |
 | `LoadHistoryHomework.java` | 依赖 `WeekdayCalculatorService`/`HomeworkContentFetcherService`/`ButtonStateManagerService` |
 | `DataBaseEditor(Service).java` | 数据库编辑器：列表渲染、查看/删除（含图片清理）、大小计算、retentionDays 持久化 |
 | `Personalization(Service).java` | 个性化设置页：配色方案卡片（经典/米白色/粉色系）选中态，theme 代码持久化到 config.json |
@@ -104,6 +104,8 @@ MainPage:
 - `ThemeService.palette()` / `ThemePalette`：解析 tokens.css 供 Java 取色（导航高亮动画、卡片选中环、截屏绘制、更新日志 HTML），CSS 与 Java 不各存一份色值。
 - 卡片/子树需要独立主题时挂 `styleClass="theme-scope"` + 对应 `tokens.css`（个性化页的三张配色卡即如此，缩略图由真实令牌渲染）。
 - FXML 的 `styleClass` 属性**不按空格拆分**；一个节点多个类必须用 `<styleClass><String fx:value="…"/></styleClass>`。
+- 设置子页共用 `app.css` 语义类组织层次：`.settings-section`（分组面板）、`.settings-tip`（提示条）、`.section-title` / `.section-desc`（标题与说明）、`.field-label` / `.field-value`（字段标签与数值回显）。
+- 字体选择器 `FontFamilyPicker` 的下拉层是独立 `PopupControl`，**不继承控件自身 `stylesheets`**；`.combo-box-popup` 相关样式必须放在 Scene 级 `app.css`，收起态 `.font-picker` 样式在 `choicebox.css`。
 
 ## 配置文件目录（`~/homeworkChecker/`）
 

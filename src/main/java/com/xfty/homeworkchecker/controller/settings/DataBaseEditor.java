@@ -216,7 +216,7 @@ public class DataBaseEditor implements Initializable {
 
         String formattedDate = formatDateString(fileName);
         Label dateLabel = new Label(formattedDate);
-        dateLabel.setTextFill(javafx.scene.paint.Color.WHITE);
+        // 日期文字颜色交给 .label 语义类引用主题令牌，避免浅色主题下写死的白字不可读
         dateLabel.setFont(new Font(14));
 
         Region spacer = new Region();

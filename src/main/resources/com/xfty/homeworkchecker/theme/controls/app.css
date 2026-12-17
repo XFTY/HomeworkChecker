@@ -69,6 +69,60 @@
     -fx-background-color: -c-scrim;
 }
 
+/* ---------- 设置页通用布局 ---------- */
+/*
+ * 设置子页统一使用“浅分组面板 + 文字层级”组织内容：
+ *   .settings-section 分组容器（较页面底色高一级，仅用描边分层，无阴影）
+ *   .settings-tip     提示条（信息密度低，使用控件底色 + 紧凑内边距）
+ *   .section-title / .section-desc     分组标题与说明
+ *   .field-label / .field-value        表单字段标签与数值回显
+ * 所有颜色均引用令牌，确保经典 / 米白 / 粉色系三套主题表现一致。
+ */
+.settings-section {
+    -fx-background-color: -c-bg-raised;
+    -fx-background-radius: 10;
+    -fx-border-color: -c-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10;
+    -fx-padding: 14 16 16 16;
+}
+.settings-tip {
+    -fx-background-color: -c-surface;
+    -fx-background-radius: 8;
+    -fx-border-color: -c-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8;
+    -fx-padding: 10 12 10 12;
+}
+.settings-tip-title {
+    -fx-font-family: "System";
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -c-text-high;
+}
+.settings-tip-text {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -c-text-muted;
+}
+.section-title {
+    -fx-font-family: "System";
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -c-text;
+}
+.section-desc {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -c-text-muted;
+}
+.field-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: -c-text-secondary;
+}
+.field-value {
+    -fx-font-size: 13px;
+    -fx-text-fill: -c-text-muted;
+}
+
 /* ---------- 设置窗口左侧导航按钮 ---------- */
 /* 常态底色；悬停/选中的颜色由 IndexNavigationHelper 用调色板动态绘制 */
 .nav-button {
@@ -80,6 +134,14 @@
 .choice-item {
     -fx-background-color: -c-choice;
     -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+/* 悬停 / 按下：底色逐档变化，提供可点击反馈 */
+.choice-item:hover {
+    -fx-background-color: -c-hover;
+}
+.choice-item:pressed {
+    -fx-background-color: -c-selected;
 }
 .choice-fill {
     -fx-background-color: -c-choice;
@@ -215,4 +277,97 @@
 }
 .theme-preview-accent {
     -fx-fill: -c-preview-accent;
+}
+
+/* ---------- 字体选择器下拉列表（FontFamilyPicker 弹出层） ---------- */
+/* 弹出层是独立 PopupControl，不继承控件自身的 stylesheets，故放进 Scene 级 app.css。 */
+/* 列表外框：与收起按钮一致的纯色底 + 细描边，去掉默认投影 */
+.combo-box-popup .list-view {
+    -fx-background-color: -c-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px;
+    -fx-border-color: -c-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-padding: 4px;
+    -fx-effect: null;
+}
+
+/* 虚拟滚动容器透明，避免撑出第二层底色 */
+.combo-box-popup .list-view .virtual-flow {
+    -fx-background-color: transparent;
+}
+
+/* 列表项：透明底 + 圆角 + 单行内边距，文字使用次高对比的正文色 */
+.combo-box-popup .list-view .list-cell {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4px;
+    -fx-text-fill: -c-text-secondary;
+    -fx-font-size: 13px;
+    -fx-padding: 7px 10px 7px 10px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* 悬停项：底色提亮，文字提亮到主文字色 */
+.combo-box-popup .list-view .list-cell:filled:hover {
+    -fx-background-color: -c-hover;
+    -fx-text-fill: -c-text;
+}
+
+/* 选中项与键盘聚焦项：选中底色 + 1px 强调色内描边，兼具辨识度与扁平观感 */
+.combo-box-popup .list-view .list-cell:filled:selected,
+.combo-box-popup .list-view .list-cell:filled:focused {
+    -fx-background-color: -c-accent-soft, -c-selected;
+    -fx-background-insets: 0, 1px;
+    -fx-background-radius: 4px, 3px;
+    -fx-text-fill: -c-text;
+}
+
+/* ---------- 列表内置滚动条 ---------- */
+/* 轨道：透明细轨，不占用多余宽度 */
+.combo-box-popup .list-view .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0 0 0 2px;
+    -fx-pref-width: 10px;
+}
+
+.combo-box-popup .list-view .scroll-bar:vertical .track,
+.combo-box-popup .list-view .scroll-bar:vertical .track-background {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+/* 滑块：常规状态用强调描边色，悬停/按下逐档提亮 */
+.combo-box-popup .list-view .scroll-bar:vertical .thumb {
+    -fx-background-color: -c-border-strong;
+    -fx-background-insets: 1px 2px 1px 2px;
+    -fx-background-radius: 4px;
+}
+
+.combo-box-popup .list-view .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: -c-thumb-hover;
+}
+
+.combo-box-popup .list-view .scroll-bar:vertical .thumb:pressed {
+    -fx-background-color: -c-hover;
+}
+
+/* 隐藏滚动条两端的箭头按钮，只保留滑块滚动（不使用上下翻页箭头） */
+.combo-box-popup .list-view .scroll-bar:vertical .increment-button,
+.combo-box-popup .list-view .scroll-bar:vertical .decrement-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-pref-height: 0;
+    -fx-min-height: 0;
+    -fx-max-height: 0;
+}
+
+.combo-box-popup .list-view .scroll-bar:vertical .increment-arrow,
+.combo-box-popup .list-view .scroll-bar:vertical .decrement-arrow {
+    -fx-background-color: transparent;
+    -fx-shape: "M 0 0 L 0 0 Z";
+    -fx-padding: 0;
 }

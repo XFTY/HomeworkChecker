@@ -4,7 +4,7 @@ import com.xfty.homeworkchecker.Idf;
 import com.xfty.homeworkchecker.service.ui.settings.HomeworkAreaService;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
 import javafx.scene.control.TextArea;
@@ -29,7 +29,7 @@ public class HomeworkArea implements Initializable {
     @FXML
     private Slider editMainTextSize;
     @FXML
-    private ChoiceBox<String> fontFamily;
+    private ComboBox<String> fontFamily;
     @FXML
     private TextArea editMainTest;
     @FXML

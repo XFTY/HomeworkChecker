@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import com.xfty.homeworkchecker.controller.settings.FontFamilyPicker?>
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Slider?>
 <?import javafx.scene.control.TextArea?>
@@ -22,7 +22,7 @@
                   <Font size="14.0" />
                </font>
             </Label>
-             <ChoiceBox fx:id="fontFamilyChoice" prefHeight="35.0" prefWidth="350.0" stylesheets="@../../theme/controls/choicebox.css" />
+             <FontFamilyPicker fx:id="fontFamilyChoice" maxWidth="350.0" prefWidth="350.0" stylesheets="@../../theme/controls/choicebox.css" />
             <Label text="%setup.font.size" >
                <font>
                   <Font size="14.0" />

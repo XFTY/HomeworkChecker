@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Label?>
@@ -7,120 +8,81 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
-
-<AnchorPane prefHeight="433.0" prefWidth="427.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xfty.homeworkchecker.controller.settings.DataBaseEditor" styleClass="page-root" >
+<!-- 设置 → 数据库编辑器：三个分组（容量概览 / 自动化设置 / 历史作业集）纵向排列，
+     历史列表占据剩余高度。控件 fx:id 与事件绑定保持不变。 -->
+<VBox maxHeight="Infinity" prefHeight="433.0" prefWidth="555.0" spacing="12.0" styleClass="page-root" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xfty.homeworkchecker.controller.settings.DataBaseEditor">
+   <padding>
+      <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+   </padding>
    <children>
-      <VBox layoutX="15.2" layoutY="17.0" prefHeight="358.0" prefWidth="398.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="20.0">
+      <!-- 容量概览：图标 + 大小/路径 + 打开目录按钮 -->
+      <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="settings-section">
          <children>
-            <AnchorPane prefHeight="78.0" prefWidth="397.0" styleClass="list-panel" >
+            <ImageView fitHeight="40.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../icon/darkness/数据.png" />
+               </image>
+            </ImageView>
+            <!-- maxWidth=Infinity + minWidth=0 允许文本列在 HBox 内收缩，把空间留给右侧按钮 -->
+            <VBox maxWidth="Infinity" minWidth="0.0" spacing="3.0" HBox.hgrow="ALWAYS">
                <children>
-                  <VBox alignment="CENTER" prefHeight="96.0" prefWidth="58.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
+                  <!-- 数值与单位、说明排在同一行，底部基线对齐 -->
+                  <HBox alignment="BASELINE_LEFT" spacing="6.0">
                      <children>
-                        <ImageView fitHeight="76.0" fitWidth="46.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../../icon/darkness/数据.png" />
-                           </image>
-                        </ImageView>
-                     </children>
-                  </VBox>
-                  <HBox layoutX="58.0" layoutY="18.0" prefHeight="26.0" prefWidth="149.0" spacing="5.0">
-                     <children>
-                        <Label fx:id="databaseSizeLabel" prefHeight="26.0" prefWidth="70.0" text="XX" >
+                        <Label fx:id="databaseSizeLabel" text="XX">
                            <font>
-                              <Font name="System Bold" size="19.0" />
+                              <Font name="System Bold" size="20.0" />
                            </font>
                         </Label>
-                        <VBox alignment="BOTTOM_LEFT" prefHeight="200.0" prefWidth="100.0">
-                           <children>
-                              <HBox alignment="BOTTOM_LEFT" prefHeight="26.0" prefWidth="66.0" spacing="3.0">
-                                 <children>
-                                    <Label fx:id="databaseSizeUnitLabel" text="/KB" styleClass="text-muted" >
-                                       <font>
-                                          <Font size="13.0" />
-                                       </font>
-                                    </Label>
-                                    <Label fx:id="databaseUsedLabel" text="%settings.databaseeditor.used" styleClass="text-muted" >
-                                       <font>
-                                          <Font size="13.0" />
-                                       </font>
-                                    </Label>
-                                 </children>
-                              </HBox>
-                           </children>
-                        </VBox>
+                        <Label fx:id="databaseSizeUnitLabel" text="/KB" styleClass="field-value" />
+                        <Label fx:id="databaseUsedLabel" text="%settings.databaseeditor.used" styleClass="field-value" />
                      </children>
                   </HBox>
-                  <Label fx:id="databasePathLabel" layoutX="58.0" layoutY="44.0" maxWidth="347.0" prefHeight="15.0" prefWidth="347.0" text="C:/Users/xxx/homeworkChecker" styleClass="text-muted" />
-                  <Button fx:id="openDirectoryButton" contentDisplay="RIGHT" layoutX="317.0" layoutY="25.0" mnemonicParsing="false" onMouseClicked="#onOpenDirectory" styleClass="functional-button" stylesheets="@../../theme/controls/button/functional-button.css" text="%settings.databaseeditor.openDirectory" AnchorPane.rightAnchor="14.0">
-                     <graphic>
-                        <ImageView fitHeight="15.0" fitWidth="13.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../../icon/darkness/右上角箭头.png" />
-                           </image>
-                        </ImageView>
-                     </graphic>
-                     <font>
-                        <Font size="13.0" />
-                     </font>
-                  </Button>
+                  <!-- 路径过长时以省略号截断，不撑破按钮区域；minWidth=0 允许标签在 HBox 中收缩 -->
+                  <Label fx:id="databasePathLabel" maxWidth="Infinity" minWidth="0.0" text="C:/Users/xxx/homeworkChecker" styleClass="section-desc" />
                </children>
-            </AnchorPane>
-            <AnchorPane prefHeight="110.0" prefWidth="398.0" styleClass="list-panel" >
+            </VBox>
+            <Button fx:id="openDirectoryButton" contentDisplay="RIGHT" minWidth="-Infinity" mnemonicParsing="false" onMouseClicked="#onOpenDirectory" styleClass="functional-button" stylesheets="@../../theme/controls/button/functional-button.css" text="%settings.databaseeditor.openDirectory">
+               <graphic>
+                  <ImageView fitHeight="15.0" fitWidth="13.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../icon/darkness/右上角箭头.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <font>
+                  <Font size="13.0" />
+               </font>
+            </Button>
+         </children>
+      </HBox>
+      <!-- 自动化设置：开关与保留天数各占一行，标签左对齐、输入框右侧对齐 -->
+      <VBox spacing="10.0" styleClass="settings-section">
+         <children>
+            <Label text="%settings.databaseeditor.autoSettings" styleClass="section-title" />
+            <CheckBox fx:id="autoCleanupCheckBox" mnemonicParsing="false" stylesheets="@../../theme/controls/checkbox.css" text="%settings.databaseeditor.autoCleanupEnable" />
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
                <children>
-                  <Label layoutX="14.0" layoutY="14.0" text="%settings.databaseeditor.autoSettings" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="14.0">
-                     <font>
-                        <Font name="System Bold" size="19.0" />
-                     </font>
-                  </Label>
-                  <CheckBox fx:id="autoCleanupCheckBox" layoutX="14.0" layoutY="44.0" mnemonicParsing="false" stylesheets="@../../theme/controls/checkbox.css" text="%settings.databaseeditor.autoCleanupEnable" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="44.0" />
-                  <AnchorPane layoutX="14.0" layoutY="73.0" prefHeight="28.0" prefWidth="200.0" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="14.0">
-                     <children>
-                        <Label layoutX="-11.0" layoutY="1.0" maxWidth="200.0" prefWidth="200.0" text="%settings.databaseeditor.retentionDays" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="3.0">
-                           <font>
-                              <Font size="13.0" />
-                           </font>
-                        </Label>
-                        <HBox layoutX="248.0" layoutY="-10.0" prefHeight="28.0" prefWidth="117.0" spacing="5.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-                           <children>
-                              <TextField fx:id="retentionDaysField" prefHeight="28.0" prefWidth="74.0" styleClass="text-field" stylesheets="@../../theme/controls/text-field.css" />
-                              <VBox alignment="BOTTOM_LEFT" prefHeight="28.0" prefWidth="83.0">
-                                 <children>
-                                    <HBox alignment="BOTTOM_LEFT" prefHeight="26.0" prefWidth="65.0" spacing="3.0">
-                                       <children>
-                                          <Label text="%settings.databaseeditor.perDay" styleClass="text-muted" >
-                                             <font>
-                                                <Font size="13.0" />
-                                             </font>
-                                          </Label>
-                                       </children>
-                                    </HBox>
-                                 </children>
-                              </VBox>
-                           </children>
-                        </HBox>
-                     </children>
-                  </AnchorPane>
+                  <Label maxWidth="Infinity" text="%settings.databaseeditor.retentionDays" styleClass="field-label" HBox.hgrow="ALWAYS" />
+                  <TextField fx:id="retentionDaysField" prefHeight="28.0" prefWidth="74.0" styleClass="text-field" stylesheets="@../../theme/controls/text-field.css" />
+                  <Label text="%settings.databaseeditor.perDay" styleClass="field-value" />
                </children>
-            </AnchorPane>
-            <AnchorPane prefHeight="155.0" prefWidth="398.0" VBox.vgrow="ALWAYS" styleClass="list-panel" >
-               <children>
-                  <Label layoutX="14.0" layoutY="14.0" text="%settings.databaseeditor.historySets" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="14.0">
-                     <font>
-                        <Font name="System Bold" size="19.0" />
-                     </font>
-                  </Label>
-                  <ScrollPane fx:id="historyScrollPane" fitToWidth="true" hbarPolicy="NEVER" AnchorPane.bottomAnchor="8.0" AnchorPane.leftAnchor="8.0" AnchorPane.rightAnchor="8.0" AnchorPane.topAnchor="43.0" styleClass="scroll-flat" >
-                     <content>
-                        <VBox fx:id="historyListVBox" spacing="6" style="-fx-padding: 0 5 0 5;" />
-                     </content>
-                  </ScrollPane>
-               </children>
-            </AnchorPane>
+            </HBox>
+         </children>
+      </VBox>
+      <!-- 历史作业集：列表滚动区随窗口剩余高度伸展 -->
+      <VBox spacing="10.0" styleClass="settings-section" VBox.vgrow="ALWAYS">
+         <children>
+            <Label text="%settings.databaseeditor.historySets" styleClass="section-title" />
+            <ScrollPane fx:id="historyScrollPane" fitToWidth="true" hbarPolicy="NEVER" minHeight="120.0" styleClass="scroll-flat" VBox.vgrow="ALWAYS">
+               <content>
+                  <VBox fx:id="historyListVBox" spacing="6.0" />
+               </content>
+            </ScrollPane>
          </children>
       </VBox>
    </children>
-</AnchorPane>
+</VBox>
