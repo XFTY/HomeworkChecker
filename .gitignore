@@ -12,4 +12,4 @@ javafx-jmods-25.0.4
 /.build/
 .workbuddy
 .trashBin
-./empty
+/docs/local-requirements/

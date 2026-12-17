@@ -13,8 +13,8 @@ import java.util.Map;
 /**
  * 个性化设置页面控制器。
  *
- * <p>展示可选配色方案卡片（经典 / 米白色 / 粉色系），点击卡片即选中并把方案代码写入
- * config.json，下次启动由 {@link PersonalizationService#getThemeCode()} 读回。</p>
+ * <p>展示可选配色方案卡片（经典 / 米白色 / 粉色系 / 薄荷绿 / 薰衣草 / 暮色），点击卡片即选中并把
+ * 方案代码写入 config.json，下次启动由 {@link PersonalizationService#getThemeCode()} 读回。</p>
  */
 public class Personalization {
 
@@ -40,6 +40,15 @@ public class Personalization {
     /** 「粉色系」配色卡片 */
     @FXML
     private StackPane pinkThemeCard;
+    /** 「薄荷绿」配色卡片 */
+    @FXML
+    private StackPane mintThemeCard;
+    /** 「薰衣草」配色卡片 */
+    @FXML
+    private StackPane lavenderThemeCard;
+    /** 「暮色」配色卡片 */
+    @FXML
+    private StackPane duskThemeCard;
 
     /** 配色方案代码 → 卡片，顺序与小格网一致 */
     private final Map<String, StackPane> themeCards = new LinkedHashMap<>();
@@ -60,6 +69,9 @@ public class Personalization {
         themeCards.put(Idf.THEME_CLASSIC, classicThemeCard);
         themeCards.put(Idf.THEME_CREAM, creamThemeCard);
         themeCards.put(Idf.THEME_PINK, pinkThemeCard);
+        themeCards.put(Idf.THEME_MINT, mintThemeCard);
+        themeCards.put(Idf.THEME_LAVENDER, lavenderThemeCard);
+        themeCards.put(Idf.THEME_DUSK, duskThemeCard);
 
         themeCards.forEach((themeCode, card) -> {
             card.setCursor(Cursor.HAND);
@@ -106,6 +118,30 @@ public class Personalization {
     @FXML
     private void onPinkThemeClicked() {
         selectCard(Idf.THEME_PINK, true);
+    }
+
+    /**
+     * 点击「薄荷绿」卡片。
+     */
+    @FXML
+    private void onMintThemeClicked() {
+        selectCard(Idf.THEME_MINT, true);
+    }
+
+    /**
+     * 点击「薰衣草」卡片。
+     */
+    @FXML
+    private void onLavenderThemeClicked() {
+        selectCard(Idf.THEME_LAVENDER, true);
+    }
+
+    /**
+     * 点击「暮色」卡片。
+     */
+    @FXML
+    private void onDuskThemeClicked() {
+        selectCard(Idf.THEME_DUSK, true);
     }
 
     /**

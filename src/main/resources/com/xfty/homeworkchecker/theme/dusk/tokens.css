@@ -1,0 +1,99 @@
+/*
+ * 暮色配色令牌表（暖调深色主题）。
+ *
+ * 深色主题配色逻辑：与经典一致——画布最暗、层级抬升越亮、hover 更亮、按下更深，
+ * 仅把中性灰换成带暖意的炭灰，强调色换成琥珀金，减轻蓝光的冷感。
+ * 明度安排参照经典主题：bg < bg-raised < surface < card ≈ titlebar，
+ * 文字用暖白，半透明遮罩在深色底上用白色泛光。
+ * 本主题属于深色系，图标沿用 icon/darkness（白色线性图标）。
+ */
+.root,
+.theme-scope {
+    /* ---------- 结构 ---------- */
+    -c-bg: #1b1a19;              /* 窗口/页面底色（暖炭黑） */
+    -c-bg-raised: #222120;       /* 次级面板 */
+    -c-surface: #272625;         /* 控件底 */
+    -c-surface-alt: #2b2a28;     /* 正文/代码块底 */
+    -c-card: #302f2c;            /* 列表块/卡片容器 */
+    -c-titlebar: #2f2d2b;        /* 标题条 */
+    -c-border: #3e3c38;          /* 常规描边 */
+    -c-border-strong: #5d5953;   /* 强调描边、滚动条滑块 */
+    -c-divider: #47443f;
+    -c-selected: #3a3835;        /* 选中态底色 */
+    -c-selected-strong: #4c3c28; /* 日历选中日（琥珀暗调） */
+    -c-hover: #494641;           /* 悬停 */
+    -c-pressed: #151412;         /* 按钮按下态 */
+    -c-choice: #56524b;          /* 选项按钮 */
+    -c-thumb-hover: #6f6a62;     /* 滚动条滑块悬停 / 占位文字 */
+    -c-button-secondary: #4e4a44;
+    -c-button-secondary-hover: #605b53;
+
+    /* ---------- 文本 ---------- */
+    -c-text: #ffffff;
+    -c-text-high: #ecebe7;
+    -c-text-secondary: #dcdad4;
+    -c-text-muted: #aca79f;
+    -c-text-subtle: #807b72;
+    -c-prompt: #7a756d;
+
+    /* ---------- 强调色与状态 ---------- */
+    -c-accent: #a55f17;          /* 琥珀强调（白字对比 ≥4.5） */
+    -c-accent-soft: #d29a55;     /* 柔和强调（选中描边、进度条） */
+    -c-accent-alt: #c28334;      /* 滑块填充 */
+    -c-focus: #e0a04a;           /* 聚焦描边（亮琥珀） */
+    -c-danger: #d64545;
+    -c-danger-hover: #e25858;
+    -c-danger-deep: #a83030;
+    -c-danger-bright: #f26b6b;
+    -c-danger-soft: #d94a4a;
+    -c-danger-soft-hover: #e25b5b;
+    -c-success: #4caf50;
+    -c-success-soft: #8bc34a;
+    -c-success-light: #a5d6a7;
+    -c-warning: #e8b552;
+
+    /* ---------- 卡片严重度底色 ---------- */
+    -c-sev-info: #253445;
+    -c-sev-info-hover: #2e4258;
+    -c-sev-warning: #4a3b22;
+    -c-sev-warning-hover: #5d4a2b;
+    -c-sev-critical: #4d2626;
+    -c-sev-critical-hover: #613030;
+
+    /* ---------- 半透明遮罩与泛光（深色底上以白色泛光） ---------- */
+    -c-overlay: rgba(0, 0, 0, 0.72);
+    -c-tint-weak: rgba(255, 255, 255, 0.08);
+    -c-tint: rgba(255, 255, 255, 0.1);
+    -c-tint-strong: rgba(255, 255, 255, 0.18);
+    -c-tint-danger: rgba(217, 74, 74, 0.22);
+    -c-tint-accent: rgba(224, 160, 74, 0.2);
+    -c-tint-success: rgba(139, 195, 74, 0.2);
+
+    /* ---------- 更新日志/许可证 HTML ---------- */
+    -c-code-text: #d9d5cd;
+    -c-code-keyword: #e0a04a;
+    -c-code-tag: #98c1d9;
+
+    /* ---------- 个性化页的配色缩略图 ---------- */
+    -c-preview-window: #1b1a19;
+    -c-preview-panel: #272625;
+    -c-preview-sidebar: #222120;
+    -c-preview-item: #2a2928;
+    -c-preview-item-selected: #3a3835;
+    -c-preview-line: #3e3c38;
+    -c-preview-block: #2a2928;
+    -c-preview-border: #3e3c38;
+    -c-preview-accent: #e0a04a;
+    -c-preview-text: #ecebe7;
+    /* ---------- 窗口点缀与遮罩 ---------- */
+    -c-scrim: #000000;
+    -c-success-strong: #2e8b45;   /* 历史作业确认按钮底色 */
+    -c-window-close: #f96057;
+    -c-window-min: #e8b552;
+    -c-window-max: #4cc35c;
+    -c-danger-text: #ef6b66;
+    -c-shot-green-light: #66bb6a;
+    -c-shot-green-dark: #1b5e20;
+    -c-window-max-soft: #66c76b;
+    -c-text-on-accent: #ffffff;
+}

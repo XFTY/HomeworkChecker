@@ -18,10 +18,23 @@ public class Idf {
 
     /** 配色方案代码：HomeworkChecker 经典（深色） */
     public static final String THEME_CLASSIC = "classic";
-    /** 配色方案代码：米白色（暖色浅色调） */
+    /** 配色方案代码：米白色（暖调浅色） */
     public static final String THEME_CREAM = "cream";
-    /** 配色方案代码：粉色系（樱花粉整活配色，二次元常用配色） */
+    /** 配色方案代码：粉色系（樱花粉，浅色系整活配色） */
     public static final String THEME_PINK = "pink";
+    /** 配色方案代码：薄荷绿（冷调浅色） */
+    public static final String THEME_MINT = "mint";
+    /** 配色方案代码：薰衣草（紫调浅色） */
+    public static final String THEME_LAVENDER = "lavender";
+    /** 配色方案代码：暮色（暖调深色，炭灰底 + 琥珀强调） */
+    public static final String THEME_DUSK = "dusk";
+
+    /**
+     * 全部受支持的配色方案代码。
+     * <p>配置读取、切换校验与图标目录判断统一以此为准，新增主题时只需在此登记。</p>
+     */
+    public static final List<String> THEME_CODES = List.of(
+        THEME_CLASSIC, THEME_CREAM, THEME_PINK, THEME_MINT, THEME_LAVENDER, THEME_DUSK);
 
     public static String year;
     public static String month;

@@ -11,10 +11,10 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<!-- 个性化（配色方案）页面：标题 + 3 列配色卡片网格。
+<!-- 个性化（配色方案）页面：标题 + 3 列配色卡片网格（共 6 套方案，2 行）。
      颜色全部来自 theme/controls/app.css 的语义类，具体取值由各卡片挂载的
-     tokens.css（theme/classic、theme/cream、theme/pink）通过 .theme-scope 提供，
-     因此新增配色方案只需再加一张卡并换一份 tokens.css。 -->
+     tokens.css（theme/classic、theme/cream、theme/pink、theme/mint、theme/lavender、theme/dusk）
+     通过 .theme-scope 提供，因此新增配色方案只需再加一张卡并换一份 tokens.css。 -->
 <VBox prefWidth="462.0" spacing="14.0" styleClass="page-root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xfty.homeworkchecker.controller.settings.Personalization">
    <padding>
       <Insets bottom="10.0" left="14.0" right="14.0" top="10.0" />
@@ -30,7 +30,7 @@
             <Label text="%settings.personalization.description" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="26.0" />
          </children>
       </AnchorPane>
-      <!-- 配色卡片网格：3 列，行数随方案数量增长（160×3 + 16×2 = 512，右侧可用宽 527） -->
+      <!-- 配色卡片网格：3 列 × 2 行，共 6 套方案（高度 120×2 + 16 = 256，远小于右侧可用高度 476） -->
       <GridPane fx:id="themeGrid" hgap="16.0" vgap="16.0">
          <columnConstraints>
             <ColumnConstraints prefWidth="160.0" />
@@ -145,6 +145,117 @@
                         <StackPane prefHeight="30.0" prefWidth="156.0" styleClass="theme-preview-name" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
                            <children>
                               <Label styleClass="theme-preview-label" text="%settings.personalization.pink">
+                                 <font>
+                                    <Font size="12.5" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </StackPane>
+                     </children>
+                  </AnchorPane>
+               </children>
+            </StackPane>
+            <!-- 「薄荷绿」配色卡片：冷调浅色主题，结构照搬经典卡，只换薄荷绿令牌 -->
+            <StackPane fx:id="mintThemeCard" onMouseClicked="#onMintThemeClicked" styleClass="theme-scope" stylesheets="@../../theme/mint/tokens.css" prefHeight="120.0" prefWidth="160.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+               <children>
+                  <AnchorPane maxHeight="116.0" maxWidth="156.0" prefHeight="116.0" prefWidth="156.0" styleClass="theme-preview-card">
+                     <children>
+                        <StackPane prefHeight="86.0" prefWidth="156.0" styleClass="theme-preview-panel" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <children>
+                              <AnchorPane maxHeight="76.0" maxWidth="138.0" prefHeight="76.0" prefWidth="138.0" styleClass="theme-preview-window">
+                                 <children>
+                                    <Rectangle arcHeight="4.0" arcWidth="4.0" height="11.0" layoutX="1.0" layoutY="1.0" styleClass="theme-preview-bar" width="136.0" />
+                                    <Circle layoutX="7.3" layoutY="4.8" radius="1.7" styleClass="theme-preview-dot-close" />
+                                    <Circle layoutX="13.3" layoutY="4.8" radius="1.7" styleClass="theme-preview-dot-max" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="63.0" layoutX="1.0" layoutY="12.0" styleClass="theme-preview-sidebar" width="32.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="7.0" layoutX="5.0" layoutY="18.0" styleClass="theme-preview-item-selected" width="24.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="7.0" layoutX="5.0" layoutY="29.0" styleClass="theme-preview-item" width="24.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="7.0" layoutX="5.0" layoutY="40.0" styleClass="theme-preview-item" width="24.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="7.0" layoutX="39.0" layoutY="17.0" styleClass="theme-preview-line" width="91.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="19.0" layoutX="39.0" layoutY="28.0" styleClass="theme-preview-block" width="91.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="10.0" layoutX="39.0" layoutY="53.0" styleClass="theme-preview-block" width="52.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="10.0" layoutX="97.0" layoutY="53.0" styleClass="theme-preview-accent" width="33.0" />
+                                 </children>
+                              </AnchorPane>
+                           </children>
+                        </StackPane>
+                        <StackPane prefHeight="30.0" prefWidth="156.0" styleClass="theme-preview-name" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+                           <children>
+                              <Label styleClass="theme-preview-label" text="%settings.personalization.mint">
+                                 <font>
+                                    <Font size="12.5" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </StackPane>
+                     </children>
+                  </AnchorPane>
+               </children>
+            </StackPane>
+            <!-- 「薰衣草」配色卡片：紫调浅色主题，结构照搬经典卡，只换薰衣草令牌 -->
+            <StackPane fx:id="lavenderThemeCard" onMouseClicked="#onLavenderThemeClicked" styleClass="theme-scope" stylesheets="@../../theme/lavender/tokens.css" prefHeight="120.0" prefWidth="160.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+               <children>
+                  <AnchorPane maxHeight="116.0" maxWidth="156.0" prefHeight="116.0" prefWidth="156.0" styleClass="theme-preview-card">
+                     <children>
+                        <StackPane prefHeight="86.0" prefWidth="156.0" styleClass="theme-preview-panel" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <children>
+                              <AnchorPane maxHeight="76.0" maxWidth="138.0" prefHeight="76.0" prefWidth="138.0" styleClass="theme-preview-window">
+                                 <children>
+                                    <Rectangle arcHeight="4.0" arcWidth="4.0" height="11.0" layoutX="1.0" layoutY="1.0" styleClass="theme-preview-bar" width="136.0" />
+                                    <Circle layoutX="7.3" layoutY="4.8" radius="1.7" styleClass="theme-preview-dot-close" />
+                                    <Circle layoutX="13.3" layoutY="4.8" radius="1.7" styleClass="theme-preview-dot-max" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="63.0" layoutX="1.0" layoutY="12.0" styleClass="theme-preview-sidebar" width="32.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="7.0" layoutX="5.0" layoutY="18.0" styleClass="theme-preview-item-selected" width="24.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="7.0" layoutX="5.0" layoutY="29.0" styleClass="theme-preview-item" width="24.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="7.0" layoutX="5.0" layoutY="40.0" styleClass="theme-preview-item" width="24.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="7.0" layoutX="39.0" layoutY="17.0" styleClass="theme-preview-line" width="91.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="19.0" layoutX="39.0" layoutY="28.0" styleClass="theme-preview-block" width="91.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="10.0" layoutX="39.0" layoutY="53.0" styleClass="theme-preview-block" width="52.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="10.0" layoutX="97.0" layoutY="53.0" styleClass="theme-preview-accent" width="33.0" />
+                                 </children>
+                              </AnchorPane>
+                           </children>
+                        </StackPane>
+                        <StackPane prefHeight="30.0" prefWidth="156.0" styleClass="theme-preview-name" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+                           <children>
+                              <Label styleClass="theme-preview-label" text="%settings.personalization.lavender">
+                                 <font>
+                                    <Font size="12.5" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </StackPane>
+                     </children>
+                  </AnchorPane>
+               </children>
+            </StackPane>
+            <!-- 「暮色」配色卡片：暖调深色主题（炭灰 + 琥珀），结构照搬经典卡，只换暮色令牌 -->
+            <StackPane fx:id="duskThemeCard" onMouseClicked="#onDuskThemeClicked" styleClass="theme-scope" stylesheets="@../../theme/dusk/tokens.css" prefHeight="120.0" prefWidth="160.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+               <children>
+                  <AnchorPane maxHeight="116.0" maxWidth="156.0" prefHeight="116.0" prefWidth="156.0" styleClass="theme-preview-card">
+                     <children>
+                        <StackPane prefHeight="86.0" prefWidth="156.0" styleClass="theme-preview-panel" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <children>
+                              <AnchorPane maxHeight="76.0" maxWidth="138.0" prefHeight="76.0" prefWidth="138.0" styleClass="theme-preview-window">
+                                 <children>
+                                    <Rectangle arcHeight="4.0" arcWidth="4.0" height="11.0" layoutX="1.0" layoutY="1.0" styleClass="theme-preview-bar" width="136.0" />
+                                    <Circle layoutX="7.3" layoutY="4.8" radius="1.7" styleClass="theme-preview-dot-close" />
+                                    <Circle layoutX="13.3" layoutY="4.8" radius="1.7" styleClass="theme-preview-dot-max" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="63.0" layoutX="1.0" layoutY="12.0" styleClass="theme-preview-sidebar" width="32.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="7.0" layoutX="5.0" layoutY="18.0" styleClass="theme-preview-item-selected" width="24.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="7.0" layoutX="5.0" layoutY="29.0" styleClass="theme-preview-item" width="24.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="7.0" layoutX="5.0" layoutY="40.0" styleClass="theme-preview-item" width="24.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="7.0" layoutX="39.0" layoutY="17.0" styleClass="theme-preview-line" width="91.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="19.0" layoutX="39.0" layoutY="28.0" styleClass="theme-preview-block" width="91.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="10.0" layoutX="39.0" layoutY="53.0" styleClass="theme-preview-block" width="52.0" />
+                                    <Rectangle arcHeight="6.0" arcWidth="6.0" height="10.0" layoutX="97.0" layoutY="53.0" styleClass="theme-preview-accent" width="33.0" />
+                                 </children>
+                              </AnchorPane>
+                           </children>
+                        </StackPane>
+                        <StackPane prefHeight="30.0" prefWidth="156.0" styleClass="theme-preview-name" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+                           <children>
+                              <Label styleClass="theme-preview-label" text="%settings.personalization.dusk">
                                  <font>
                                     <Font size="12.5" />
                                  </font>

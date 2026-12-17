@@ -1,0 +1,101 @@
+/*
+ * 薰衣草配色令牌表（紫调浅色主题）。
+ *
+ * 遵循浅色主题配色逻辑：
+ *  1. 画布 -c-bg 只用极浅的紫灰白，不铺高饱和紫色；
+ *  2. 抬升层级（bg-raised / surface / card / titlebar）贴近纯白，靠描边与轻微色温差分层；
+ *  3. 文字用中性深灰微带紫调，保证白底上的可读对比；
+ *  4. 主题色（薰衣草紫）只用于主按钮、焦点、滑块与选中点缀；
+ *  5. hover / selected / pressed 在白底上依次略深，选中态带极淡紫色。
+ * 本主题属于浅色系，图标沿用 icon/light（深色线性图标）。
+ */
+.root,
+.theme-scope {
+    /* ---------- 结构 ---------- */
+    -c-bg: #f5f3f9;              /* 页面底色（极浅紫灰白） */
+    -c-bg-raised: #fcfbff;       /* 次级面板 */
+    -c-surface: #ffffff;         /* 控件底 */
+    -c-surface-alt: #f8f6fc;     /* 正文/代码块底 */
+    -c-card: #ffffff;            /* 列表块/卡片容器 */
+    -c-titlebar: #faf9fd;        /* 标题条 */
+    -c-border: #e2ddec;          /* 常规描边 */
+    -c-border-strong: #c1b6d7;   /* 强调描边、滚动条滑块 */
+    -c-divider: #ece7f3;
+    -c-selected: #ede5f8;        /* 选中态底色（淡紫） */
+    -c-selected-strong: #ded1f0; /* 日历选中日 */
+    -c-hover: #f3eff9;           /* 悬停 */
+    -c-pressed: #e7e0f2;         /* 按下 */
+    -c-choice: #f4f0fa;          /* 选项按钮 */
+    -c-thumb-hover: #928aa6;     /* 滚动条滑块悬停 / 占位文字 */
+    -c-button-secondary: #eee9f5;
+    -c-button-secondary-hover: #e3dbed;
+
+    /* ---------- 文本 ---------- */
+    -c-text: #252230;            /* 主文字（中性深灰偏紫） */
+    -c-text-high: #302c3d;
+    -c-text-secondary: #434052;
+    -c-text-muted: #656175;
+    -c-text-subtle: #847f93;
+    -c-prompt: #9a95a9;
+
+    /* ---------- 强调色与状态 ---------- */
+    -c-accent: #6745c2;          /* 薰衣草紫强调（白字对比 ≥4.5） */
+    -c-accent-soft: #9b81de;     /* 柔和强调（选中描边、进度条） */
+    -c-accent-alt: #7a5ad0;      /* 滑块填充 */
+    -c-focus: #6745c2;
+    -c-danger: #bf3845;
+    -c-danger-hover: #c73f4c;
+    -c-danger-deep: #962a34;
+    -c-danger-bright: #df6571;
+    -c-danger-soft: #bf3845;
+    -c-danger-soft-hover: #c73f4c;
+    -c-success: #2b8263;
+    -c-success-soft: #43a07d;
+    -c-success-light: #7bc0a2;
+    -c-warning: #ad7a19;
+
+    /* ---------- 卡片严重度底色（白底上的淡彩） ---------- */
+    -c-sev-info: #e9eaf8;
+    -c-sev-info-hover: #dcdef4;
+    -c-sev-warning: #f7efda;
+    -c-sev-warning-hover: #f0e3c5;
+    -c-sev-critical: #fae2e5;
+    -c-sev-critical-hover: #f3d3d7;
+
+    /* ---------- 半透明遮罩与泛光 ---------- */
+    -c-overlay: rgba(37, 34, 48, 0.55);
+    -c-tint-weak: rgba(37, 34, 48, 0.045);
+    -c-tint: rgba(37, 34, 48, 0.07);
+    -c-tint-strong: rgba(37, 34, 48, 0.13);
+    -c-tint-danger: rgba(191, 56, 69, 0.14);
+    -c-tint-accent: rgba(103, 69, 194, 0.13);
+    -c-tint-success: rgba(67, 160, 125, 0.18);
+
+    /* ---------- 更新日志/许可证 HTML ---------- */
+    -c-code-text: #434052;
+    -c-code-keyword: #6745c2;
+    -c-code-tag: #2f7f9e;
+
+    /* ---------- 个性化页的配色缩略图 ---------- */
+    -c-preview-window: #ffffff;
+    -c-preview-panel: #ffffff;
+    -c-preview-sidebar: #f6f4fb;
+    -c-preview-item: #f3f0fa;
+    -c-preview-item-selected: #e3dbf4;
+    -c-preview-line: #e1dbec;
+    -c-preview-block: #f4f1fa;
+    -c-preview-border: #e2ddec;
+    -c-preview-accent: #6745c2;
+    -c-preview-text: #252230;
+    /* ---------- 窗口点缀与遮罩 ---------- */
+    -c-scrim: #252230;
+    -c-success-strong: #277a5e;   /* 历史作业确认按钮底色（白字对比 ≥4.5） */
+    -c-window-close: #e05f6b;
+    -c-window-min: #e0b34c;
+    -c-window-max: #51aa84;
+    -c-danger-text: #b02f3b;
+    -c-shot-green-light: #5bb290;
+    -c-shot-green-dark: #1f6b52;
+    -c-window-max-soft: #70c2a1;
+    -c-text-on-accent: #ffffff;
+}

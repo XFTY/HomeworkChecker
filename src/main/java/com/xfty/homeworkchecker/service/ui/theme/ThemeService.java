@@ -58,7 +58,7 @@ public final class ThemeService {
     /**
      * 读取当前配色方案代码。
      *
-     * @return 主题代码，见 {@link Idf#THEME_CLASSIC}、{@link Idf#THEME_CREAM}、{@link Idf#THEME_PINK}
+     * @return 主题代码，取值范围见 {@link Idf#THEME_CODES}
      */
     public static String currentThemeCode() {
         return new PersonalizationService().getThemeCode();
@@ -221,8 +221,8 @@ public final class ThemeService {
     /**
      * 指定主题对应的图标目录名。
      * <p>
-     * 图标按底色深浅分两套：深色系（经典）用 {@code darkness} 的白色线性图标，
-     * 浅色系（米白色、粉色系）用 {@code light} 的深色线性图标。
+     * 图标按底色深浅分两套：深色系（经典、暮色）用 {@code darkness} 的白色线性图标，
+     * 浅色系（米白色、粉色系、薄荷绿、薰衣草）用 {@code light} 的深色线性图标。
      * </p>
      *
      * @param themeCode 主题代码
@@ -230,7 +230,9 @@ public final class ThemeService {
      */
     public static String iconDirectory(String themeCode) {
         String code = normalize(themeCode);
-        return Idf.THEME_CLASSIC.equals(code) ? "darkness" : "light";
+        // 深色主题清单：新增深色主题时在此追加
+        boolean darkTheme = Idf.THEME_CLASSIC.equals(code) || Idf.THEME_DUSK.equals(code);
+        return darkTheme ? "darkness" : "light";
     }
 
     /**
@@ -264,17 +266,14 @@ public final class ThemeService {
     }
 
     /**
-     * 归一化主题代码：仅接受已知方案，其余回落到经典。
+     * 归一化主题代码：仅接受 {@link Idf#THEME_CODES} 中登记的方案，其余回落到经典。
      *
      * @param themeCode 原始代码
-     * @return 有效主题代码：经典 / 米白色 / 粉色系
+     * @return 有效主题代码
      */
     private static String normalize(String themeCode) {
-        if (Idf.THEME_CREAM.equals(themeCode)) {
-            return Idf.THEME_CREAM;
-        }
-        if (Idf.THEME_PINK.equals(themeCode)) {
-            return Idf.THEME_PINK;
+        if (themeCode != null && Idf.THEME_CODES.contains(themeCode)) {
+            return themeCode;
         }
         return Idf.THEME_CLASSIC;
     }
