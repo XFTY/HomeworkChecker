@@ -21,7 +21,8 @@ JavaFX 25.0.1（controls/fxml/web）、FastJSON 2.0.47、OkHttp 4.12.0、CommonM
 **MVC + Service Layer**：
 
 - **Model**：`Idf`（全局状态池，静态变量共享配置/语言包/缓存）
-- **View**：24 FXML + 39 主题 CSS（darkness 默认）
+- **View**：25 FXML + 18 CSS（2 份主题令牌 + 16 份与主题无关的控件/语义样式）
+- **图标资源**：`resources/com/xfty/homeworkchecker/icon/` 下按主题分两套完整图标集——`darkness/`（白色线性图标）与 `light/`（黑色线性图标），两者文件名与子目录结构一一对应；彩色图标（`网络.png`、`card/删除.png`、`red.png`、`green.png`）两套共用且内容相同。`logo.png`、`logo-classic.png`、`background/` 不随主题变化，留在 `icon/` 根目录
 - **Controller**：`controller/` 处理 FXML 事件与 UI 状态
 - **Service**：`service/` 封装业务逻辑，`service/ui/` 按模块分子包
 
@@ -79,16 +80,37 @@ MainPage:
 | `HomeworkArea(Service).java` | 字体/字号/图片卡片设置，封装配置读写与 `updateConfig()` 持久化 |
 | `LoadHistoryHomework.java` | 依赖 `WeekdayCalculatorService`/`HomeworkContentFetcherService`/`ButtonStateManagerService` |
 | `DataBaseEditor(Service).java` | 数据库编辑器：列表渲染、查看/删除（含图片清理）、大小计算、retentionDays 持久化 |
+| `Personalization(Service).java` | 个性化设置页：配色方案卡片（经典/米白色/粉色系）选中态，theme 代码持久化到 config.json |
 | `CloudSync.java` | 云同步设置页：总开关 + 服务器连接测试（OkHttp，复用截屏成功动画反馈） |
 
 ---
+
+## 主题与色彩令牌
+
+配色方案由 `theme/<主题>/tokens.css` 的 `-c-*` 令牌唯一定义，界面里不出现任何十六进制色值：
+
+| 路径 | 作用 |
+|---|---|
+| `theme/classic/tokens.css` | 经典（深色）配色令牌，`.root, .theme-scope` 作用域 |
+| `theme/cream/tokens.css` | 米白色配色令牌，按键名一一对应 |
+| `theme/pink/tokens.css` | 粉色系（樱花粉整活配色）令牌，浅粉底 + 草莓粉强调，按键名一一对应 |
+| `theme/controls/app.css` | 语义类（`.page-root`、`.window-titlebar`、`.nav-button`、`.choice-item`、`.theme-preview-*` 等），只引用令牌 |
+| `theme/controls/**` | 既有控件样式（choicebox/slider/datepicker/…），与主题解耦，仅引用令牌 |
+
+- `ThemeService.apply(Scene)`：按 `PersonalizationService.getThemeCode()` 给窗口挂上 `tokens.css` + `app.css` 并同步图标；所有 `new Scene(...)`（Entry、About、LoadHistoryHomework、DataBaseEditor 等 8 处）都要调用。首次调用发生在 skin 构建之前，图标另排一次 `Platform.runLater` 补刷。
+- **即时换肤**：`ThemeService.applyTheme(code)` 写 config、摘掉旧主题令牌、给所有 `Window` 重挂新令牌、重刷图标，再通知订阅者重绘 Java 侧颜色（导航高亮、配色卡外圈）。订阅用弱引用，订阅方需用字段持有回调，否则会被回收。
+- **动态加载要补图标**：设置弹窗（`PopupService.showPopup`）、设置子页（`Index.loadSection`）、向导步骤（`SetupWizardController.loadStep`）都是运行中才解析的，挂载后必须调用 `ThemeIcons.applyToCurrentTheme(root)`；该方法会先 `applyCss()` 触发 skin 构建，并在下一帧再补一次，否则 ScrollPane 内的图标遍历不到。
+- **图标随主题**：两套同名资源 `icon/darkness/**`（深色主题，白色线性）与 `icon/light/**`（浅色主题，深色线性）；目录映射由 `ThemeService.iconDirectory()` 统一给出，经典走 darkness、米白色与粉色系走 light。Java 侧禁止写死 `icon/darkness/`，统一用 `ThemeIcons.setIcon(view, "card/警告.png")`（记录逻辑路径，切换时按路径重载）或 `ThemeService.iconResource(...)`；FXML 里的 `<Image>` 由 `ThemeIcons` 按 URL 目录替换。
+- `ThemeService.palette()` / `ThemePalette`：解析 tokens.css 供 Java 取色（导航高亮动画、卡片选中环、截屏绘制、更新日志 HTML），CSS 与 Java 不各存一份色值。
+- 卡片/子树需要独立主题时挂 `styleClass="theme-scope"` + 对应 `tokens.css`（个性化页的三张配色卡即如此，缩略图由真实令牌渲染）。
+- FXML 的 `styleClass` 属性**不按空格拆分**；一个节点多个类必须用 `<styleClass><String fx:value="…"/></styleClass>`。
 
 ## 配置文件目录（`~/homeworkChecker/`）
 
 首次启动由 `FileInitManager` 创建：
 
 ```
-config.json              # 用户配置(字体/字号/自动化清理)
+config.json              # 用户配置(字体/字号/自动化清理/theme 配色方案，configVersion=2)
 initTemple.txt           # 初始作业模板
 config/language.json     # 语言设置
 homeworkDatabase/        # 作业数据库(YYYYMMDD, JSON含SHA256)
@@ -106,6 +128,8 @@ repeatedly.start         # 激活信号文件(临时)
 - **一键截图**：Canvas 渲染文本为图片并存入剪贴板
 - **自动更新**：检测 GitHub Releases，下载 .msi 经 msiexec 静默安装（Windows 专属）
 - **多语言**：ResourceBundle + properties，仅维护 zh_CN/zh_HK/en_US
+- **主题令牌化**：全部界面色值集中在 `theme/<主题>/tokens.css`，换主题 = 换一份令牌；FXML/Java 不再写死颜色
+- **配置版本迁移**：`FileInitManager.migrateConfig()` 启动时按 `configVersion` 升级（v1→v2 仅补 `theme` 字段），只追加不改用户已有设置
 - **首次向导**：5 步设置语言/字体/模板，含动画
 - **彩蛋**：About 页面快速连点触发 EggPlant 游戏
 - **自动缩进**：编辑区 Enter 保持当前行缩进
@@ -116,7 +140,7 @@ repeatedly.start         # 激活信号文件(临时)
 
 ## Controller ↔ FXML 映射
 
-**直接绑定（FXML 内 `fx:controller`）**：`mainPage`→MainPage；`about`/`settings/about`→About；`eggPlant`→EggPlant；`languageChooser`→languageChooser；`loadHistoryHomework`、`historyHomeworkChecker`；`settings/{index,homeworkArea,initTemplateEditor,updater,reset,dataBaseEditor,cloudsync}`；`setupWizard`→SetupWizardController。
+**直接绑定（FXML 内 `fx:controller`）**：`mainPage`→MainPage；`about`/`settings/about`→About；`eggPlant`→EggPlant；`languageChooser`→languageChooser；`loadHistoryHomework`、`historyHomeworkChecker`；`settings/{index,homeworkArea,personalization,initTemplateEditor,updater,reset,dataBaseEditor,cloudsync}`；`setupWizard`→SetupWizardController。
 
 **无独立控制器（被动态加载）**：`cardItem`（CardUiService）、`updateWhat`/`openSourceLicence`（About）、`setupWizard/{welcome,language,fontSettings,initialTemplate,finish}`（SetupWizardController）。
 
@@ -126,7 +150,7 @@ repeatedly.start         # 激活信号文件(临时)
 |---|---|---|
 | `Entry` | `setupWizard` / `mainPage` | 独立 `Stage` |
 | `TopButtonService.{Settings,HistoryHomework,About}Service` | `settings/index`、`loadHistoryHomework`、`about` | `PopupService.showPopup()`→`centerShowingArea` |
-| `Index` | `settings/{homeworkArea,dataBaseEditor,reset,updater,about,cloudsync}`、`languageChooser`、`historyHomeworkChecker` | `rightShowingArea.setContent()` |
+| `Index` | `settings/{homeworkArea,personalization,dataBaseEditor,reset,updater,about,cloudsync}`、`languageChooser`、`historyHomeworkChecker` | `rightShowingArea.setContent()` |
 | `LoadHistoryHomework` | `historyHomeworkChecker` | 独立模态 `Stage` |
 | `About` | `updateWhat`、`openSourceLicence`、`eggPlant` | 独立模态 `Stage` |
 
@@ -181,3 +205,5 @@ repeatedly.start         # 激活信号文件(临时)
 - **约束**：不得给该工作流加 `paths` 过滤，否则被跳过的 required check 会永久卡住 PR。
 
 其余 4 个工作流（Windows `.exe`、Debian `.deb`、macOS Intel/Apple `.dmg`）只由 `workflow_dispatch` 或 `release: published` 触发，与 PR 阶段解耦。
+
+PR 描述模板为 `.github/pull_request_template.md`，新建 PR 时自动套用；其勾选项与 `docs/contributing/checklist.md` 对应，改动清单时两处同步。

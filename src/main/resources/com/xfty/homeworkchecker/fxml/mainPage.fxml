@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="500.0" prefWidth="767.0" style="-fx-background-color: #1e1e1e;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xfty.homeworkchecker.controller.MainPage">
+<AnchorPane prefHeight="500.0" prefWidth="767.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xfty.homeworkchecker.controller.MainPage" styleClass="page-root" >
    <children>
       <AnchorPane fx:id="showingMainArea" prefHeight="500.0" prefWidth="767.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
@@ -22,37 +22,37 @@
                <children>
                    <HBox alignment="CENTER_RIGHT" layoutX="553.0" layoutY="24.0" prefHeight="70.0" prefWidth="514.0" spacing="15.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="237.39999999999998" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="0.0">
                       <children>
-                         <Button fx:id="addCardButton" mnemonicParsing="false" onMouseClicked="#onAddCard" styleClass="functional-button" stylesheets="@../theme/darkness/button/functional-button.css" text="%card.add">
+                         <Button fx:id="addCardButton" mnemonicParsing="false" onMouseClicked="#onAddCard" styleClass="functional-button" stylesheets="@../theme/controls/button/functional-button.css" text="%card.add">
                             <graphic>
                                <ImageView fitHeight="15.0" fitWidth="13.0" pickOnBounds="true" preserveRatio="true">
                                   <image>
-                                     <Image url="@../icon/card/提示.png" />
+                                     <Image url="@../icon/darkness/card/提示.png" />
                                   </image>
                                </ImageView>
                             </graphic>
                          </Button>
-                         <Button fx:id="screenShotButton" mnemonicParsing="false" onMouseClicked="#onscreenShotButtonPressed" styleClass="functional-button" stylesheets="@../theme/darkness/button/functional-button.css" text="%main.view.snapshot">
+                         <Button fx:id="screenShotButton" mnemonicParsing="false" onMouseClicked="#onscreenShotButtonPressed" styleClass="functional-button" stylesheets="@../theme/controls/button/functional-button.css" text="%main.view.snapshot">
                            <graphic>
                               <ImageView fitHeight="15.0" fitWidth="13.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../icon/截屏.png" />
+                                    <Image url="@../icon/darkness/截屏.png" />
                                  </image>
                               </ImageView>
                            </graphic>
                         </Button>
-                        <Button fx:id="historyHomeworkButton" mnemonicParsing="false" onMouseClicked="#onHistoryHomeworkButtonPressed" styleClass="functional-button" stylesheets="@../theme/darkness/button/functional-button.css" text="%main.view.history">
+                        <Button fx:id="historyHomeworkButton" mnemonicParsing="false" onMouseClicked="#onHistoryHomeworkButtonPressed" styleClass="functional-button" stylesheets="@../theme/controls/button/functional-button.css" text="%main.view.history">
                            <graphic>
                               <ImageView fitHeight="15.0" fitWidth="13.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../icon/历史.png" />
+                                    <Image url="@../icon/darkness/历史.png" />
                                  </image>
                               </ImageView>
                            </graphic></Button>
-                        <Button fx:id="settingsButton" mnemonicParsing="false" onMouseClicked="#onSettingsButtonClicked" styleClass="functional-button" stylesheets="@../theme/darkness/button/functional-button.css" text="%main.settings">
+                        <Button fx:id="settingsButton" mnemonicParsing="false" onMouseClicked="#onSettingsButtonClicked" styleClass="functional-button" stylesheets="@../theme/controls/button/functional-button.css" text="%main.settings">
                            <graphic>
                               <ImageView fitHeight="15.0" fitWidth="13.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../icon/设置.png" />
+                                    <Image url="@../icon/darkness/设置.png" />
                                  </image>
                               </ImageView>
                             </graphic></Button>
@@ -60,7 +60,7 @@
                   </HBox>
                   <VBox alignment="CENTER_LEFT" layoutX="14.0" layoutY="12.0" prefHeight="70.0" prefWidth="441.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="15.0" AnchorPane.topAnchor="0.0">
                      <children>
-                        <Label fx:id="titleLabel" prefHeight="34.0" prefWidth="442.0" text="%main.today" textFill="WHITE">
+                        <Label fx:id="titleLabel" prefHeight="34.0" prefWidth="442.0" text="%main.today" >
                            <font>
                               <Font size="21.0" />
                            </font>
@@ -69,14 +69,14 @@
                   </VBox>
                </children>
             </AnchorPane>
-             <SplitPane fx:id="mainSplitPane" dividerPositions="0.65" stylesheets="@../theme/darkness/splitPane/main-split-pane.css" AnchorPane.bottomAnchor="60.0" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="66.0">
+             <SplitPane fx:id="mainSplitPane" dividerPositions="0.65" stylesheets="@../theme/controls/splitPane/main-split-pane.css" AnchorPane.bottomAnchor="60.0" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="66.0">
                <items>
-                  <TextArea fx:id="editMain" onMouseClicked="#onEditMainClicked" stylesheets="@../theme/darkness/textarea/text-area.css" wrapText="true" />
-                     <VBox fx:id="cardContainer" style="-fx-background-color: #252525;" stylesheets="@../theme/darkness/card/reminder-card.css">
+                  <TextArea fx:id="editMain" onMouseClicked="#onEditMainClicked" stylesheets="@../theme/controls/textarea/text-area.css" wrapText="true" />
+                     <VBox fx:id="cardContainer" stylesheets="@../theme/controls/card/reminder-card.css" styleClass="panel-raised" >
                         <children>
                            <StackPane VBox.vgrow="ALWAYS">
                               <children>
-                                 <ScrollPane fx:id="cardScrollPane" fitToWidth="true" style="-fx-background: transparent; -fx-background-color: transparent; -fx-border-color: transparent;">
+                                 <ScrollPane fx:id="cardScrollPane" fitToWidth="true" styleClass="scroll-flat" >
                                     <content>
                                         <VBox fx:id="cardList" spacing="8" style="-fx-padding: 8 15 8 15;" />
                                     </content>
@@ -85,7 +85,7 @@
                                     <VBox alignment="CENTER" spacing="10">
                                        <ImageView fitHeight="48.0" fitWidth="48.0" opacity="0.4" pickOnBounds="true" preserveRatio="true">
                                           <image>
-                                             <Image url="@../icon/card/提示.png" />
+                                             <Image url="@../icon/darkness/card/提示.png" />
                                           </image>
                                        </ImageView>
                                        <Label fx:id="emptyHintLabel" styleClass="empty-placeholder-label" />
@@ -104,10 +104,10 @@
                         <AnchorPane prefHeight="46.0" prefWidth="2.0" />
                         <ImageView fx:id="lockStatusImageView" fitHeight="31.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../icon/lock/lock.png" />
+                              <Image url="@../icon/darkness/lock/lock.png" />
                            </image>
                         </ImageView>
-                        <Label fx:id="lockStatusLabel" prefHeight="20.0" prefWidth="570.0" text="%main.locked" textFill="WHITE">
+                        <Label fx:id="lockStatusLabel" prefHeight="20.0" prefWidth="570.0" text="%main.locked" >
                            <font>
                               <Font size="15.0" />
                            </font>
@@ -116,10 +116,10 @@
                   </HBox>
                </children>
             </AnchorPane>
-            <Label fx:id="versionDisplay" text="%main.version" textAlignment="RIGHT" textFill="WHITE" AnchorPane.bottomAnchor="5.0" AnchorPane.rightAnchor="5.0" />
+            <Label fx:id="versionDisplay" text="%main.version" textAlignment="RIGHT" AnchorPane.bottomAnchor="5.0" AnchorPane.rightAnchor="5.0" />
          </children>
       </AnchorPane>
-      <Pane fx:id="blackPane" mouseTransparent="true" opacity="0.0" prefHeight="500.0" prefWidth="767.0" style="-fx-background-color: black;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+      <Pane fx:id="blackPane" mouseTransparent="true" opacity="0.0" prefHeight="500.0" prefWidth="767.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" styleClass="overlay-scrim" />
       <VBox fx:id="centerOutBox" alignment="CENTER" layoutX="364.0" mouseTransparent="true" prefHeight="500.0" prefWidth="767.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
             <HBox fx:id="centerHighControl" alignment="CENTER" prefHeight="305.0" prefWidth="767.0">

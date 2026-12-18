@@ -13,8 +13,15 @@ import java.util.Locale;
 import java.util.ResourceBundle;
 
 public class Idf {
-    public static String softwareVersion = "1.7.0-rc3";
+    public static String softwareVersion = "1.8.0-alpha1";
     public static boolean UpdaterTestMode = false;
+
+    /** 配色方案代码：HomeworkChecker 经典（深色） */
+    public static final String THEME_CLASSIC = "classic";
+    /** 配色方案代码：米白色（暖色浅色调） */
+    public static final String THEME_CREAM = "cream";
+    /** 配色方案代码：粉色系（樱花粉整活配色，二次元常用配色） */
+    public static final String THEME_PINK = "pink";
 
     public static String year;
     public static String month;

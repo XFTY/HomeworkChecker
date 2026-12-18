@@ -1,0 +1,220 @@
+/*
+ * 深色主题扁平化 DatePicker 样式
+ * 使用场景：查看历史作业 的日期选择框。
+ * 配色与 经典主题一致：页面底色 -c-bg、控件 -c-surface、描边 -c-border、强调色 -c-accent-soft。
+ * 设计要点：纯色块、无渐变无阴影、6px 圆角；状态只用底色与描边表达；
+ * 选择器均使用 JavaFX 真实的样式类（.date-picker / .date-picker-popup / .day-cell 等）。
+ */
+
+/* ==================== 输入框本体 ==================== */
+
+/* 外框：与设置页的输入类控件保持同一套底色、描边和圆角 */
+.date-picker {
+    -fx-background-color: -c-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px;
+    -fx-border-color: -c-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-padding: 0;
+    -fx-font-size: 13px;
+    /* 关闭默认焦点发光，避免出现圆角以外的蓝色光晕 */
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+/* 悬停：底色与描边各提亮一档 */
+.date-picker:hover {
+    -fx-background-color: -c-card;
+    -fx-border-color: -c-hover;
+}
+
+/* 聚焦：改用强调色描边，替代 JavaFX 默认的外发光 */
+.date-picker:focused {
+    -fx-background-color: -c-card;
+    -fx-border-color: -c-accent-soft;
+}
+
+/* 日期输入区：去掉默认的渐变与内阴影，做成透明层，露出外框底色 */
+.date-picker > .text-field {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px 0 0 6px;
+    -fx-text-fill: -c-text-high;
+    -fx-highlight-fill: -c-accent-soft;
+    -fx-highlight-text-fill: -c-text;
+    -fx-prompt-text-fill: -c-text-subtle;
+    -fx-padding: 3px 6px;
+    -fx-font-size: 13px;
+}
+
+/* 聚焦态的输入区同样保持透明（覆盖 modena 的三层浅色背景） */
+.date-picker:focused > .text-field,
+.date-picker > .text-field:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px 0 0 6px;
+}
+
+/* 右侧日历按钮：透明，悬停时给一层浅高亮 */
+.date-picker > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0 6px 6px 0;
+    -fx-padding: 0 8px 0 6px;
+}
+
+.date-picker > .arrow-button:hover {
+    -fx-background-color: -c-border;
+}
+
+.date-picker:focused > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0 6px 6px 0;
+}
+
+/* 日历图标：单色浅灰，去掉 modena 的双层高光 */
+.date-picker > .arrow-button > .arrow {
+    -fx-background-color: -c-text-muted;
+    -fx-background-insets: 0;
+}
+
+/* 禁用状态 */
+.date-picker:disabled {
+    -fx-opacity: 0.5;
+    -fx-background-color: -c-surface-alt;
+    -fx-border-color: -c-card;
+}
+
+.date-picker:disabled > .text-field {
+    -fx-text-fill: -c-text-subtle;
+}
+
+/* ==================== 下拉日历弹层 ==================== */
+
+/* 弹层容器：深色底 + 细描边 + 圆角，去掉默认投影 */
+.date-picker-popup {
+    -fx-background-color: -c-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8px;
+    -fx-border-color: -c-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-padding: 0;
+    -fx-effect: null;
+}
+
+/* 顶部「年月 + 左右翻页」栏：比弹层底色亮一级，作为标题区 */
+.date-picker-popup > .month-year-pane {
+    -fx-background-color: -c-titlebar;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8px 8px 0 0;
+    -fx-padding: 6px 8px 6px 8px;
+}
+
+/* 年月文字 */
+.date-picker-popup > * > .spinner > .label {
+    -fx-text-fill: -c-text-high;
+    -fx-font-weight: bold;
+}
+
+/* 月份副标题（部分语言包使用） */
+.date-picker-popup > .month-year-pane > .secondary-label {
+    -fx-text-fill: -c-text-muted;
+    -fx-padding: 2px 0 0 0;
+}
+
+/* 左右翻页按钮：透明底，悬停浅高亮 */
+.date-picker-popup > * > .spinner > .button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4px;
+}
+
+.date-picker-popup > * > .spinner > .button:hover {
+    -fx-background-color: -c-border;
+}
+
+.date-picker-popup > * > .spinner > .button:focused {
+    -fx-background-color: -c-border;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4px;
+}
+
+/* 翻页箭头：单色浅灰 */
+.date-picker-popup > * > .spinner > .button > .left-arrow,
+.date-picker-popup > * > .spinner > .button > .right-arrow {
+    -fx-background-color: -c-text-muted;
+    -fx-background-insets: 0;
+    -fx-effect: null;
+}
+
+/* 日期网格：透明底，不放网格线；横向不留内边距，否则会撑宽内容导致最右列被弹层裁掉 */
+.date-picker-popup > .calendar-grid {
+    -fx-background-color: transparent;
+    -fx-padding: 4px 0 4px 0;
+}
+
+/* 星期表头：字号略小于日期，避免「周一/周日」这类双字表头超出列宽被弹层裁切 */
+.date-picker-popup > * > .day-name-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -c-text-muted;
+    -fx-font-size: 11px;
+    -fx-padding: 2px 0 4px 0;
+}
+
+/* 日期单元格：透明底 + 小圆角，靠悬停/选中底色区分状态 */
+.date-picker-popup > * > .day-cell {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4px;
+    -fx-border-width: 0;
+    -fx-text-fill: -c-text-high;
+    -fx-padding: 4px 6px;
+}
+
+/* 悬停与键盘焦点 */
+.date-picker-popup > * > .day-cell:hover,
+.date-picker-popup > * > .day-cell:focused,
+.date-picker-popup > * > .previous-month:hover,
+.date-picker-popup > * > .next-month:hover {
+    -fx-background-color: -c-border;
+}
+
+/* 相邻月份的日期：压暗文字，弱化存在感 */
+.date-picker-popup > * > .previous-month,
+.date-picker-popup > * > .next-month {
+    -fx-background-color: transparent;
+    -fx-text-fill: -c-thumb-hover;
+}
+
+/* 今天：用淡淡的强调色底标记（不用描边，描边会撑高单元格，导致该列比其他列高） */
+.date-picker-popup > * > .today {
+    -fx-background-color: -c-selected-strong;
+    -fx-border-width: 0;
+    -fx-text-fill: -c-text;
+}
+
+/* 选中日期：强调色实底 + 白字（不加粗，避免该行行高被撑高） */
+.date-picker-popup > * > .selected,
+.date-picker-popup > * > .selected:focused,
+.date-picker-popup > * > .today.selected,
+.date-picker-popup > * > .today.selected:focused {
+    -fx-background-color: -c-accent-soft;
+    -fx-border-width: 0;
+    -fx-text-fill: -c-text;
+}
+
+/* 选中/悬停时，单元格内的次要文字（如农历、周序号）同样转白 */
+.date-picker-popup > * > .selected > .secondary-text,
+.date-picker-popup > * > .day-cell:hover > .secondary-text {
+    -fx-fill: -c-text;
+}
+
+/* 周序号列 */
+.date-picker-popup > * > .week-number-cell {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-text-fill: -c-text-muted;
+}

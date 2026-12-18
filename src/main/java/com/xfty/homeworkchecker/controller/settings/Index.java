@@ -25,6 +25,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.Locale;
 import java.util.ResourceBundle;
+import com.xfty.homeworkchecker.service.ui.theme.ThemeIcons;
 
 public class Index implements Initializable {
 
@@ -35,6 +36,8 @@ public class Index implements Initializable {
     private AnchorPane fontSettingsButton;
     @FXML
     private AnchorPane languageSettingsButton;
+    @FXML
+    private AnchorPane personalizationButton;
     @FXML
     private AnchorPane initialDataButton;
     @FXML
@@ -71,6 +74,12 @@ public class Index implements Initializable {
     @FXML
     private void onLanguageSettingsClicked() {
         loadSection("languageChooser", "fxml/languageChooser.fxml", languageSettingsButton);
+    }
+
+    /** 个性化：切换右侧为配色方案选择界面 */
+    @FXML
+    private void onPersonalizationClicked() {
+        loadSection("personalization", "/com/xfty/homeworkchecker/fxml/settings/personalization.fxml", personalizationButton);
     }
 
     @FXML
@@ -120,6 +129,8 @@ public class Index implements Initializable {
                 loader.setResources(ResourceBundle.getBundle("com/xfty/homeworkchecker/i18n/language", locale));
             }
             Parent root = loader.load();
+            // 子页在运行中解析，图标按当前配色方案刷新
+            ThemeIcons.applyToCurrentTheme(root);
             navHelper.applyFadeAnimation(root);
         } catch (IOException e) {
             logger.error("Failed to load section: {}", fxmlPath, e);
@@ -142,7 +153,7 @@ public class Index implements Initializable {
         }
 
         for (AnchorPane btn : new AnchorPane[]{
-            fontSettingsButton, languageSettingsButton, initialDataButton,
+            fontSettingsButton, languageSettingsButton, personalizationButton, initialDataButton,
             dataBaseEditorButton, resetButton, updaterButton, aboutSettingsButton,
             cloudSyncSettingsButton
         }) {

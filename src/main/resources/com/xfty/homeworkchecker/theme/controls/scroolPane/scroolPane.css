@@ -1,0 +1,73 @@
+/* 现代化扁平风格的ScrollPane样式，适配深色主题 */
+.scroll-pane {
+    /* 基础样式 */
+    -fx-background-color: -c-bg;
+    -fx-text-fill: -c-text;
+    
+    /* 边框设置 */
+    -fx-border-width: 1px;
+    -fx-border-color: -c-border;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+    
+    /* 内边距 */
+    -fx-padding: 6px;
+}
+
+/* ScrollPane内容区域样式 */
+.scroll-pane .viewport {
+    /* 内容区域背景 */
+    -fx-background-color: -c-bg;
+    -fx-text-fill: -c-text;
+}
+
+/* 滚动条样式 */
+.scroll-pane .scroll-bar:horizontal .thumb,
+.scroll-pane .scroll-bar:vertical .thumb {
+    -fx-background-color: -c-border-strong;
+    -fx-background-insets: 0;
+    -fx-background-radius: 3px;
+}
+
+.scroll-pane .scroll-bar:horizontal .thumb:hover,
+.scroll-pane .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: -c-thumb-hover;
+}
+
+.scroll-pane .scroll-bar:horizontal .thumb:pressed,
+.scroll-pane .scroll-bar:vertical .thumb:pressed {
+    -fx-background-color: -c-hover;
+}
+
+/* 滚动条轨道 */
+.scroll-pane .scroll-bar:horizontal .track,
+.scroll-pane .scroll-bar:vertical .track {
+    -fx-background-color: -c-selected;
+    -fx-border-color: transparent;
+    -fx-pref-width: 14px;
+    -fx-pref-height: 14px;
+}
+
+/* 滚动条按钮 */
+.scroll-pane .scroll-bar .increment-button,
+.scroll-pane .scroll-bar .decrement-button {
+    -fx-pref-width: 14px;
+    -fx-pref-height: 14px;
+}
+
+/* 箭头按钮 */
+.scroll-pane .scroll-bar .increment-arrow,
+.scroll-pane .scroll-bar .decrement-arrow {
+    -fx-background-color: -c-text;
+    -fx-shape: "M 0 0 L 4 4 L 0 8 Z";
+    -fx-scale-shape: false;
+    -fx-padding: 3px;
+}
+
+/* 焦点状态 - 与非焦点状态完全一致，无额外边框 */
+.scroll-pane:focused {
+    -fx-border-color: -c-border;
+    -fx-border-width: 1px;
+    -fx-background-insets: 0;
+    -fx-border-style: solid;
+}

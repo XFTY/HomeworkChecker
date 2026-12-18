@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
-<AnchorPane prefHeight="650.0" prefWidth="900.0" style="-fx-background-color: #1e1e1e;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xfty.homeworkchecker.controller.setupWizard.SetupWizardController">
+<AnchorPane prefHeight="650.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xfty.homeworkchecker.controller.setupWizard.SetupWizardController" styleClass="page-root" >
    <children>
       <VBox alignment="TOP_CENTER" prefHeight="650.0" prefWidth="900.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
@@ -18,52 +18,52 @@
                <children>
                   <VBox alignment="CENTER" spacing="5.0">
                      <children>
-                        <Circle fx:id="step1Circle" fill="#575757" radius="10.0" stroke="#575757" strokeType="INSIDE" />
-                        <Label fx:id="step1Label" textFill="WHITE">
+                        <Circle fx:id="step1Circle" radius="10.0" strokeType="INSIDE" />
+                        <Label fx:id="step1Label" >
                            <font>
                               <Font size="12.0" />
                            </font>
                         </Label>
                      </children>
                   </VBox>
-                  <Separator prefWidth="60.0" style="-fx-background-color: #575757;" />
+                  <Separator prefWidth="60.0" styleClass="choice-fill" />
                   <VBox alignment="CENTER" spacing="5.0">
                      <children>
-                        <Circle fx:id="step2Circle" fill="#1e1e1e" radius="10.0" stroke="#575757" strokeType="INSIDE" />
-                        <Label fx:id="step2Label" textFill="WHITE">
+                        <Circle fx:id="step2Circle" radius="10.0" strokeType="INSIDE" />
+                        <Label fx:id="step2Label" >
                            <font>
                               <Font size="12.0" />
                            </font>
                         </Label>
                      </children>
                   </VBox>
-                  <Separator prefWidth="60.0" style="-fx-background-color: #575757;" />
+                  <Separator prefWidth="60.0" styleClass="choice-fill" />
                   <VBox alignment="CENTER" spacing="5.0">
                      <children>
-                        <Circle fx:id="step3Circle" fill="#1e1e1e" radius="10.0" stroke="#575757" strokeType="INSIDE" />
-                        <Label fx:id="step3Label" textFill="WHITE">
+                        <Circle fx:id="step3Circle" radius="10.0" strokeType="INSIDE" />
+                        <Label fx:id="step3Label" >
                            <font>
                               <Font size="12.0" />
                            </font>
                         </Label>
                      </children>
                   </VBox>
-                  <Separator prefWidth="60.0" style="-fx-background-color: #575757;" />
+                  <Separator prefWidth="60.0" styleClass="choice-fill" />
                   <VBox alignment="CENTER" spacing="5.0">
                      <children>
-                        <Circle fx:id="step4Circle" fill="#1e1e1e" radius="10.0" stroke="#575757" strokeType="INSIDE" />
-                        <Label fx:id="step4Label" textFill="WHITE">
+                        <Circle fx:id="step4Circle" radius="10.0" strokeType="INSIDE" />
+                        <Label fx:id="step4Label" >
                            <font>
                               <Font size="12.0" />
                            </font>
                         </Label>
                      </children>
                   </VBox>
-                  <Separator prefWidth="60.0" style="-fx-background-color: #575757;" />
+                  <Separator prefWidth="60.0" styleClass="choice-fill" />
                   <VBox alignment="CENTER" spacing="5.0">
                      <children>
-                        <Circle fx:id="step5Circle" fill="#1e1e1e" radius="10.0" stroke="#575757" strokeType="INSIDE" />
-                        <Label fx:id="step5Label" textFill="WHITE">
+                        <Circle fx:id="step5Circle" radius="10.0" strokeType="INSIDE" />
+                        <Label fx:id="step5Label" >
                            <font>
                               <Font size="12.0" />
                            </font>
@@ -82,12 +82,12 @@
             </StackPane>
             <HBox alignment="CENTER_RIGHT" prefHeight="60.0" prefWidth="900.0" spacing="15.0">
                <children>
-                  <Button fx:id="backButton" disable="true" onAction="#onBackClicked" prefHeight="35.0" prefWidth="120.0" style="-fx-background-color: #3a3a3a; -fx-background-radius: 8; -fx-text-fill: white; -fx-cursor: hand;">
+                  <Button fx:id="backButton" disable="true" onAction="#onBackClicked" prefHeight="35.0" prefWidth="120.0" styleClass="wizard-secondary-button" >
                      <font>
                         <Font size="14.0" />
                      </font>
                   </Button>
-                  <Button fx:id="nextButton" onAction="#onNextClicked" prefHeight="35.0" prefWidth="120.0" style="-fx-background-color: #0080ff; -fx-background-radius: 8; -fx-text-fill: white; -fx-cursor: hand;">
+                  <Button fx:id="nextButton" onAction="#onNextClicked" prefHeight="35.0" prefWidth="120.0" styleClass="wizard-primary-button" >
                      <font>
                         <Font size="14.0" />
                      </font>

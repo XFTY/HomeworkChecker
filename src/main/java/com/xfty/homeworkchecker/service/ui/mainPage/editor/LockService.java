@@ -1,5 +1,7 @@
 package com.xfty.homeworkchecker.service.ui.mainPage.editor;
 
+import com.xfty.homeworkchecker.service.ui.theme.ThemeService;
+import com.xfty.homeworkchecker.service.ui.theme.ThemeIcons;
 import com.xfty.homeworkchecker.Entry;
 import com.xfty.homeworkchecker.Idf;
 import com.xfty.homeworkchecker.service.HomeworkDatabase;
@@ -47,7 +49,8 @@ public class LockService {
     public void lock() {
         logger.info("Locking module");
         editMain.setEditable(false);
-        lockStatusImageView.setImage(new Image(Objects.requireNonNull(Entry.class.getResourceAsStream("icon/lock/lock.png"))));
+        // 锁图标随配色方案切换（darkness / light 两套同名资源）
+        ThemeIcons.setIcon(lockStatusImageView, "lock/lock.png");
         lockStatusLabel.setText(Idf.userLanguageBundle.getString("main.locked"));
         logger.info("Module locked");
 
@@ -69,7 +72,7 @@ public class LockService {
         logger.info("Unlocking module");
         editMain.setEditable(true);
         editMain.requestFocus();
-        lockStatusImageView.setImage(new Image(Objects.requireNonNull(Entry.class.getResourceAsStream("icon/lock/unlock.png"))));
+        ThemeIcons.setIcon(lockStatusImageView, "lock/unlock.png");
         lockStatusLabel.setText(Idf.userLanguageBundle.getString("main.unlocked"));
         logger.info("Module unlocked and focus requested");
 

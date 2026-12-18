@@ -1,5 +1,6 @@
 package com.xfty.homeworkchecker.controller;
 
+import com.xfty.homeworkchecker.service.ui.theme.ThemeService;
 import com.xfty.homeworkchecker.Entry;
 import com.xfty.homeworkchecker.Idf;
 import javafx.fxml.FXML;
@@ -48,7 +49,10 @@ public class About implements Initializable {
             Stage aboutStage = new Stage();
             aboutStage.initModality(Modality.APPLICATION_MODAL);
             aboutStage.setTitle(Idf.userLanguageBundle.getString("controller.about.title"));
-            aboutStage.setScene(new Scene(root));
+            Scene themedScene = new Scene(root);
+            // 弹窗按当前配色方案装配主题
+            ThemeService.apply(themedScene);
+            aboutStage.setScene(themedScene);
             aboutStage.getIcons().add(new Image(Objects.requireNonNull(Entry.class.getResourceAsStream("icon/logo.png"))));
             aboutStage.setResizable(false);
 
@@ -77,7 +81,10 @@ public class About implements Initializable {
             Stage aboutStage = new Stage();
             aboutStage.initModality(Modality.APPLICATION_MODAL);
             aboutStage.setTitle(Idf.userLanguageBundle.getString("controller.about.title"));
-            aboutStage.setScene(new Scene(root));
+            Scene themedScene = new Scene(root);
+            // 弹窗按当前配色方案装配主题
+            ThemeService.apply(themedScene);
+            aboutStage.setScene(themedScene);
             aboutStage.getIcons().add(new Image(Objects.requireNonNull(Entry.class.getResourceAsStream("icon/logo.png"))));
             aboutStage.setResizable(false);
 
@@ -124,7 +131,10 @@ public class About implements Initializable {
 
                                 Stage aboutStage = new Stage();
                                 aboutStage.initModality(Modality.APPLICATION_MODAL);
-                                aboutStage.setScene(new Scene(root));
+                                Scene themedScene = new Scene(root);
+                                // 弹窗按当前配色方案装配主题
+                                ThemeService.apply(themedScene);
+                                aboutStage.setScene(themedScene);
                                 aboutStage.getIcons().add(new Image(Objects.requireNonNull(Entry.class.getResourceAsStream("icon/logo.png"))));
                                 aboutStage.setResizable(false);
 

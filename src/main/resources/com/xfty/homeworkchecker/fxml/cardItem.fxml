@@ -20,17 +20,17 @@
                      <children>
                         <ImageView fx:id="infoIcon" fitHeight="23.4" fitWidth="23.4" pickOnBounds="true" preserveRatio="true" styleClass="card-icon">
                            <image>
-                              <Image url="@../icon/card/提示.png" />
+                              <Image url="@../icon/darkness/card/提示.png" />
                            </image>
                         </ImageView>
                         <ImageView fx:id="warningIcon" fitHeight="23.4" fitWidth="23.4" managed="false" pickOnBounds="true" preserveRatio="true" styleClass="card-icon" visible="false">
                            <image>
-                              <Image url="@../icon/card/警告.png" />
+                              <Image url="@../icon/darkness/card/警告.png" />
                            </image>
                         </ImageView>
                         <ImageView fx:id="criticalIcon" fitHeight="23.4" fitWidth="23.4" managed="false" pickOnBounds="true" preserveRatio="true" styleClass="card-icon" visible="false">
                            <image>
-                              <Image url="@../icon/card/严重.png" />
+                              <Image url="@../icon/darkness/card/严重.png" />
                            </image>
                         </ImageView>
                      </children>
@@ -51,7 +51,7 @@
                            <children>
                               <ImageView fx:id="timeIcon" fitHeight="14.4" fitWidth="14.4" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../icon/card/时间.png" />
+                                    <Image url="@../icon/darkness/card/时间.png" />
                                  </image>
                               </ImageView>
                               <Label fx:id="timeLabel" styleClass="card-timestamp" text="00:00">
@@ -71,7 +71,7 @@
                      <graphic>
                         <ImageView fitHeight="16.2" fitWidth="16.2" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../icon/card/编辑.png" />
+                              <Image url="@../icon/darkness/card/编辑.png" />
                            </image>
                         </ImageView>
                      </graphic>
@@ -80,7 +80,7 @@
                      <graphic>
                         <ImageView fitHeight="16.2" fitWidth="16.2" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../icon/card/删除.png" />
+                              <Image url="@../icon/darkness/card/删除.png" />
                            </image>
                         </ImageView>
                      </graphic>

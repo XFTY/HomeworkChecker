@@ -1,0 +1,344 @@
+.empty-placeholder-label {
+    -fx-font-size: 14;
+    -fx-text-fill: -c-text-muted;
+}
+
+.card-item {
+    -fx-background-radius: 8;
+    -fx-padding: 0;
+    -fx-border-radius: 8;
+}
+
+.card-item.drag-over {
+    -fx-border-color: -c-focus;
+    -fx-border-width: 0 0 0 4;
+    -fx-border-radius: 8;
+}
+
+.card-item.info {
+    -fx-background-color: -c-sev-info;
+}
+
+.card-item.info:hover {
+    -fx-background-color: -c-sev-info-hover;
+}
+
+.card-item.warning {
+    -fx-background-color: -c-sev-warning;
+}
+
+.card-item.warning:hover {
+    -fx-background-color: -c-sev-warning-hover;
+}
+
+.card-item.critical {
+    -fx-background-color: -c-sev-critical;
+}
+
+.card-item.critical:hover {
+    -fx-background-color: -c-sev-critical-hover;
+}
+
+/* 锁定状态下卡片保持原色，悬停不再高亮 */
+.card-item.info.locked,
+.card-item.info.locked:hover {
+    -fx-background-color: -c-sev-info;
+}
+
+.card-item.warning.locked,
+.card-item.warning.locked:hover {
+    -fx-background-color: -c-sev-warning;
+}
+
+.card-item.critical.locked,
+.card-item.critical.locked:hover {
+    -fx-background-color: -c-sev-critical;
+}
+
+.card-body {
+    -fx-spacing: 8;
+    -fx-padding: 10;
+}
+
+.card-icon {
+    -fx-preserve-ratio: true;
+    -fx-translate-y: 2;
+}
+
+.card-content-area {
+    -fx-spacing: 3;
+}
+
+.card-title {
+    -fx-text-fill: -c-text;
+    -fx-wrap-text: true;
+}
+
+.card-content {
+    -fx-text-fill: -c-text-secondary;
+    -fx-wrap-text: true;
+}
+
+.card-timestamp {
+    -fx-text-fill: -c-text-subtle;
+}
+
+.scroll-pane .scroll-bar:horizontal .thumb,
+.scroll-pane .scroll-bar:vertical .thumb {
+    -fx-background-color: -c-border-strong;
+    -fx-background-insets: 0;
+    -fx-background-radius: 3px;
+}
+
+.scroll-pane .scroll-bar:horizontal .thumb:hover,
+.scroll-pane .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: -c-thumb-hover;
+}
+
+.scroll-pane .scroll-bar:horizontal .thumb:pressed,
+.scroll-pane .scroll-bar:vertical .thumb:pressed {
+    -fx-background-color: -c-hover;
+}
+
+.scroll-pane .scroll-bar:horizontal .track,
+.scroll-pane .scroll-bar:vertical .track {
+    -fx-background-color: -c-selected;
+    -fx-border-color: transparent;
+    -fx-pref-width: 14px;
+    -fx-pref-height: 14px;
+}
+
+.scroll-pane .scroll-bar .increment-button,
+.scroll-pane .scroll-bar .decrement-button {
+    -fx-pref-width: 14px;
+    -fx-pref-height: 14px;
+}
+
+.scroll-pane .scroll-bar .increment-arrow,
+.scroll-pane .scroll-bar .decrement-arrow {
+    -fx-background-color: -c-text;
+    -fx-shape: "M 0 0 L 4 4 L 0 8 Z";
+    -fx-scale-shape: false;
+    -fx-padding: 3px;
+}
+
+.card-timestamp-row {
+    -fx-spacing: 4;
+    -fx-alignment: center-left;
+}
+
+.card-timestamp-row.persistent .card-timestamp {
+    -fx-text-fill: -c-success-soft;
+}
+
+.card-persistent-label {
+    -fx-text-fill: -c-success-soft;
+}
+
+.card-button-bar {
+    -fx-alignment: center-right;
+    -fx-spacing: 4;
+    -fx-padding: 0 4 0 0;
+}
+
+/* 卡片内删除确认层：深色半透明遮罩覆盖在模糊的卡片内容上 */
+.card-delete-confirm {
+    -fx-background-color: -c-overlay;
+    -fx-background-radius: 8;
+}
+
+.card-delete-confirm-content {
+    -fx-padding: 12 14;
+    -fx-spacing: 6;
+}
+
+.card-delete-confirm-title {
+    -fx-text-fill: -c-text;
+}
+
+.card-delete-confirm-message {
+    -fx-text-fill: -c-text-secondary;
+}
+
+.card-delete-confirm-button {
+    -fx-text-fill: -c-text;
+    -fx-background-radius: 5;
+    -fx-background-insets: 0;
+    -fx-padding: 5 14;
+    -fx-cursor: hand;
+}
+
+.card-delete-confirm-button.danger {
+    -fx-background-color: -c-danger-soft;
+}
+
+.card-delete-confirm-button.danger:hover {
+    -fx-background-color: -c-danger-soft-hover;
+}
+
+.card-delete-confirm-button.secondary {
+    -fx-background-color: -c-button-secondary;
+}
+
+.card-delete-confirm-button.secondary:hover {
+    -fx-background-color: -c-button-secondary-hover;
+}
+
+.card-action-button {
+    -fx-background-color: transparent;
+    -fx-padding: 4;
+    -fx-cursor: hand;
+    -fx-background-radius: 4;
+    -fx-min-width: 28;
+    -fx-min-height: 28;
+}
+
+.card-action-button:hover {
+    -fx-background-color: -c-tint;
+}
+
+.card-action-button.danger:hover {
+    -fx-background-color: -c-tint-danger;
+}
+
+.card-severity-bar {
+    -fx-spacing: 6;
+    -fx-alignment: center-left;
+}
+
+.card-severity-toggle {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-border-color: transparent;
+    -fx-border-radius: 6;
+    -fx-padding: 6;
+    -fx-cursor: hand;
+    -fx-opacity: 0.5;
+}
+
+.card-severity-toggle:hover {
+    -fx-background-color: -c-tint-weak;
+    -fx-opacity: 0.8;
+}
+
+.card-severity-toggle:selected {
+    -fx-background-color: -c-tint-strong;
+    -fx-opacity: 1.0;
+}
+
+.card-edit-input {
+    -fx-background-color: -c-tint-weak;
+    -fx-text-fill: -c-text;
+    -fx-prompt-text-fill: -c-prompt;
+    -fx-border-color: transparent;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 6 8;
+}
+.card-edit-input .content {
+    -fx-background-color: transparent;
+    -fx-padding: 2 0;
+}
+.card-edit-input .scroll-bar {
+    -fx-background-color: transparent;
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+}
+
+.card-edit-input:focused {
+    -fx-border-color: -c-focus;
+}
+
+.card-edit-text-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -c-text-muted;
+    -fx-padding: 4 12;
+    -fx-cursor: hand;
+    -fx-background-radius: 4;
+}
+
+.card-edit-text-button:hover {
+    -fx-background-color: -c-tint;
+    -fx-text-fill: -c-text;
+}
+
+.card-edit-text-button.primary:hover {
+    -fx-background-color: -c-tint-accent;
+    -fx-text-fill: -c-focus;
+}
+
+.card-edit-text-button.danger:hover {
+    -fx-background-color: -c-tint-danger;
+    -fx-text-fill: -c-danger-soft;
+}
+
+.card-edit-text-button.persistent-toggle {
+    -fx-text-fill: -c-success-soft;
+}
+
+.card-edit-text-button.persistent-toggle:hover {
+    -fx-background-color: -c-tint-success;
+    -fx-text-fill: -c-success-light;
+}
+
+.card-image-resize-label {
+    -fx-text-fill: -c-text-muted;
+    -fx-font-size: 12px;
+}
+
+.card-image-separator {
+    -fx-background-color: -c-text;
+}
+
+.slider.card-image-slider .track {
+    -fx-background-color: -c-border;
+    -fx-background-radius: 3px;
+    -fx-background-insets: 0;
+    -fx-border-width: 0;
+    -fx-height: 6px;
+}
+
+.slider.card-image-slider .fill {
+    -fx-background-color: -c-text;
+    -fx-background-radius: 3px;
+    -fx-background-insets: 0;
+}
+
+.slider.card-image-slider .thumb {
+    -fx-background-color: -c-text;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px;
+    -fx-border-color: -c-text;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-pref-width: 12px;
+    -fx-pref-height: 12px;
+}
+
+.slider.card-image-slider .thumb:hover {
+    -fx-background-color: -c-text;
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+}
+
+.slider.card-image-slider .thumb:pressed {
+    -fx-background-color: -c-text-high;
+    -fx-border-color: -c-text;
+}
+
+.slider.card-image-slider:disabled {
+    -fx-opacity: 0.5;
+}
+
+.slider.card-image-slider:disabled .track {
+    -fx-background-color: -c-selected;
+}
+
+.slider.card-image-slider:disabled .fill {
+    -fx-background-color: -c-hover;
+}
+
+.slider.card-image-slider:disabled .thumb {
+    -fx-background-color: -c-border-strong;
+    -fx-border-color: -c-hover;
+}
