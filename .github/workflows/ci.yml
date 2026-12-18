@@ -2,22 +2,26 @@ name: CI
 
 # PR 闸门（Pull Request Gate）
 #
-# 触发条件：仅当 PR 的目标分支是 develop 或 master 时触发。
-#   - 未指定 types，使用 GitHub 的默认集合（opened / synchronize / reopened），
-#     即新建 PR、向 PR 推送新提交、重新打开 PR 都会重新跑一遍。
-#   - 不要在此处加 paths 过滤：被跳过的检查在分支保护里会一直处于
+# 触发条件：任意目标分支（base）的 PR 均触发，不限制目标分支。
+#   - 显式列出 types：opened / synchronize / reopened 对应新建 PR、向 PR 推送
+#     新提交、重新打开 PR；ready_for_review 保证草稿转正式评审时再跑一遍。
+#   - 不要在此处加 branches 或 paths 过滤：被跳过的检查在分支保护里会一直处于
 #     "Expected — Waiting"，反而把 PR 卡死。
 #
 # 阻断合并的生效方式（工作流本身无法禁用按钮，必须在仓库设置里配合一次）：
-#   Settings → Branches → 为 develop / master 添加分支保护规则
+#   Settings → Rules → Rulesets → 目标分支覆盖所有分支（Target branches 加入 ~ALL）
 #   → Require status checks to pass before merging
 #   → 勾选本工作流汇总 job 的状态检查名「CI Success」
 #   勾选后，该检查未通过（含失败 / 取消 / 未运行）时 PR 的 Merge 按钮不可用。
+#   只勾选状态检查即可，不要为所有分支勾选 Require a pull request，避免封死
+#   feature 分支的直推。
 on:
   pull_request:
-    branches:
-      - develop
-      - master
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
 
 # CI 只读取源码，不需要任何写权限
 permissions:
