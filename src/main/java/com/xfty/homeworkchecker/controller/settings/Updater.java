@@ -8,6 +8,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.web.WebView;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -19,8 +20,7 @@ import java.util.ResourceBundle;
 /**
  * Updater — 更新页面控制器
  * <p>
- * 管理检查更新按钮和安装按钮的交互，通过 WebView 显示更新日志 HTML，
- * 通过 ProgressBar 显示下载进度。安装过程调用 UpdaterService 完成。
+ * 管理检查更新与安装交互；WebView 在首次展示更新说明时懒创建。
  * </p>
  */
 public class Updater {
@@ -37,7 +37,7 @@ public class Updater {
     private ProgressBar updaterProcess;
 
     @FXML
-    private WebView updaterWebView;
+    private AnchorPane updaterBody;
 
     @FXML
     private Button updaterInstallNow;
@@ -47,6 +47,8 @@ public class Updater {
     
     private ResourceBundle resourceBundle;
     private UpdaterService updaterService;
+    /** 首次展示更新内容时才创建，避免进入页面即初始化浏览器内核 */
+    private WebView updaterWebView;
     
     /**
      * 初始化方法，设置按钮事件监听器
@@ -57,9 +59,6 @@ public class Updater {
         if (Idf.userLanguageBundle != null) {
             this.resourceBundle = Idf.userLanguageBundle;
         }
-        
-        // 创建更新服务实例
-        this.updaterService = new UpdaterService();
         
         // 设置检查更新按钮点击事件
         updaterCheckUpdate.setOnAction(event -> checkForUpdates());
@@ -76,11 +75,33 @@ public class Updater {
         logger.info("Updater controller initialized");
     }
     
+    /** 延迟初始化更新服务，减少首次进入页面的耗时 */
+    private UpdaterService service() {
+        if (updaterService == null) {
+            updaterService = new UpdaterService();
+        }
+        return updaterService;
+    }
+
+    /** 延迟创建 WebView 并挂入内容区底层 */
+    private WebView ensureWebView() {
+        if (updaterWebView == null) {
+            updaterWebView = new WebView();
+            updaterWebView.setOpacity(0.0);
+            AnchorPane.setTopAnchor(updaterWebView, 23.0);
+            AnchorPane.setBottomAnchor(updaterWebView, 55.0);
+            AnchorPane.setLeftAnchor(updaterWebView, 14.0);
+            AnchorPane.setRightAnchor(updaterWebView, 14.0);
+            updaterBody.getChildren().add(0, updaterWebView);
+        }
+        return updaterWebView;
+    }
+
     /**
      * 检查更新的主方法
      */
     private void checkForUpdates() {
-        updaterService.checkForUpdates(new UpdaterService.UpdateCheckCallback() {
+        service().checkForUpdates(new UpdaterService.UpdateCheckCallback() {
             @Override
             public void onChecking() {
                 updateUIStateChecking();
@@ -93,8 +114,10 @@ public class Updater {
                 updaterProcess.setProgress(1.0);
                 updaterInstallNow.setDisable(true);
                 
-                // 隐藏WebView
-                updaterWebView.setOpacity(0.0);
+                // 隐藏已有更新说明
+                if (updaterWebView != null) {
+                    updaterWebView.setOpacity(0.0);
+                }
             }
             
             @Override
@@ -104,11 +127,10 @@ public class Updater {
                 updaterProcess.setProgress(1.0);
                 updaterInstallNow.setDisable(false); // 启用安装按钮
                 
-                // 在WebView中显示更新日志
-                updaterWebView.getEngine().loadContent(updateInfoHtml);
-                
-                // 显示WebView
-                updaterWebView.setOpacity(1.0);
+                // 首次需要时再创建 WebView 并加载更新说明
+                WebView webView = ensureWebView();
+                webView.getEngine().loadContent(updateInfoHtml);
+                webView.setOpacity(1.0);
             }
             
             @Override
@@ -146,7 +168,7 @@ public class Updater {
     private void installUpdate() {
         logger.info("Install update button clicked");
         
-        updaterService.installUpdate(new UpdaterService.InstallCallback() {
+        service().installUpdate(new UpdaterService.InstallCallback() {
             @Override
             public void onDownloadStarted() {
                 // 禁用按钮和关闭按钮

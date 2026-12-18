@@ -1,59 +1,47 @@
-/* 现代化扁平风格的Slider样式，适配深色主题 */
+/* 扁平滑块：5px 圆角轨道 + 强调色进度 + 14px 圆形滑块 */
 .slider {
-    /* 基础样式 */
-    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-padding: 4 0 4 0;
+    -fx-cursor: hand;
 }
 
-/* 滑轨样式 */
 .slider .track {
     -fx-background-color: -c-border;
     -fx-background-radius: 3px;
     -fx-background-insets: 0;
-    -fx-border-width: 0;
-    -fx-height: 6px;
+    -fx-pref-height: 5px;
 }
 
-/* 已滑过部分的滑轨样式 */
 .slider .fill {
-    -fx-background-color: -c-accent-soft;
+    -fx-background-color: -c-accent;
     -fx-background-radius: 3px;
     -fx-background-insets: 0;
 }
 
-/* 滑块样式 */
 .slider .thumb {
-    -fx-background-color: -c-text;
+    -fx-background-color: -c-accent;
     -fx-background-insets: 0;
-    -fx-background-radius: 6px;
-    -fx-border-color: -c-accent-soft;
-    -fx-border-width: 1px;
-    -fx-border-radius: 6px;
-    -fx-pref-width: 12px;
-    -fx-pref-height: 12px;
+    -fx-background-radius: 999px;
+    -fx-border-color: -c-bg-raised;
+    -fx-border-width: 2px;
+    -fx-border-radius: 999px;
+    -fx-padding: 7px;
 }
 
-/* 滑块悬停状态 */
 .slider .thumb:hover {
-    -fx-background-color: -c-text-high;
-    -fx-scale-x: 1.1;
-    -fx-scale-y: 1.1;
+    -fx-background-color: -c-accent-alt;
 }
 
-/* 滑块按下状态 */
 .slider .thumb:pressed {
-    -fx-background-color: -c-text-high;
-    -fx-border-color: -c-accent-alt;
+    -fx-background-color: -c-accent-soft;
 }
 
-/* 焦点状态 */
 .slider:focused .thumb {
     -fx-border-color: -c-accent-soft;
-    -fx-border-width: 2px;
 }
 
-/* 禁用状态 */
 .slider:disabled {
-    -fx-opacity: 0.6;
+    -fx-opacity: 0.55;
+    -fx-cursor: default;
 }
 
 .slider:disabled .track {
@@ -61,10 +49,10 @@
 }
 
 .slider:disabled .fill {
-    -fx-background-color: -c-hover;
+    -fx-background-color: -c-border-strong;
 }
 
 .slider:disabled .thumb {
     -fx-background-color: -c-border-strong;
-    -fx-border-color: -c-hover;
+    -fx-border-color: -c-bg-raised;
 }

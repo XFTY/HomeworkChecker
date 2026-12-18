@@ -3,6 +3,7 @@ package com.xfty.homeworkchecker.controller.settings;
 import com.xfty.homeworkchecker.Entry;
 import com.xfty.homeworkchecker.Idf;
 import com.xfty.homeworkchecker.service.ui.motion.MotionEasing;
+import com.xfty.homeworkchecker.service.ui.motion.WindowCornerAnimator;
 import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
@@ -129,6 +130,15 @@ public class Index implements Initializable {
                 loader.setResources(ResourceBundle.getBundle("com/xfty/homeworkchecker/i18n/language", locale));
             }
             Parent root = loader.load();
+            // 关于页与开源许可页在右侧面板内互相切换
+            Object controller = loader.getController();
+            if (controller instanceof SettingsAbout about) {
+                about.setOnOpenSourceLicense(() -> loadSection(
+                    "about-license", "/com/xfty/homeworkchecker/fxml/openSourceLicence.fxml", aboutSettingsButton));
+            } else if (controller instanceof OpenSourceLicensePanel panel) {
+                panel.setOnBack(() -> loadSection(
+                    "about", "/com/xfty/homeworkchecker/fxml/settings/about.fxml", aboutSettingsButton));
+            }
             // 子页在运行中解析，图标按当前配色方案刷新
             ThemeIcons.applyToCurrentTheme(root);
             navHelper.applyFadeAnimation(root);
@@ -201,6 +211,8 @@ public class Index implements Initializable {
             settingsRoot.setScaleX(0.93);
             settingsRoot.setScaleY(0.93);
             settingsRoot.setOpacity(0.6);
+            // 最大化时四角圆角渐变为直角
+            WindowCornerAnimator.animateMaximized(settingsRoot, true);
 
             new Timeline(
                 // 缩放弹簧放慢一倍，透明度仍保持原有的 350ms 节奏
@@ -248,6 +260,8 @@ public class Index implements Initializable {
                 settingsRoot.setScaleX(0.93);
                 settingsRoot.setScaleY(0.93);
                 settingsRoot.setOpacity(0.0);
+                // 还原窗口时圆角渐变回来
+                WindowCornerAnimator.animateMaximized(settingsRoot, false);
 
                 new Timeline(
                     // 缩放弹簧放慢一倍，透明度仍保持原有的 200ms 节奏

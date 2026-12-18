@@ -1,0 +1,94 @@
+/*
+ * 墨绿配色令牌表（深色主题，墨绿炭底 + 翡翠绿强调）。
+ * 层级逻辑与经典一致：画布最暗，抬升越亮；图标走 icon/darkness。
+ */
+.root,
+.theme-scope {
+    /* ---------- 结构 ---------- */
+    -c-bg: #151916;
+    -c-bg-raised: #1b201d;
+    -c-surface: #202622;
+    -c-surface-alt: #242b26;
+    -c-card: #29312b;
+    -c-titlebar: #28302a;
+    -c-border: #364139;
+    -c-border-strong: #55665b;
+    -c-divider: #3e4a42;
+    -c-selected: #303a34;
+    -c-selected-strong: #2c4438;
+    -c-hover: #3c4941;
+    -c-pressed: #101411;
+    -c-choice: #4a574f;
+    -c-thumb-hover: #5f6f65;
+    -c-button-secondary: #435047;
+    -c-button-secondary-hover: #526259;
+
+    /* ---------- 文本 ---------- */
+    -c-text: #ffffff;
+    -c-text-high: #e3ece6;
+    -c-text-secondary: #d2ded7;
+    -c-text-muted: #9fb0a6;
+    -c-text-subtle: #74857b;
+    -c-prompt: #6f8076;
+
+    /* ---------- 强调色与状态 ---------- */
+    -c-accent: #17805d;
+    -c-accent-soft: #5cc79e;
+    -c-accent-alt: #2f9e7a;
+    -c-focus: #5cc79e;
+    -c-danger: #d64545;
+    -c-danger-hover: #e25858;
+    -c-danger-deep: #a83030;
+    -c-danger-bright: #f26b6b;
+    -c-danger-soft: #d94a4a;
+    -c-danger-soft-hover: #e25b5b;
+    -c-success: #4caf50;
+    -c-success-soft: #8bc34a;
+    -c-success-light: #a5d6a7;
+    -c-warning: #e8c35a;
+
+    /* ---------- 卡片严重度底色 ---------- */
+    -c-sev-info: #223845;
+    -c-sev-info-hover: #2c4a5a;
+    -c-sev-warning: #3f3a22;
+    -c-sev-warning-hover: #544d2b;
+    -c-sev-critical: #4a2626;
+    -c-sev-critical-hover: #5e3030;
+
+    /* ---------- 半透明遮罩与泛光 ---------- */
+    -c-overlay: rgba(0, 0, 0, 0.72);
+    -c-tint-weak: rgba(255, 255, 255, 0.08);
+    -c-tint: rgba(255, 255, 255, 0.1);
+    -c-tint-strong: rgba(255, 255, 255, 0.18);
+    -c-tint-danger: rgba(217, 74, 74, 0.22);
+    -c-tint-accent: rgba(92, 199, 158, 0.18);
+    -c-tint-success: rgba(139, 195, 74, 0.2);
+
+    /* ---------- 更新日志/许可证 HTML ---------- */
+    -c-code-text: #d3e0d8;
+    -c-code-keyword: #5cc79e;
+    -c-code-tag: #9cd0e0;
+
+    /* ---------- 个性化页配色缩略图 ---------- */
+    -c-preview-window: #151916;
+    -c-preview-panel: #202622;
+    -c-preview-sidebar: #1b201d;
+    -c-preview-item: #202622;
+    -c-preview-item-selected: #303a34;
+    -c-preview-line: #364139;
+    -c-preview-block: #202622;
+    -c-preview-border: #364139;
+    -c-preview-accent: #5cc79e;
+    -c-preview-text: #e3ece6;
+    /* ---------- 窗口点缀与遮罩 ---------- */
+    -c-scrim: #000000;
+    -c-success-strong: #2e8b5a;
+    -c-window-close: #f0605a;
+    -c-window-min: #e8c35a;
+    -c-window-max: #4cc36a;
+    -c-danger-text: #f06c6c;
+    -c-shot-green-light: #66bb7d;
+    -c-shot-green-dark: #1b5e35;
+    -c-window-max-soft: #66c78a;
+    -c-text-on-accent: #ffffff;
+}

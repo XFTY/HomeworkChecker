@@ -21,7 +21,7 @@ JavaFX 25.0.1（controls/fxml/web）、FastJSON 2.0.47、OkHttp 4.12.0、CommonM
 **MVC + Service Layer**：
 
 - **Model**：`Idf`（全局状态池，静态变量共享配置/语言包/缓存）
-- **View**：25 FXML + 18 CSS（2 份主题令牌 + 16 份与主题无关的控件/语义样式）
+- **View**：24 FXML + 22 CSS（6 份主题令牌 + 16 份与主题无关的控件/语义样式）
 - **图标资源**：`resources/com/xfty/homeworkchecker/icon/` 下按主题分两套完整图标集——`darkness/`（白色线性图标）与 `light/`（黑色线性图标），两者文件名与子目录结构一一对应；彩色图标（`网络.png`、`card/删除.png`、`red.png`、`green.png`）两套共用且内容相同。`logo.png`、`logo-classic.png`、`background/` 不随主题变化，留在 `icon/` 根目录
 - **Controller**：`controller/` 处理 FXML 事件与 UI 状态
 - **Service**：`service/` 封装业务逻辑，`service/ui/` 按模块分子包
@@ -71,16 +71,17 @@ MainPage:
 | `HomeworkDatabase.java` | 核心数据服务，被 `MainPage`/`HomeworkArea`/`MainPageInitService`/`HomeworkContentFetcherService`/`Index`/`languageChooser`/`LockService` 使用 |
 | `TopButtonService.java` | 含 4 内部类：ScreenshotService、HistoryHomeworkService、SettingsService、AboutService |
 | `CardUiService.java` | 卡片区域编排门面（`card/CardUiService`，~450 行）：对外 API + 增删改查流程；按职责拆给 `CardEditSession`/`CardListStore`/`CardEditAnimator`/`CardListAnimator`/`CardInsertDeleteAnimator`/`CardEditConfirmFlow` |
-| `service/ui/motion/MotionEasing.java` | 统一类 iOS 弹簧缓动曲线（`SPRING`/`SPRING_EXIT`），复用于卡片、弹窗、设置窗口与欢迎页的位移/缩放/尺寸动画 |
+| `service/ui/motion/MotionEasing.java` | 统一动画缓动曲线（`SPRING`/`SPRING_EXIT`/`EASE_OUT_CUBIC`/`SPRING_FADE`） |
+| `service/ui/motion/WindowCornerAnimator.java` | 窗口最大化圆角动画：20px ↔ 0px 渐变，支持独立 `Stage` 与设置面板内最大化 |
 | `LockService.java` | 锁定/解锁；依赖 `HomeworkDatabase`、`Idf` |
 | `ReminderCardService.java` | 卡片数据门面：CRUD + 图片读写；内部委托 `CardStorage`（当日 JSON + SHA256 + persistentCards.json）与 `CardImageStore`（images/ 下的 png） |
 | `UpdaterService.java` | 依赖 `HttpClientService`、OkHttp 下载、CommonMark 渲染；内部 `generateUpdateInfoHtml()` 替代旧 `HtmlBuilder` |
 | `SetupWizardController.java` | 5 步向导，依赖 `Entry` 加载子步骤 FXML |
-| `Settings/Index.java` | 设置面板导航，动态加载子页面到右侧（含 about.fxml） |
+| `Settings/Index.java` | 设置面板导航，动态加载子页面到右侧；关于页的许可入口在右侧面板内切换并带返回按钮 |
 | `HomeworkArea(Service).java` | 字体/字号/图片卡片设置，封装配置读写与 `updateConfig()` 持久化；字体选择控件为 `FontFamilyPicker`（ComboBox 派生，下拉限高并内置滚动条，样式见 `choicebox.css` + `app.css` 弹出层段） |
 | `LoadHistoryHomework.java` | 依赖 `WeekdayCalculatorService`/`HomeworkContentFetcherService`/`ButtonStateManagerService` |
 | `DataBaseEditor(Service).java` | 数据库编辑器：列表渲染、查看/删除（含图片清理）、大小计算、retentionDays 持久化 |
-| `Personalization(Service).java` | 个性化设置页：配色方案卡片（经典/米白色/粉色系）选中态，theme 代码持久化到 config.json |
+| `Personalization(Service).java` | 个性化设置页：3 深 3 浅共 6 套配色卡片（经典/暮色/墨绿/米白色/粉色系/薄荷绿）选中态，theme 代码持久化到 config.json |
 | `CloudSync.java` | 云同步设置页：总开关 + 服务器连接测试（OkHttp，复用截屏成功动画反馈） |
 
 ---
@@ -91,18 +92,24 @@ MainPage:
 
 | 路径 | 作用 |
 |---|---|
-| `theme/classic/tokens.css` | 经典（深色）配色令牌，`.root, .theme-scope` 作用域 |
-| `theme/cream/tokens.css` | 米白色配色令牌，按键名一一对应 |
-| `theme/pink/tokens.css` | 粉色系（樱花粉整活配色）令牌，浅粉底 + 草莓粉强调，按键名一一对应 |
-| `theme/controls/app.css` | 语义类（`.page-root`、`.window-titlebar`、`.nav-button`、`.choice-item`、`.theme-preview-*` 等），只引用令牌 |
+| `theme/classic/tokens.css` | 经典（深色，灰底 + 蓝强调） |
+| `theme/dusk/tokens.css` | 暮色（深色，炭灰底 + 琥珀强调） |
+| `theme/forest/tokens.css` | 墨绿（深色，墨绿炭底 + 翡翠绿强调） |
+| `theme/cream/tokens.css` | 米白色（暖调浅色） |
+| `theme/pink/tokens.css` | 粉色系（浅色，近白微粉 + 草莓粉强调） |
+| `theme/mint/tokens.css` | 薄荷绿（冷调浅色） |
+| `theme/controls/app.css` | 语义类（`.page-root`、`.window-titlebar`、`.panel-titlebar`、`.nav-button`、`.theme-preview-*` 等），只引用令牌 |
 | `theme/controls/**` | 既有控件样式（choicebox/slider/datepicker/…），与主题解耦，仅引用令牌 |
+
+- **3 深 3 浅**：深色为经典/暮色/墨绿，浅色为米白/粉色系/薄荷绿；受支持代码统一登记在 `Idf.THEME_CODES`，`Idf.DARK_THEME_CODES` 决定图标目录。
+- **浅色主题逻辑**：近白微染色画布，抬升层级贴近纯白、靠描边分层，文字中性深灰，强调色只作点缀；深色主题维持「画布最暗、抬升越亮」。
 
 - `ThemeService.apply(Scene)`：按 `PersonalizationService.getThemeCode()` 给窗口挂上 `tokens.css` + `app.css` 并同步图标；所有 `new Scene(...)`（Entry、About、LoadHistoryHomework、DataBaseEditor 等 8 处）都要调用。首次调用发生在 skin 构建之前，图标另排一次 `Platform.runLater` 补刷。
 - **即时换肤**：`ThemeService.applyTheme(code)` 写 config、摘掉旧主题令牌、给所有 `Window` 重挂新令牌、重刷图标，再通知订阅者重绘 Java 侧颜色（导航高亮、配色卡外圈）。订阅用弱引用，订阅方需用字段持有回调，否则会被回收。
 - **动态加载要补图标**：设置弹窗（`PopupService.showPopup`）、设置子页（`Index.loadSection`）、向导步骤（`SetupWizardController.loadStep`）都是运行中才解析的，挂载后必须调用 `ThemeIcons.applyToCurrentTheme(root)`；该方法会先 `applyCss()` 触发 skin 构建，并在下一帧再补一次，否则 ScrollPane 内的图标遍历不到。
-- **图标随主题**：两套同名资源 `icon/darkness/**`（深色主题，白色线性）与 `icon/light/**`（浅色主题，深色线性）；目录映射由 `ThemeService.iconDirectory()` 统一给出，经典走 darkness、米白色与粉色系走 light。Java 侧禁止写死 `icon/darkness/`，统一用 `ThemeIcons.setIcon(view, "card/警告.png")`（记录逻辑路径，切换时按路径重载）或 `ThemeService.iconResource(...)`；FXML 里的 `<Image>` 由 `ThemeIcons` 按 URL 目录替换。
+- **图标随主题**：两套同名资源 `icon/darkness/**`（深色主题，白色线性）与 `icon/light/**`（浅色主题，深色线性）；目录映射由 `ThemeService.iconDirectory()` 统一给出，经典/暮色/墨绿走 darkness，米白色/粉色系/薄荷绿走 light。Java 侧禁止写死 `icon/darkness/`，统一用 `ThemeIcons.setIcon(view, "card/警告.png")`（记录逻辑路径，切换时按路径重载）或 `ThemeService.iconResource(...)`；FXML 里的 `<Image>` 由 `ThemeIcons` 按 URL 目录替换。
 - `ThemeService.palette()` / `ThemePalette`：解析 tokens.css 供 Java 取色（导航高亮动画、卡片选中环、截屏绘制、更新日志 HTML），CSS 与 Java 不各存一份色值。
-- 卡片/子树需要独立主题时挂 `styleClass="theme-scope"` + 对应 `tokens.css`（个性化页的三张配色卡即如此，缩略图由真实令牌渲染）。
+- 卡片/子树需要独立主题时挂 `styleClass="theme-scope"` + 对应 `tokens.css`（个性化页的六张配色卡即如此，缩略图由真实令牌渲染）。
 - FXML 的 `styleClass` 属性**不按空格拆分**；一个节点多个类必须用 `<styleClass><String fx:value="…"/></styleClass>`。
 - 设置子页共用 `app.css` 语义类组织层次：`.settings-section`（分组面板）、`.settings-tip`（提示条）、`.section-title` / `.section-desc`（标题与说明）、`.field-label` / `.field-value`（字段标签与数值回显）。
 - 字体选择器 `FontFamilyPicker` 的下拉层是独立 `PopupControl`，**不继承控件自身 `stylesheets`**；`.combo-box-popup` 相关样式必须放在 Scene 级 `app.css`，收起态 `.font-picker` 样式在 `choicebox.css`。
@@ -142,9 +149,9 @@ repeatedly.start         # 激活信号文件(临时)
 
 ## Controller ↔ FXML 映射
 
-**直接绑定（FXML 内 `fx:controller`）**：`mainPage`→MainPage；`about`/`settings/about`→About；`eggPlant`→EggPlant；`languageChooser`→languageChooser；`loadHistoryHomework`、`historyHomeworkChecker`；`settings/{index,homeworkArea,personalization,initTemplateEditor,updater,reset,dataBaseEditor,cloudsync}`；`setupWizard`→SetupWizardController。
+**直接绑定（FXML 内 `fx:controller`）**：`mainPage`→MainPage；`about`→About；`settings/about`→SettingsAbout；`openSourceLicence`→OpenSourceLicensePanel；`eggPlant`→EggPlant；`languageChooser`→languageChooser；`loadHistoryHomework`、`historyHomeworkChecker`；`settings/{index,homeworkArea,personalization,initTemplateEditor,updater,reset,dataBaseEditor,cloudsync}`；`setupWizard`→SetupWizardController。
 
-**无独立控制器（被动态加载）**：`cardItem`（CardUiService）、`updateWhat`/`openSourceLicence`（About）、`setupWizard/{welcome,language,fontSettings,initialTemplate,finish}`（SetupWizardController）。
+**无独立控制器（被动态加载）**：`cardItem`（CardUiService）、`setupWizard/{welcome,language,fontSettings,initialTemplate,finish}`（SetupWizardController）。
 
 **动态加载（加载方 → FXML → 显示方式）**：
 
@@ -152,9 +159,9 @@ repeatedly.start         # 激活信号文件(临时)
 |---|---|---|
 | `Entry` | `setupWizard` / `mainPage` | 独立 `Stage` |
 | `TopButtonService.{Settings,HistoryHomework,About}Service` | `settings/index`、`loadHistoryHomework`、`about` | `PopupService.showPopup()`→`centerShowingArea` |
-| `Index` | `settings/{homeworkArea,personalization,dataBaseEditor,reset,updater,about,cloudsync}`、`languageChooser`、`historyHomeworkChecker` | `rightShowingArea.setContent()` |
+| `Index` | `settings/{homeworkArea,personalization,dataBaseEditor,reset,updater,about,cloudsync}`、`languageChooser`、`historyHomeworkChecker`、`openSourceLicence` | `rightShowingArea.setContent()`（关于↔开源许可可返回切换） |
 | `LoadHistoryHomework` | `historyHomeworkChecker` | 独立模态 `Stage` |
-| `About` | `updateWhat`、`openSourceLicence`、`eggPlant` | 独立模态 `Stage` |
+| `About` | `openSourceLicence`、`eggPlant` | 独立模态 `Stage` |
 
 ---
 

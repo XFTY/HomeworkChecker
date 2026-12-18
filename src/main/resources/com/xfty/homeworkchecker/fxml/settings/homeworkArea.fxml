@@ -36,20 +36,14 @@
             <FontFamilyPicker fx:id="fontFamily" maxWidth="Infinity" stylesheets="@../../theme/controls/choicebox.css" />
          </children>
       </VBox>
-      <!-- 字号与预览分组：标题行右侧回显当前值，滑块居中，预览区独立成块 -->
+      <!-- 字号与预览分组：滑块右侧显示当前值 -->
       <VBox spacing="10.0" styleClass="settings-section">
          <children>
-            <HBox alignment="CENTER_LEFT" spacing="8.0">
+            <Label text="%settings.font.size.header" styleClass="section-title" />
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
                <children>
-                  <Label maxWidth="Infinity" text="%settings.font.size.header" styleClass="section-title" HBox.hgrow="ALWAYS" />
-                  <Label fx:id="scrollValueDisplay" text="%settings.font.size.current" styleClass="field-value" />
-               </children>
-            </HBox>
-            <HBox alignment="CENTER_LEFT" spacing="10.0">
-               <children>
-                  <Label text="%settings.font.size.min" styleClass="field-label" />
-                  <Slider fx:id="editMainTextSize" maxWidth="Infinity" prefHeight="18.0" stylesheets="@../../theme/controls/slider.css" value="30.0" HBox.hgrow="ALWAYS" />
-                  <Label text="%settings.font.size.max" styleClass="field-label" />
+                  <Slider fx:id="editMainTextSize" maxWidth="Infinity" prefHeight="20.0" stylesheets="@../../theme/controls/slider.css" value="30.0" HBox.hgrow="ALWAYS" />
+                  <Label fx:id="scrollValueDisplay" alignment="CENTER_RIGHT" minWidth="84.0" text="%settings.font.size.current" styleClass="field-value" />
                </children>
             </HBox>
             <!-- 预览区锁定最小高度，避免滚屏内容被 VBox 压缩导致演示文字被裁切 -->

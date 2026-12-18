@@ -40,6 +40,37 @@
 .page-root {
     -fx-background-color: -c-bg;
 }
+/* 右侧面板内标题栏：与页面同底色，仅用细分隔线收口 */
+.panel-titlebar {
+    -fx-background-color: -c-bg;
+    -fx-border-color: transparent transparent -c-divider transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 10 16 10 16;
+}
+/* 标题栏返回按钮：轻量描边胶囊 */
+.panel-back-button {
+    -fx-background-color: -c-surface;
+    -fx-background-radius: 8;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-text-fill: -c-text-secondary;
+    -fx-font-size: 12.5px;
+    -fx-padding: 6 12 6 10;
+    -fx-cursor: hand;
+}
+.panel-back-button:hover {
+    -fx-background-color: -c-hover;
+    -fx-text-fill: -c-text;
+}
+.panel-back-button:pressed {
+    -fx-background-color: -c-selected;
+}
+.panel-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -c-text;
+}
 /* 次级面板 */
 .panel-raised {
     -fx-background-color: -c-bg-raised;
