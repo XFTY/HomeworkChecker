@@ -98,13 +98,13 @@ MainPage:
 | `theme/dusk/tokens.css` | 暮色（深色，炭灰底 + 琥珀强调） |
 | `theme/forest/tokens.css` | 墨绿（深色，墨绿炭底 + 翡翠绿强调） |
 | `theme/cream/tokens.css` | 米白色（暖调浅色） |
-| `theme/pink/tokens.css` | 粉色系（浅色活力，樱花粉画布 + 糖果粉按钮 + 草莓粉强调） |
-| `theme/mint/tokens.css` | 薄荷绿（浅色活力，薄荷画布 + 冰薄荷按钮 + 鲜亮青绿强调） |
+| `theme/pink/tokens.css` | 粉色系（浅色柔和，淡樱花粉画布 + 低饱和淡粉按钮 + 柔和草莓粉强调） |
+| `theme/mint/tokens.css` | 薄荷绿（浅色柔和，淡薄荷画布 + 低饱和淡薄荷按钮 + 柔和青绿强调） |
 | `theme/controls/app.css` | 语义类（`.page-root`、`.window-titlebar`、`.panel-titlebar`、`.nav-button`、`.theme-preview-*` 等），只引用令牌 |
 | `theme/controls/**` | 既有控件样式（choicebox/slider/datepicker/…），与主题解耦，仅引用令牌 |
 
 - **3 深 3 浅**：深色为经典/暮色/墨绿，浅色为米白/粉色系/薄荷绿；受支持代码统一登记在 `Idf.THEME_CODES`，`Idf.DARK_THEME_CODES` 决定图标目录。
-- **浅色主题逻辑**：米白色为近白微暖画布、中性深灰文字、暖棕点缀；粉色系/薄荷绿走年轻活力方向——整页淡彩画布、糖果色按钮与选中态、带主题色的深色文字（深莓紫/深松绿）、更鲜亮的强调色。强调柔色底（`-c-accent-soft`）上的文字统一用 `-c-text-on-accent-soft`（米白与深色主题为白字，粉色系/薄荷绿为深色字）。深色主题维持「画布最暗、抬升越亮」。
+- **浅色主题逻辑**：米白色为近白微暖画布、中性深灰文字、暖棕点缀；粉色系/薄荷绿走柔和淡彩方向——近白淡彩画布、低饱和按钮与选中态、带主题色的深色文字（深莓紫/深松绿）、柔和强调色。强调柔色底（`-c-accent-soft`）上的文字统一用 `-c-text-on-accent-soft`（米白与深色主题为白字，粉色系/薄荷绿为深色字）。深色主题维持「画布最暗、抬升越亮」，暮色/墨绿的控件层采用低饱和色以免发亮。
 
 - `ThemeService.apply(Scene)`：按 `PersonalizationService.getThemeCode()` 给窗口挂上 `tokens.css` + `app.css` 并同步图标；所有 `new Scene(...)`（Entry、About、LoadHistoryHomework、DataBaseEditor 等 8 处）都要调用。首次调用发生在 skin 构建之前，图标另排一次 `Platform.runLater` 补刷。
 - **即时换肤**：`ThemeService.applyTheme(code)` 写 config、摘掉旧主题令牌、给所有 `Window` 重挂新令牌、重刷图标，再通知订阅者重绘 Java 侧颜色（导航高亮、配色卡外圈）。订阅用弱引用，订阅方需用字段持有回调，否则会被回收。
