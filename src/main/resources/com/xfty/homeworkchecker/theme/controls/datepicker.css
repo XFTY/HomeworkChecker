@@ -42,7 +42,8 @@
     -fx-background-radius: 6px 0 0 6px;
     -fx-text-fill: -c-text-high;
     -fx-highlight-fill: -c-accent-soft;
-    -fx-highlight-text-fill: -c-text;
+    /* 选中文本落在强调柔色上，使用该底色的专用前景色，避免浅色主题深字看不清 */
+    -fx-highlight-text-fill: -c-text-on-accent-soft;
     -fx-prompt-text-fill: -c-text-subtle;
     -fx-padding: 3px 6px;
     -fx-font-size: 13px;
@@ -203,11 +204,16 @@
 .date-picker-popup > * > .today.selected:focused {
     -fx-background-color: -c-accent-soft;
     -fx-border-width: 0;
-    -fx-text-fill: -c-text;
+    /* 强调柔色底上的文字统一用专用前景色，按主题自动取白字或深色字 */
+    -fx-text-fill: -c-text-on-accent-soft;
 }
 
-/* 选中/悬停时，单元格内的次要文字（如农历、周序号）同样转白 */
-.date-picker-popup > * > .selected > .secondary-text,
+/* 选中日期内的次要文字（如农历）同样用专用前景色 */
+.date-picker-popup > * > .selected > .secondary-text {
+    -fx-fill: -c-text-on-accent-soft;
+}
+
+/* 仅悬停（底色为浅描边色）时的次要文字保持正文色 */
 .date-picker-popup > * > .day-cell:hover > .secondary-text {
     -fx-fill: -c-text;
 }

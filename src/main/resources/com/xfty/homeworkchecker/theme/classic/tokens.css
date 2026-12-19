@@ -27,6 +27,8 @@
     -c-thumb-hover: #6a6a6a;      /* 滚动条滑块悬停 */
     -c-button-secondary: #555555; /* 次要按钮 */
     -c-button-secondary-hover: #666666;
+    -c-button-surface: #2d2d2d;   /* 普通功能按钮底色（与 -c-surface-alt 同值，独立命名便于按主题加深） */
+    -c-button-surface-hover: #3e3e3e; /* 普通功能按钮悬停底色 */
 
     /* ---------- 文本 ---------- */
     -c-text: #ffffff;             /* 主文字 */
@@ -96,4 +98,5 @@
     -c-shot-green-dark: #1b5e20;   /* 截屏内成功对勾渐变的暗色 */
     -c-window-max-soft: #5fcf65;   /* 关于/错误窗口的最大化点 */
     -c-text-on-accent: #ffffff; /* 强调/危险/成功底色上的文字 */
+    -c-text-on-accent-soft: #ffffff; /* 强调柔色底上的文字（选中日期、复选框勾） */
 }

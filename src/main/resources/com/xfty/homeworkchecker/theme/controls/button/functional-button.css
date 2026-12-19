@@ -1,7 +1,7 @@
 /* 现代化扁平风格的功能性按钮样式 */
 .functional-button {
-    /* 基础样式 */
-    -fx-background-color: -c-surface-alt;
+    /* 基础样式：普通按钮底色独立成令牌，浅色主题可单独加深以与页面底区分 */
+    -fx-background-color: -c-button-surface;
     -fx-text-fill: -c-text;
     -fx-font-family: "System";
     -fx-font-size: 12px;
@@ -21,7 +21,8 @@
 
 /* 悬停状态 - 鼠标悬停时的柔和反应 */
 .functional-button:hover {
-    -fx-background-color: -c-border;
+    /* 悬停底色同样使用按钮专用令牌，浅色主题只加深一档 */
+    -fx-background-color: -c-button-surface-hover;
     -fx-scale-x: 1.02;
     -fx-scale-y: 1.02;
 }
@@ -42,7 +43,8 @@
 
 /* 焦点状态 */
 .functional-button:focused {
-    -fx-background-color: -c-surface-alt;
+    /* 焦点态保持普通按钮底色，仅用描边提示焦点 */
+    -fx-background-color: -c-button-surface;
     -fx-border-width: 1px;
     -fx-border-color: -c-border-strong;
 }
