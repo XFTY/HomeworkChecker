@@ -20,21 +20,16 @@ public class PersonalizationService {
 
     /**
      * 读取当前配色方案代码。
-     * <p>
-     * 配置缺失、为空或不是已知方案时都回落到经典配色，兼容 v1 版本配置文件。
-     * </p>
      *
-     * @return 配色方案代码，见 {@link Idf#THEME_CLASSIC}、{@link Idf#THEME_CREAM}、{@link Idf#THEME_PINK}
+     * @return 主题代码，未知或缺失时回落到经典
      */
     public String getThemeCode() {
         try {
             if (Idf.userConfig != null) {
                 String code = Idf.userConfig.getString("theme");
-                if (Idf.THEME_CREAM.equals(code)) {
-                    return Idf.THEME_CREAM;
-                }
-                if (Idf.THEME_PINK.equals(code)) {
-                    return Idf.THEME_PINK;
+                // 仅接受已登记主题
+                if (code != null && Idf.THEME_CODES.contains(code)) {
+                    return code;
                 }
             }
         } catch (Exception e) {
@@ -53,10 +48,8 @@ public class PersonalizationService {
             logger.error("Cannot save theme: userConfig is null");
             return;
         }
-        // 只接受已知方案，避免写入拼错的代码导致下次启动回落到默认值
-        if (!Idf.THEME_CLASSIC.equals(themeCode)
-            && !Idf.THEME_CREAM.equals(themeCode)
-            && !Idf.THEME_PINK.equals(themeCode)) {
+        // 拒绝未登记主题，避免拼错后回落
+        if (themeCode == null || !Idf.THEME_CODES.contains(themeCode)) {
             logger.warn("Unknown theme code: {}", themeCode);
             return;
         }

@@ -25,6 +25,14 @@ import com.xfty.homeworkchecker.service.ui.theme.ThemeIcons;
 public class PopupService {
     
     private static final Logger logger = LoggerFactory.getLogger(PopupService.class);
+
+    /** 弹窗动画提速倍数（1.1 倍速，时长除以该系数） */
+    private static final double SPEED_FACTOR = 1.1;
+
+    /** 按提速倍数换算动画时长 */
+    private static javafx.util.Duration scaled(long millis) {
+        return javafx.util.Duration.millis(millis / SPEED_FACTOR);
+    }
     
     private final AnchorPane centerShowingArea;
     private final Pane blackPane;
@@ -82,27 +90,27 @@ public class PopupService {
         
         // Blur keyframe
         javafx.animation.KeyFrame blurKeyFrame = new javafx.animation.KeyFrame(
-            javafx.util.Duration.millis(400),
+            scaled(400),
             new javafx.animation.KeyValue(gaussianBlur.radiusProperty(), 30)
         );
         
         // Opacity keyframe
         javafx.animation.KeyFrame opacityKeyFrame = new javafx.animation.KeyFrame(
-            javafx.util.Duration.millis(400),
+            scaled(400),
             new javafx.animation.KeyValue(centerShowingArea.opacityProperty(), 1, elasticInterpolator)
         );
         
         // 缩放使用单段弹簧曲线：0.8 → 1.0 由弹簧自身产生轻微过冲，避免手动两段回弹叠加
         // 时长在原有 500ms 基础上放慢一倍
         javafx.animation.KeyFrame scaleKeyFrame = new javafx.animation.KeyFrame(
-            javafx.util.Duration.millis(1000),
+            scaled(1000),
             new javafx.animation.KeyValue(centerShowingArea.scaleXProperty(), 1.0, MotionEasing.SPRING),
             new javafx.animation.KeyValue(centerShowingArea.scaleYProperty(), 1.0, MotionEasing.SPRING)
         );
         
         // Black pane opacity keyframe
         javafx.animation.KeyFrame blackPaneKeyFrame = new javafx.animation.KeyFrame(
-            javafx.util.Duration.millis(400),
+            scaled(400),
             new javafx.animation.KeyValue(blackPane.opacityProperty(), 0.5, elasticInterpolator)
         );
         
@@ -110,7 +118,7 @@ public class PopupService {
                 blurKeyFrame, opacityKeyFrame, blackPaneKeyFrame, scaleKeyFrame
             );
             fadeInTimeline.play();
-            logger.debug("Fade-in timeline started with duration 1000ms");
+            logger.debug("Fade-in timeline started");
 
             blackPane.setOpacity(0);
 
@@ -186,27 +194,27 @@ public class PopupService {
         
         // Blur out keyframe
         javafx.animation.KeyFrame blurOutKeyFrame = new javafx.animation.KeyFrame(
-            javafx.util.Duration.millis(250),
+            scaled(250),
             new javafx.animation.KeyValue(gaussianBlur.radiusProperty(), 0, easeOutInterpolator)
         );
         
         // Opacity out keyframe
         javafx.animation.KeyFrame opacityOutKeyFrame = new javafx.animation.KeyFrame(
-            javafx.util.Duration.millis(250),
+            scaled(250),
             new javafx.animation.KeyValue(centerShowingArea.opacityProperty(), 0, easeOutInterpolator)
         );
         
         // 关闭缩放使用无过冲弹簧收束，避免退场时尺寸反向弹跳
         // 时长在原有 250ms 基础上放慢一倍
         javafx.animation.KeyFrame scaleOutKeyFrame = new javafx.animation.KeyFrame(
-            javafx.util.Duration.millis(500),
+            scaled(500),
             new javafx.animation.KeyValue(centerShowingArea.scaleXProperty(), 0.8, MotionEasing.SPRING_EXIT),
             new javafx.animation.KeyValue(centerShowingArea.scaleYProperty(), 0.8, MotionEasing.SPRING_EXIT)
         );
         
         // Black pane opacity out keyframe
         javafx.animation.KeyFrame blackPaneOutKeyFrame = new javafx.animation.KeyFrame(
-            javafx.util.Duration.millis(250),
+            scaled(250),
             new javafx.animation.KeyValue(blackPane.opacityProperty(), 0, easeOutInterpolator)
         );
         
@@ -220,7 +228,7 @@ public class PopupService {
                 showingMainArea.setEffect(null);
             });
             fadeOutTimeline.play();
-            logger.debug("Fade-out timeline started with duration 500ms");
+            logger.debug("Fade-out timeline started");
         } catch (Exception e) {
             logger.error("Error closing popup window", e);
         }

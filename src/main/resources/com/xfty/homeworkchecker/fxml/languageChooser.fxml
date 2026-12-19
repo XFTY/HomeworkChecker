@@ -1,135 +1,153 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
-<AnchorPane prefHeight="353.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xfty.homeworkchecker.controller.languageChooser" styleClass="page-root" >
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<!-- 设置 → 语言：顶部标题说明 + 居中的图标与三列语言选项按钮。
+     其余未维护语言节点保持 visible=false managed=false，仅保留控制器引用。 -->
+<VBox maxHeight="Infinity" prefHeight="433.0" prefWidth="555.0" spacing="16.0" styleClass="page-root" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xfty.homeworkchecker.controller.languageChooser">
+   <padding>
+      <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+   </padding>
    <children>
-      <HBox alignment="CENTER" layoutX="14.0" prefHeight="133.0" prefWidth="600.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+      <!-- 标题区 -->
+      <VBox spacing="3.0">
          <children>
-            <ImageView fitHeight="87.0" fitWidth="84.0" pickOnBounds="true" preserveRatio="true">
+            <Label text="%settings.language.header" styleClass="section-title" />
+            <Label text="%settings.language.description" styleClass="section-desc" />
+         </children>
+      </VBox>
+      <!-- 选择区：图标与语言按钮居中排列，纵向占据剩余空间 -->
+      <VBox alignment="CENTER" spacing="18.0" VBox.vgrow="ALWAYS">
+         <children>
+            <ImageView fitHeight="64.0" fitWidth="64.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../icon/darkness/网络.png" />
                </image>
             </ImageView>
+            <!-- 三列等宽选项网格：可见语言同为 140×40，其余语言隐藏且不占位 -->
+            <GridPane alignment="CENTER" hgap="12.0" vgap="12.0">
+               <columnConstraints>
+                  <ColumnConstraints prefWidth="140.0" />
+                  <ColumnConstraints prefWidth="140.0" />
+                  <ColumnConstraints prefWidth="140.0" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints prefHeight="40.0" />
+                  <RowConstraints prefHeight="40.0" />
+                  <RowConstraints prefHeight="40.0" />
+               </rowConstraints>
+               <children>
+                  <AnchorPane fx:id="chineseButton" prefHeight="40.0" prefWidth="140.0" styleClass="choice-item" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                     <children>
+                        <Label alignment="CENTER" text="%language.chinese.simplified" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane fx:id="traditionalChineseButton" prefHeight="40.0" prefWidth="140.0" styleClass="choice-item" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                     <children>
+                        <Label alignment="CENTER" text="%language.chinese.traditional" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane fx:id="englishButton" prefHeight="40.0" prefWidth="140.0" styleClass="choice-item" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                     <children>
+                        <Label alignment="CENTER" text="%language.english" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </AnchorPane>
+                  <!-- 以下语言按钮已隐藏，仅保留控制器 fx:id 引用 -->
+                  <AnchorPane fx:id="spanishButton" managed="false" prefHeight="40.0" prefWidth="140.0" styleClass="choice-item" visible="false" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                     <children>
+                        <Label alignment="CENTER" text="%language.spanish" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane fx:id="frenchButton" managed="false" prefHeight="40.0" prefWidth="140.0" styleClass="choice-item" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                     <children>
+                        <Label alignment="CENTER" text="%language.french" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane fx:id="arabicButton" managed="false" prefHeight="40.0" prefWidth="140.0" styleClass="choice-item" visible="false" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                     <children>
+                        <Label alignment="CENTER" text="%language.arabic" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane fx:id="russianButton" managed="false" prefHeight="40.0" prefWidth="140.0" styleClass="choice-item" visible="false" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                     <children>
+                        <Label alignment="CENTER" text="%language.russian" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane fx:id="bengaliButton" managed="false" prefHeight="40.0" prefWidth="140.0" styleClass="choice-item" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                     <children>
+                        <Label alignment="CENTER" text="%language.bengali" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane fx:id="germanButton" managed="false" prefHeight="40.0" prefWidth="140.0" styleClass="choice-item" visible="false" GridPane.columnIndex="2" GridPane.rowIndex="2">
+                     <children>
+                        <Label alignment="CENTER" text="%language.german" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane fx:id="japaneseButton" managed="false" prefHeight="40.0" prefWidth="140.0" styleClass="choice-item" visible="false" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                     <children>
+                        <Label alignment="CENTER" text="%language.japanese" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane fx:id="portugueseButton" managed="false" prefHeight="40.0" prefWidth="140.0" styleClass="choice-item" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                     <children>
+                        <Label alignment="CENTER" text="%language.portuguese" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </AnchorPane>
+               </children>
+            </GridPane>
          </children>
-      </HBox>
-      <GridPane hgap="10.0" layoutX="34.4" layoutY="148.0" prefHeight="182.0" prefWidth="513.0" vgap="10.0" AnchorPane.leftAnchor="34.0" AnchorPane.rightAnchor="53.0">
-        <columnConstraints>
-          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-        </columnConstraints>
-        <rowConstraints>
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-        </rowConstraints>
-         <children>
-            <AnchorPane fx:id="chineseButton" prefHeight="200.0" prefWidth="200.0" styleClass="choice-item">
-               <children>
-                  <Label alignment="CENTER" layoutX="63.0" layoutY="28.0" text="%language.chinese.simplified" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-                     <font>
-                        <Font size="15.0" />
-                     </font>
-                  </Label>
-               </children></AnchorPane>
-            <AnchorPane fx:id="traditionalChineseButton" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" styleClass="choice-item">
-               <children>
-                  <Label alignment="CENTER" layoutX="63.0" layoutY="28.0" text="%language.chinese.traditional" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-                     <font>
-                        <Font size="15.0" />
-                     </font>
-                  </Label>
-               </children>
-            </AnchorPane>
-            <AnchorPane fx:id="englishButton" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" styleClass="choice-item">
-               <children>
-                  <Label alignment="CENTER" layoutX="63.0" layoutY="28.0" text="%language.english" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-                     <font>
-                        <Font size="15.0" />
-                     </font>
-                  </Label>
-               </children>
-            </AnchorPane>
-            <AnchorPane fx:id="spanishButton" visible="false" managed="false" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="3" styleClass="choice-item">
-               <children>
-                  <Label alignment="CENTER" layoutX="63.0" layoutY="28.0" text="%language.spanish" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-                     <font>
-                        <Font size="15.0" />
-                     </font>
-                  </Label>
-               </children>
-            </AnchorPane>
-            <AnchorPane fx:id="frenchButton" visible="false" managed="false" prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="1" styleClass="choice-item">
-               <children>
-                  <Label alignment="CENTER" layoutX="63.0" layoutY="28.0" text="%language.french" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-                     <font>
-                        <Font size="15.0" />
-                     </font>
-                  </Label>
-               </children>
-            </AnchorPane>
-            <AnchorPane fx:id="arabicButton" visible="false" managed="false" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="choice-item">
-               <children>
-                  <Label alignment="CENTER" layoutX="63.0" layoutY="28.0" text="%language.arabic" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-                     <font>
-                        <Font size="15.0" />
-                     </font>
-                  </Label>
-               </children>
-            </AnchorPane>
-            <AnchorPane fx:id="russianButton" visible="false" managed="false" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="1" styleClass="choice-item">
-               <children>
-                  <Label alignment="CENTER" layoutX="63.0" layoutY="28.0" text="%language.russian" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-                     <font>
-                        <Font size="15.0" />
-                     </font>
-                  </Label>
-               </children>
-            </AnchorPane>
-            <AnchorPane fx:id="bengaliButton" visible="false" managed="false" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="3" GridPane.rowIndex="1" styleClass="choice-item">
-               <children>
-                  <Label alignment="CENTER" layoutX="63.0" layoutY="28.0" text="%language.bengali" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-                     <font>
-                        <Font size="15.0" />
-                     </font>
-                  </Label>
-               </children>
-            </AnchorPane>
-            <AnchorPane fx:id="germanButton" visible="false" managed="false" prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="2" styleClass="choice-item">
-               <children>
-                  <Label alignment="CENTER" layoutX="63.0" layoutY="28.0" text="%language.german" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-                     <font>
-                        <Font size="15.0" />
-                     </font>
-                  </Label>
-               </children>
-            </AnchorPane>
-            <AnchorPane fx:id="japaneseButton" visible="false" managed="false" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="2" styleClass="choice-item">
-               <children>
-                  <Label alignment="CENTER" layoutX="63.0" layoutY="28.0" text="%language.japanese" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-                     <font>
-                        <Font size="15.0" />
-                     </font>
-                  </Label>
-               </children>
-            </AnchorPane>
-            <AnchorPane fx:id="portugueseButton" visible="false" managed="false" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="2" styleClass="choice-item">
-               <children>
-                  <Label alignment="CENTER" layoutX="63.0" layoutY="28.0" text="%language.portuguese" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-                     <font>
-                        <Font size="15.0" />
-                     </font>
-                  </Label>
-               </children>
-            </AnchorPane>
-         </children>
-      </GridPane>
-      <TextArea editable="false" layoutX="36.0" layoutY="21.0" prefHeight="74.0" prefWidth="200.0" visible="false" wrapText="true" />
+      </VBox>
    </children>
-</AnchorPane>
+</VBox>

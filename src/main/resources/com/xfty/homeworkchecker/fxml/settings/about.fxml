@@ -4,7 +4,7 @@
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Font?>
-<AnchorPane prefHeight="409.0" prefWidth="550.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xfty.homeworkchecker.controller.About" styleClass="page-root" >
+<AnchorPane prefHeight="409.0" prefWidth="550.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xfty.homeworkchecker.controller.settings.SettingsAbout" styleClass="page-root" >
    <children>
       <HBox alignment="CENTER" layoutY="40.0" prefHeight="77.0" prefWidth="550.0" spacing="10.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="40.0">
          <children>
@@ -30,22 +30,9 @@
 <Label alignment="CENTER" layoutX="14.0" layoutY="190.0" text="%about.githubInfo" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="14.0" />
       <Label alignment="CENTER" layoutX="14.0" layoutY="230.0" text="%about.copyright" AnchorPane.bottomAnchor="40.0" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="14.0" />
       <Label alignment="CENTER" layoutX="14.0" text="%about.opensource" AnchorPane.bottomAnchor="15.0" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="14.0" />
-      <HBox alignment="CENTER" layoutY="260.0" prefHeight="46.0" prefWidth="550.0" spacing="20.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+<HBox alignment="CENTER" layoutY="260.0" prefHeight="46.0" prefWidth="550.0" spacing="20.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
          <children>
-            <Button mnemonicParsing="false" onMouseClicked="#onUpdateWhatButtonClicked" styleClass="functional-button" stylesheets="@../../theme/controls/button/functional-button.css" text="%about.updateLog">
-               <graphic>
-                  <ImageView fitHeight="20.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../icon/darkness/右上角箭头.png" />
-                     </image>
-                  </ImageView>
-               </graphic>
-            </Button>
-         </children>
-      </HBox>
-      <HBox alignment="CENTER" layoutY="300.0" prefHeight="46.0" prefWidth="550.0" spacing="20.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
-         <children>
-            <Button mnemonicParsing="false" onMouseClicked="#onOpenSourceLicenseButtonClicked" styleClass="functional-button" stylesheets="@../../theme/controls/button/functional-button.css" text="%about.openSourceLicense">
+            <Button mnemonicParsing="false" onMouseClicked="#onOpenSourceLicenseClicked" styleClass="functional-button" stylesheets="@../../theme/controls/button/functional-button.css" text="%about.openSourceLicense">
                <graphic>
                   <ImageView fitHeight="20.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                      <image>

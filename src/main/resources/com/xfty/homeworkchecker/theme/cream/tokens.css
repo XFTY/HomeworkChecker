@@ -1,97 +1,94 @@
 /*
- * 米白色配色令牌表。
- *
- * 与 theme/classic/tokens.css 保持同名令牌，只替换取值：
- * 结构色一律转为米白/暖灰，文字转深棕，强调色为暖棕。
- * 半透明遮罩在浅色底上改为深色泛光，保证对比度。
+ * 米白色配色令牌表（暖调浅色）。
+ * 浅色主题逻辑：近白微暖画布，抬升层级贴近纯白，中性深灰文字，暖棕仅作点缀。
  */
 .root,
 .theme-scope {
     /* ---------- 结构 ---------- */
-    -c-bg: #f7f3ea;              /* 页面底色（米白） */
-    -c-bg-raised: #f2ece0;       /* 次级面板 */
-    -c-surface: #efe9dd;         /* 控件底 */
-    -c-surface-alt: #eae3d4;     /* 正文/代码块底 */
-    -c-card: #e7e0d0;            /* 列表块/卡片容器 */
-    -c-titlebar: #e7e0d0;        /* 标题条 */
-    -c-border: #d6cdb9;          /* 常规描边 */
-    -c-border-strong: #bdae92;   /* 强调描边、滚动条滑块 */
-    -c-divider: #d6cdb9;
-    -c-selected: #dfd6c2;        /* 选中态底色 */
-    -c-selected-strong: #d3c6ab; /* 日历选中日 */
-    -c-hover: #e8e1d2;
-    -c-pressed: #d8cfbc;
-    -c-choice: #e3dbc7;          /* 选项按钮 */
-    -c-thumb-hover: #b0a289;
-    -c-button-secondary: #dfd6c2;
-    -c-button-secondary-hover: #d3c6ab;
+    -c-bg: #f5f2ec;              /* 页面底色 */
+    -c-bg-raised: #fbfaf7;       /* 次级面板 */
+    -c-surface: #ffffff;         /* 控件底 */
+    -c-surface-alt: #faf8f4;     /* 正文/代码块底 */
+    -c-card: #ffffff;            /* 卡片容器 */
+    -c-titlebar: #f8f6f1;        /* 标题条 */
+    -c-border: #e3ddd2;
+    -c-border-strong: #c7bfb0;
+    -c-divider: #ebe6dd;
+    -c-selected: #f1eadf;
+    -c-selected-strong: #e3d7c2;
+    -c-hover: #f4f0e8;
+    -c-pressed: #e8e2d6;
+    -c-choice: #f5f1e9;
+    -c-thumb-hover: #9a9285;
+    -c-button-secondary: #efeae0;
+    -c-button-secondary-hover: #e4ddd0;
 
     /* ---------- 文本 ---------- */
-    -c-text: #2f2b24;            /* 主文字（深棕） */
-    -c-text-high: #3b362d;
-    -c-text-secondary: #4a4438;
-    -c-text-muted: #6f6555;
-    -c-text-subtle: #857c6c;
-    -c-prompt: #9a9082;
+    -c-text: #262420;
+    -c-text-high: #322f2a;
+    -c-text-secondary: #45413a;
+    -c-text-muted: #69645b;
+    -c-text-subtle: #857f75;
+    -c-prompt: #99938a;
 
     /* ---------- 强调色与状态 ---------- */
-    -c-accent: #b07c3c;          /* 暖棕强调 */
-    -c-accent-soft: #b07c3c;
-    -c-accent-alt: #c08d4d;
-    -c-focus: #b07c3c;
-    -c-danger: #b3403c;
-    -c-danger-hover: #c4554f;
-    -c-danger-deep: #8f2f2b;
-    -c-danger-bright: #d9635c;
-    -c-danger-soft: #b3403c;
-    -c-danger-soft-hover: #c4554f;
-    -c-success: #5b8f4e;
-    -c-success-soft: #6d9c5d;
-    -c-success-light: #8fb682;
-    -c-warning: #c99a2e;
+    -c-accent: #a9651e;
+    -c-accent-soft: #c98a45;
+    -c-accent-alt: #b8762e;
+    -c-focus: #a9651e;
+    -c-danger: #c0392b;
+    -c-danger-hover: #c93f34;
+    -c-danger-deep: #9c2a20;
+    -c-danger-bright: #e05b4f;
+    -c-danger-soft: #c0392b;
+    -c-danger-soft-hover: #c93f34;
+    -c-success: #3a834b;
+    -c-success-soft: #57a069;
+    -c-success-light: #86c095;
+    -c-warning: #b5831c;
 
-    /* ---------- 卡片严重度底色（浅色底上的淡彩） ---------- */
-    -c-sev-info: #dfe6f2;
-    -c-sev-info-hover: #d2dcee;
-    -c-sev-warning: #f3e8cf;
-    -c-sev-warning-hover: #ecdfc0;
-    -c-sev-critical: #f2ddda;
-    -c-sev-critical-hover: #ebd0cc;
+    /* ---------- 卡片严重度底色 ---------- */
+    -c-sev-info: #e9eff6;
+    -c-sev-info-hover: #dde7f1;
+    -c-sev-warning: #f7edda;
+    -c-sev-warning-hover: #f0e2c5;
+    -c-sev-critical: #f8e2df;
+    -c-sev-critical-hover: #f2d3cf;
 
-    /* ---------- 半透明遮罩与泛光 ---------- */
-    -c-overlay: rgba(47, 43, 36, 0.55);
-    -c-tint-weak: rgba(47, 43, 36, 0.06);
-    -c-tint: rgba(47, 43, 36, 0.09);
-    -c-tint-strong: rgba(47, 43, 36, 0.16);
-    -c-tint-danger: rgba(179, 64, 60, 0.16);
-    -c-tint-accent: rgba(176, 124, 60, 0.16);
-    -c-tint-success: rgba(109, 156, 93, 0.18);
+    /* ---------- 遮罩与泛光 ---------- */
+    -c-overlay: rgba(38, 36, 32, 0.55);
+    -c-tint-weak: rgba(38, 36, 32, 0.045);
+    -c-tint: rgba(38, 36, 32, 0.07);
+    -c-tint-strong: rgba(38, 36, 32, 0.13);
+    -c-tint-danger: rgba(192, 57, 43, 0.14);
+    -c-tint-accent: rgba(169, 101, 30, 0.14);
+    -c-tint-success: rgba(87, 160, 105, 0.18);
 
     /* ---------- 更新日志/许可证 HTML ---------- */
-    -c-code-text: #4a4438;
-    -c-code-keyword: #8a5a1f;
-    -c-code-tag: #6b7f3f;
+    -c-code-text: #45413a;
+    -c-code-keyword: #965715;
+    -c-code-tag: #5a7a3d;
 
-    /* ---------- 个性化页的配色缩略图 ---------- */
-    -c-preview-window: #fffdf7;
-    -c-preview-panel: #efe9dd;
-    -c-preview-sidebar: #efe9dd;
-    -c-preview-item: #e3dbc7;
-    -c-preview-item-selected: #dfd6c2;
-    -c-preview-line: #cfc4ad;
-    -c-preview-block: #ece5d5;
-    -c-preview-border: #d6cdb9;
-    -c-preview-accent: #b07c3c;
-    -c-preview-text: #2f2b24;
+    /* ---------- 配色缩略图 ---------- */
+    -c-preview-window: #ffffff;
+    -c-preview-panel: #ffffff;
+    -c-preview-sidebar: #f7f4ee;
+    -c-preview-item: #f5f1e9;
+    -c-preview-item-selected: #ebe0cd;
+    -c-preview-line: #e3ddd2;
+    -c-preview-block: #f6f3ed;
+    -c-preview-border: #e3ddd2;
+    -c-preview-accent: #a9651e;
+    -c-preview-text: #262420;
     /* ---------- 窗口点缀与遮罩 ---------- */
-    -c-scrim: #2f2b24;
-    -c-success-strong: #5b8f4e;
-    -c-window-close: #cf5a52;
-    -c-window-min: #d4a63a;
-    -c-window-max: #58a05c;
-    -c-danger-text: #b3403c;    /* 错误标题文字 */
-    -c-shot-green-light: #6a9c5a;  /* 截屏内成功对勾渐变的亮色 */
-    -c-shot-green-dark: #3f6b37;   /* 截屏内成功对勾渐变的暗色 */
-    -c-window-max-soft: #7cb87f;   /* 关于/错误窗口的最大化点 */
-    -c-text-on-accent: #ffffff; /* 强调/危险/成功底色上的文字 */
+    -c-scrim: #262420;
+    -c-success-strong: #2e7d45;
+    -c-window-close: #e06058;
+    -c-window-min: #e0b04a;
+    -c-window-max: #4fae62;
+    -c-danger-text: #b5342a;
+    -c-shot-green-light: #6fbf8a;
+    -c-shot-green-dark: #2f6b45;
+    -c-window-max-soft: #72c485;
+    -c-text-on-accent: #ffffff;
 }

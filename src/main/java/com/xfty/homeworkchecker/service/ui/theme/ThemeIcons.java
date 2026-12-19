@@ -28,7 +28,7 @@ public final class ThemeIcons {
 
     /** 经典主题目录名 */
     private static final String DIR_DARKNESS = "darkness";
-    /** 浅色主题目录名（米白色、粉色系） */
+    /** 浅色主题目录名 */
     private static final String DIR_LIGHT = "light";
 
     private ThemeIcons() {
@@ -79,7 +79,7 @@ public final class ThemeIcons {
         if (root == null) {
             return;
         }
-        // 目录映射集中在 ThemeService.iconDirectory：经典走 darkness，浅色主题（米白/粉）走 light
+        // 目录映射集中在 ThemeService.iconDirectory：深色主题走 darkness，浅色主题走 light
         applyNode(root, ThemeService.iconDirectory(themeCode));
     }
 

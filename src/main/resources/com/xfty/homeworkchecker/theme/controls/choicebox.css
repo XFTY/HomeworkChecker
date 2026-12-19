@@ -1,117 +1,92 @@
 /*
- * 深色主题扁平化 ChoiceBox 样式
- * 使用场景：设置-字体 的作业区域字体选择框、首次启动向导的字体选择框。
- * 配色与 经典主题保持一致：页面底色 -c-bg、顶栏 -c-titlebar、强调色 -c-accent-soft。
- * 设计要点：纯色块、无渐变无阴影、统一 6px 圆角、细描边，仅用描边与底色变化表达状态。
+ * 字体选择器（FontFamilyPicker，ComboBox 派生）扁平样式。
+ * 使用场景：设置 → 字体 的作业区域字体选择框、首次启动向导的字体选择框。
+ * 配色全部引用主题令牌 -c-*（页面底色 -c-bg、控件底色 -c-surface、强调描边 -c-accent-soft）。
+ * 设计要点：
+ *   - 收起态沿用纯色块 + 细描边，无渐变、无阴影，状态靠底色与描边变化表达；
+ *   - 下拉层由 ListView 承载（不是 ContextMenu），高度由控件 visibleRowCount 封顶，
+ *     超出后显示细窄的内置滚动条，不出现上下翻页箭头；
+ *   - 列表项区分悬停、选中（含键盘移动）两种状态，文字始终保持高对比；
+ *   - 滚动条隐藏箭头按钮，只保留滑块与透明轨道。
  */
 
-/* 收起状态：比页面底色略亮一级，形成层次而不使用阴影 */
-.choice-box {
+/* ---------- 收起态按钮 ---------- */
+.font-picker {
     -fx-background-color: -c-surface;
     -fx-background-insets: 0;
     -fx-background-radius: 6px;
     -fx-border-color: -c-border;
     -fx-border-width: 1px;
     -fx-border-radius: 6px;
-    -fx-padding: 4px 8px;
+    -fx-padding: 0;
+    -fx-pref-height: 32px;
+    -fx-min-height: 32px;
     -fx-font-size: 13px;
-    /* 关闭默认的焦点发光，避免出现圆角以外的蓝色光晕，保持扁平观感 */
+    /* 关闭 Modena 默认焦点外发光，改用描边表达焦点 */
     -fx-focus-color: transparent;
     -fx-faint-focus-color: transparent;
+    -fx-effect: null;
 }
 
 /* 悬停：底色与描边各提亮一档 */
-.choice-box:hover {
+.font-picker:hover {
     -fx-background-color: -c-card;
     -fx-border-color: -c-hover;
 }
 
-/* 展开中：用强调色描边提示当前处于展开状态 */
-.choice-box:showing {
+/* 键盘焦点：用强调色描边提示当前可操作控件 */
+.font-picker:focused {
+    -fx-background-color: -c-surface;
+    -fx-border-color: -c-accent-soft;
+}
+
+/* 展开中：底色提亮并保持强调色描边 */
+.font-picker:showing {
     -fx-background-color: -c-card;
     -fx-border-color: -c-accent-soft;
 }
 
-/* 选中项文字（ChoiceBox 的内容由内部 Label 渲染，需单独指定颜色） */
-.choice-box .label {
-    -fx-text-fill: -c-text-high;
-    -fx-font-size: 13px;
-}
-
-/* 下拉箭头所在按钮：透明、无边框，悬停时不改底色以保持扁平 */
-.choice-box .open-button {
+/* 显示当前选中字体名称的按钮单元格 */
+.font-picker > .list-cell {
     -fx-background-color: transparent;
     -fx-background-insets: 0;
-    -fx-padding: 0 4px 0 6px;
+    -fx-padding: 0 8px 0 12px;
+    -fx-text-fill: -c-text-high;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER_LEFT;
 }
 
-.choice-box .open-button:hover {
+/* 下拉箭头按钮：透明底，仅保留箭头图标 */
+.font-picker > .arrow-button {
     -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0 6px 6px 0;
+    -fx-padding: 0 10px 0 4px;
 }
 
 /* 箭头图标：浅灰三角，与正文文字区分层级 */
-.choice-box .arrow {
+.font-picker > .arrow-button > .arrow {
     -fx-background-color: -c-text-muted;
     -fx-shape: "M 0 0 L 4 4 L 8 0 Z";
     -fx-padding: 2px 4px 2px 4px;
 }
 
-/* 下拉弹层容器 */
-.choice-box .context-menu,
-.choice-box-popup-menu,
-.context-menu {
-    -fx-background-color: -c-surface;
-    -fx-background-insets: 0;
-    -fx-background-radius: 6px;
-    -fx-border-color: -c-border;
-    -fx-border-width: 1px;
-    -fx-border-radius: 6px;
-    -fx-padding: 4px;
-    /* 去掉默认投影，保持与页面一致的扁平观感 */
-    -fx-effect: null;
+/* 悬停/展开时箭头文字提亮，提示可操作 */
+.font-picker:hover > .arrow-button > .arrow,
+.font-picker:showing > .arrow-button > .arrow {
+    -fx-background-color: -c-text;
 }
 
-/* 下拉项：透明底 + 圆角，靠悬停底色区分 */
-.choice-box .menu-item,
-.context-menu .menu-item {
-    -fx-background-color: transparent;
-    -fx-background-insets: 0;
-    -fx-background-radius: 4px;
-    -fx-padding: 6px 10px;
-}
-
-/* 下拉项文字 */
-.choice-box .menu-item .label,
-.context-menu .menu-item .label {
-    -fx-text-fill: -c-text-secondary;
-    -fx-font-size: 13px;
-}
-
-/* 下拉项悬停/键盘聚焦：深灰底，文字提亮 */
-.choice-box .menu-item:focused,
-.choice-box .menu-item:hover,
-.context-menu .menu-item:focused {
-    -fx-background-color: -c-border;
-}
-
-.choice-box .menu-item:focused .label,
-.choice-box .menu-item:hover .label,
-.context-menu .menu-item:focused .label {
-    -fx-text-fill: -c-text;
-}
-
-/* 下拉项按下 */
-.choice-box .menu-item:pressed {
-    -fx-background-color: -c-divider;
-}
-
-/* 禁用状态：整体降透明度，描边与文字同步变暗 */
-.choice-box:disabled {
-    -fx-opacity: 0.5;
+/* 禁用状态：整体降透明度，底色与描边同步弱化 */
+.font-picker:disabled {
+    -fx-opacity: 0.55;
     -fx-background-color: -c-surface-alt;
-    -fx-border-color: -c-card;
+    -fx-border-color: -c-border;
 }
 
-.choice-box:disabled .label {
+.font-picker:disabled > .list-cell {
     -fx-text-fill: -c-text-subtle;
 }
+
+/* 下拉列表与滚动条的样式位于 app.css：PopupControl 不继承控件级 stylesheets，
+ * 只有挂在 Scene 上的样式表才能作用到弹出的列表层。 */

@@ -12,6 +12,9 @@
     
     /* 内边距 */
     -fx-padding: 6px;
+    /* 关闭 Modena 默认焦点外发光，焦点态只保留统一的一圈描边 */
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
 }
 
 /* TextArea内部文本区域样式 */

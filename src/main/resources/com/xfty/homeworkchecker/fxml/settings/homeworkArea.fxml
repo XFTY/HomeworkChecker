@@ -1,80 +1,82 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import com.xfty.homeworkchecker.controller.settings.FontFamilyPicker?>
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
-<VBox prefWidth="462.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xfty.homeworkchecker.controller.settings.HomeworkArea" styleClass="page-root" >
-   <children>
-      <AnchorPane prefHeight="53.0" prefWidth="442.0">
-         <children>
-            <Label layoutX="14.0" layoutY="8.0" text="%settings.tip.header" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="8.0">
-               <font>
-                  <Font name="System Bold" size="15.0" />
-               </font>
-            </Label>
-            <Label layoutX="14.0" layoutY="31.0" text="%settings.tip.content" />
-         </children>
-      </AnchorPane>
-      <AnchorPane prefHeight="98.0" prefWidth="442.0">
-         <children>
-            <Label layoutX="14.0" layoutY="8.0" text="%settings.font.header" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="8.0">
-               <font>
-                  <Font name="System Bold" size="15.0" />
-               </font>
-            </Label>
-            <!-- 字体选择框：文字颜色与扁平化外观由 choicebox.css 统一控制，此处不再内联无效的 -fx-font-color -->
-            <ChoiceBox fx:id="fontFamily" layoutX="14.0" layoutY="61.0" prefHeight="30.0" prefWidth="211.0" stylesheets="@../../theme/controls/choicebox.css" />
-            <Label layoutX="14.0" layoutY="31.0" text="%settings.font.description" />
-         </children>
-      </AnchorPane>
-      <AnchorPane prefHeight="230.0" prefWidth="427.0">
-         <children>
-            <Label layoutX="14.4" layoutY="2.2" text="%settings.font.size.header" AnchorPane.leftAnchor="14.4" AnchorPane.topAnchor="2.2">
-               <font>
-                  <Font name="System Bold" size="15.0" />
-               </font>
-            </Label>
-            <Slider fx:id="editMainTextSize" layoutX="40.0" layoutY="48.0" prefHeight="14.0" prefWidth="322.0" stylesheets="@../../theme/controls/slider.css" value="30.0" AnchorPane.leftAnchor="40.0" AnchorPane.rightAnchor="40.0" />
-            <Label layoutX="14.4" layoutY="46.0" text="%settings.font.size.min" AnchorPane.leftAnchor="14.4">
-               <font>
-                  <Font size="13.0" />
-               </font>
-            </Label>
-            <Label layoutX="389.6000000000001" layoutY="46.0" text="%settings.font.size.max" AnchorPane.rightAnchor="14.399999999999977">
-               <font>
-                  <Font size="13.0" />
-               </font>
-            </Label>
-            <Label fx:id="scrollValueDisplay" layoutX="14.0" layoutY="27.0" text="%settings.font.size.current" />
-            <TextArea fx:id="editMainTest" disable="true" editable="false" layoutX="31.2" layoutY="72.0" prefHeight="149.0" prefWidth="366.0" stylesheets="@../../theme/controls/textarea/text-area-test.css" text="%settings.font.size.demo" AnchorPane.leftAnchor="31.0" AnchorPane.rightAnchor="31.0" />
-         </children>
-      </AnchorPane>
-      <AnchorPane prefHeight="170.0" prefWidth="442.0">
-         <children>
-            <Label layoutX="14.0" layoutY="8.0" text="%settings.imagecard.header" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="8.0">
-               <font>
-                  <Font name="System Bold" size="15.0" />
-               </font>
-            </Label>
-            <Label layoutX="14.0" layoutY="31.0" text="%settings.imagecard.slider.min" />
-            <Slider fx:id="imageSliderMin" layoutX="14.0" layoutY="50.0" max="500.0" min="1.0" prefHeight="14.0" prefWidth="400.0" stylesheets="@../../theme/controls/slider.css" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="14.0" />
-            <Label fx:id="imageSliderMinValue" layoutX="380.0" layoutY="28.0" text="50" AnchorPane.rightAnchor="14.0" styleClass="text-muted" >
-               <font>
-                  <Font size="13.0" />
-               </font>
-            </Label>
-            <Label layoutX="14.0" layoutY="80.0" text="%settings.imagecard.slider.max" />
-            <Slider fx:id="imageSliderMax" layoutX="14.0" layoutY="99.0" max="2000.0" min="100.0" prefHeight="14.0" prefWidth="400.0" stylesheets="@../../theme/controls/slider.css" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="14.0" />
-            <Label fx:id="imageSliderMaxValue" layoutX="380.0" layoutY="77.0" text="800" AnchorPane.rightAnchor="14.0" styleClass="text-muted" >
-               <font>
-                  <Font size="13.0" />
-               </font>
-            </Label>
-         </children>
-      </AnchorPane>
-   </children>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<!-- 设置 → 字体：分组面板承载提示、字体、字号预览与图片卡片滑块。
+     控件 ID 与事件绑定保持不变，仅调整布局层次、间距与对齐；
+     颜色统一引用 app.css 语义类与主题令牌。 -->
+<VBox prefWidth="555.0" spacing="12.0" styleClass="page-root" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xfty.homeworkchecker.controller.settings.HomeworkArea">
+   <!-- 页面外边距：与右侧内容区保持一致留白 -->
    <padding>
-      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+      <Insets bottom="14.0" left="16.0" right="16.0" top="14.0" />
    </padding>
+   <children>
+      <!-- 提示条：辅助信息置顶但不抢主设置层级 -->
+      <VBox spacing="2.0" styleClass="settings-tip">
+         <children>
+            <Label text="%settings.tip.header" styleClass="settings-tip-title" />
+            <Label text="%settings.tip.content" wrapText="true" styleClass="settings-tip-text" />
+         </children>
+      </VBox>
+      <!-- 字体选择分组：说明在上、选择器占满一行，便于显示较长字体名 -->
+      <VBox spacing="10.0" styleClass="settings-section">
+         <children>
+            <VBox spacing="3.0">
+               <children>
+                  <Label text="%settings.font.header" styleClass="section-title" />
+                  <Label text="%settings.font.description" wrapText="true" styleClass="section-desc" />
+               </children>
+            </VBox>
+            <!-- 字体下拉：高度限制在 8 行内并由内置滚动条滚动，样式见 choicebox.css -->
+            <FontFamilyPicker fx:id="fontFamily" maxWidth="Infinity" stylesheets="@../../theme/controls/choicebox.css" />
+         </children>
+      </VBox>
+      <!-- 字号与预览分组：滑块右侧显示当前值 -->
+      <VBox spacing="10.0" styleClass="settings-section">
+         <children>
+            <Label text="%settings.font.size.header" styleClass="section-title" />
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+               <children>
+                  <Slider fx:id="editMainTextSize" maxWidth="Infinity" prefHeight="20.0" stylesheets="@../../theme/controls/slider.css" value="30.0" HBox.hgrow="ALWAYS" />
+                  <Label fx:id="scrollValueDisplay" alignment="CENTER_RIGHT" minWidth="84.0" text="%settings.font.size.current" styleClass="field-value" />
+               </children>
+            </HBox>
+            <!-- 预览区锁定最小高度，避免滚屏内容被 VBox 压缩导致演示文字被裁切 -->
+            <TextArea fx:id="editMainTest" disable="true" editable="false" maxWidth="Infinity" minHeight="148.0" prefHeight="148.0" prefWidth="200.0" stylesheets="@../../theme/controls/textarea/text-area-test.css" text="%settings.font.size.demo" wrapText="true" />
+         </children>
+      </VBox>
+      <!-- 图片卡片分组：每组“标签 + 数值回显”一行，滑块单独一行且左右对齐 -->
+      <VBox spacing="10.0" styleClass="settings-section">
+         <children>
+            <Label text="%settings.imagecard.header" styleClass="section-title" />
+            <VBox spacing="4.0">
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="8.0">
+                     <children>
+                        <Label maxWidth="Infinity" text="%settings.imagecard.slider.min" styleClass="field-label" HBox.hgrow="ALWAYS" />
+                        <Label fx:id="imageSliderMinValue" text="50" styleClass="field-value" />
+                     </children>
+                  </HBox>
+                  <Slider fx:id="imageSliderMin" max="500.0" maxWidth="Infinity" min="1.0" stylesheets="@../../theme/controls/slider.css" />
+               </children>
+            </VBox>
+            <VBox spacing="4.0">
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="8.0">
+                     <children>
+                        <Label maxWidth="Infinity" text="%settings.imagecard.slider.max" styleClass="field-label" HBox.hgrow="ALWAYS" />
+                        <Label fx:id="imageSliderMaxValue" text="800" styleClass="field-value" />
+                     </children>
+                  </HBox>
+                  <Slider fx:id="imageSliderMax" max="2000.0" maxWidth="Infinity" min="100.0" stylesheets="@../../theme/controls/slider.css" />
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
 </VBox>

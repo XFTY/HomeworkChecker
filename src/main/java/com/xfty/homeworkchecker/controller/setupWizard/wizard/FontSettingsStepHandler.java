@@ -1,7 +1,7 @@
 package com.xfty.homeworkchecker.controller.setupWizard.wizard;
 
 import javafx.scene.Parent;
-import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
 import javafx.scene.control.TextArea;
@@ -24,7 +24,8 @@ public class FontSettingsStepHandler {
     }
 
     public void setupStep(Parent root, String currentFontFamily, double currentFontSize) {
-        ChoiceBox<String> fontFamilyChoice = (ChoiceBox<String>) root.lookup("#fontFamilyChoice");
+        // 字体选择器已由 ChoiceBox 换为 FontFamilyPicker（ComboBox 派生），按 ComboBox 取用即可
+        ComboBox<String> fontFamilyChoice = (ComboBox<String>) root.lookup("#fontFamilyChoice");
         Slider fontSizeSlider = (Slider) root.lookup("#fontSizeSlider");
         Label fontSizeLabel = (Label) root.lookup("#fontSizeLabel");
         TextArea fontPreview = (TextArea) root.lookup("#fontPreview");

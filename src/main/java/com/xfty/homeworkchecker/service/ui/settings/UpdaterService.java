@@ -116,20 +116,30 @@ public class UpdaterService {
         
         // 通知UI进入检查状态
         uiCallback.onChecking();
+        // 在 FX 线程先取调色板快照，后台线程只负责生成 HTML 字符串
+        final ThemePalette palette = ThemeService.palette();
         
-        // 在新线程中执行网络请求，避免阻塞UI
+        // 网络请求与 Markdown→HTML 渲染都在后台线程完成
         Thread updateThread = new Thread(() -> {
             HttpClientService httpClient = new HttpClientService();
             boolean success = httpClient.fetchAndParseLatestRelease();
+            String latestVersion = success ? httpClient.getReleaseTitle() : null;
+            String preparedHtml = null;
+            if (success && latestVersion != null && !latestVersion.isEmpty()
+                    && !Idf.softwareVersion.equals(latestVersion)) {
+                preparedHtml = generateUpdateInfoHtml(latestVersion, httpClient.getReleaseBody(), palette);
+            }
+            final String html = preparedHtml;
+            final String version = latestVersion;
             
             Platform.runLater(() -> {
                 if (success) {
-                    handleUpdateCheckSuccess(httpClient, uiCallback);
+                    handleUpdateCheckSuccess(httpClient, version, html, uiCallback);
                 } else {
                     handleUpdateCheckFailure(uiCallback);
                 }
             });
-        });
+        }, "update-check");
         
         updateThread.setDaemon(true);
         updateThread.start();
@@ -138,10 +148,12 @@ public class UpdaterService {
     /**
      * 处理更新检查成功的情况
      * @param httpClient HTTP客户端服务实例
+     * @param latestVersion 最新版本号
+     * @param preRenderedHtml 后台预渲染的更新说明 HTML，可空
      * @param uiCallback UI回调接口
      */
-    private void handleUpdateCheckSuccess(HttpClientService httpClient, UpdateCheckCallback uiCallback) {
-        String latestVersion = httpClient.getReleaseTitle();
+    private void handleUpdateCheckSuccess(HttpClientService httpClient, String latestVersion,
+                                          String preRenderedHtml, UpdateCheckCallback uiCallback) {
         String currentVersion = Idf.softwareVersion;
         
         logger.info("Current version: {}, Latest version: {}", currentVersion, latestVersion);
@@ -171,10 +183,10 @@ public class UpdaterService {
                 logger.info("Found download URL: {}", this.downloadUrl);
             }
             
-            // 在WebView中显示更新日志
-            String releaseBody = httpClient.getReleaseBody();
-            String htmlContent = generateUpdateInfoHtml(latestVersion, releaseBody);
-            
+            // 优先使用后台线程预渲染的 HTML，缺失时在当前线程兜底生成
+            String htmlContent = preRenderedHtml != null
+                    ? preRenderedHtml
+                    : generateUpdateInfoHtml(latestVersion, httpClient.getReleaseBody(), ThemeService.palette());
             uiCallback.onUpdateAvailable(latestVersion, htmlContent);
         }
     }
@@ -478,7 +490,7 @@ public class UpdaterService {
      * @param markdownContent Markdown格式的更新日志
      * @return HTML字符串
      */
-    private String generateUpdateInfoHtml(String version, String markdownContent) {
+    private String generateUpdateInfoHtml(String version, String markdownContent, ThemePalette palette) {
         // 使用CommonMark将Markdown转换为HTML
         Parser parser = Parser.builder().build();
         HtmlRenderer renderer = HtmlRenderer.builder().build();
@@ -490,8 +502,7 @@ public class UpdaterService {
             htmlBody = "<p>No release notes available.</p>";
         }
         
-        // 更新日志由 WebView 渲染，取不到 CSS 令牌，因此从主题调色板取值拼进 HTML
-        ThemePalette palette = ThemeService.palette();
+        // WebView 取不到 CSS 令牌，因此从传入的调色板快照取值拼进 HTML
         return "<!DOCTYPE html>" +
                 "<html>" +
                 "<head>" +

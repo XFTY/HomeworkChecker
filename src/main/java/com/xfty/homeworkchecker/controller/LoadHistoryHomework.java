@@ -1,6 +1,7 @@
 package com.xfty.homeworkchecker.controller;
 
 import com.xfty.homeworkchecker.service.ui.theme.ThemeService;
+import com.xfty.homeworkchecker.service.ui.motion.WindowCornerAnimator;
 import com.alibaba.fastjson2.JSONArray;
 import com.xfty.homeworkchecker.Idf;
 import com.xfty.homeworkchecker.service.ui.loadHistoryHomework.ButtonStateManagerService;
@@ -247,6 +248,8 @@ public class LoadHistoryHomework implements Initializable {
             if (Idf.isMainPageMaximized) {
                 stageNl.setMaximized(true);
             }
+            // 最大化时取消窗口圆角
+            WindowCornerAnimator.bindStage(stageNl);
 
             stageNl.setOnCloseRequest(windowEvent -> stageNl.close());
             stageNl.showAndWait();

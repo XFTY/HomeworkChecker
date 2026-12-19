@@ -32,38 +32,6 @@ public class About implements Initializable {
     private Label versionDisplayAboutPage;
 
     @FXML
-    private void onUpdateWhatButtonClicked() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/xfty/homeworkchecker/fxml/updateWhat.fxml"));
-            // Set resource bundle for internationalization
-            if (Idf.userLanguage != null && Idf.userLanguage.getString("language") != null) {
-                String languageCode = Idf.userLanguage.getString("language");
-                String[] languageParts = languageCode.split("_");
-                Locale locale = (languageParts.length == 2) ? 
-                    new Locale.Builder().setLanguage(languageParts[0]).setRegion(languageParts[1]).build() : 
-                    new Locale.Builder().setLanguage(languageParts[0]).build();
-                loader.setResources(ResourceBundle.getBundle("com/xfty/homeworkchecker/i18n/language", locale));
-            }
-            Parent root = loader.load();
-
-            Stage aboutStage = new Stage();
-            aboutStage.initModality(Modality.APPLICATION_MODAL);
-            aboutStage.setTitle(Idf.userLanguageBundle.getString("controller.about.title"));
-            Scene themedScene = new Scene(root);
-            // 弹窗按当前配色方案装配主题
-            ThemeService.apply(themedScene);
-            aboutStage.setScene(themedScene);
-            aboutStage.getIcons().add(new Image(Objects.requireNonNull(Entry.class.getResourceAsStream("icon/logo.png"))));
-            aboutStage.setResizable(false);
-
-            aboutStage.showAndWait();
-        } catch (Exception e) {
-            logger.error("Error opening about homework dialog", e);
-            e.printStackTrace(System.out);
-        }
-    }
-
-    @FXML
     private void onOpenSourceLicenseButtonClicked() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/xfty/homeworkchecker/fxml/openSourceLicence.fxml"));

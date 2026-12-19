@@ -2,13 +2,18 @@ package com.xfty.homeworkchecker.controller.settings;
 
 import com.xfty.homeworkchecker.Idf;
 import com.xfty.homeworkchecker.service.ui.settings.UpdaterService;
+import javafx.animation.FadeTransition;
+import javafx.animation.PauseTransition;
 import javafx.application.Platform;
+import javafx.concurrent.Worker;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.web.WebView;
+import javafx.util.Duration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -17,16 +22,13 @@ import java.text.MessageFormat;
 import java.util.ResourceBundle;
 
 /**
- * Updater — 更新页面控制器
- * <p>
- * 管理检查更新按钮和安装按钮的交互，通过 WebView 显示更新日志 HTML，
- * 通过 ProgressBar 显示下载进度。安装过程调用 UpdaterService 完成。
- * </p>
+ * Updater — 更新页面控制器。
+ * 更新说明的 HTML 在后台线程生成，WebView 延迟到需要时创建并异步加载。
  */
 public class Updater {
-    
+
     private static final Logger logger = LoggerFactory.getLogger(Updater.class);
-    
+
     @FXML
     private Label updaterTitle;
 
@@ -37,175 +39,240 @@ public class Updater {
     private ProgressBar updaterProcess;
 
     @FXML
-    private WebView updaterWebView;
+    private AnchorPane updaterBody;
 
     @FXML
     private Button updaterInstallNow;
 
     @FXML
     private Button updaterCheckUpdate;
-    
+
     private ResourceBundle resourceBundle;
     private UpdaterService updaterService;
-    
-    /**
-     * 初始化方法，设置按钮事件监听器
-     */
+    /** 首次展示更新说明时才创建，避免进入页面即初始化浏览器内核 */
+    private WebView updaterWebView;
+    /** 延迟到下一帧创建 WebView，先让状态文案完成绘制 */
+    private PauseTransition pendingRender;
+    /** 是否正在等待本次 WebView 加载完成，避免旧加载回调误显示 */
+    private boolean awaitingNotes;
+    /** 上次渲染的 HTML，内容相同时直接复用 */
+    private String renderedHtml;
+
+    /** 初始化：绑定按钮并进入空闲状态 */
     @FXML
     public void initialize() {
-        // 获取资源束
         if (Idf.userLanguageBundle != null) {
             this.resourceBundle = Idf.userLanguageBundle;
         }
-        
-        // 创建更新服务实例
-        this.updaterService = new UpdaterService();
-        
-        // 设置检查更新按钮点击事件
         updaterCheckUpdate.setOnAction(event -> checkForUpdates());
-        
-        // 设置安装更新按钮点击事件
         updaterInstallNow.setOnAction(event -> installUpdate());
-        
-        // 初始状态：禁用安装按钮
         updaterInstallNow.setDisable(true);
-        
-        // 设置初始空闲状态文本
         resetToIdleState();
-        
         logger.info("Updater controller initialized");
     }
-    
-    /**
-     * 检查更新的主方法
-     */
+
+    /** 延迟初始化更新服务，减少首次进入页面的耗时 */
+    private UpdaterService service() {
+        if (updaterService == null) {
+            updaterService = new UpdaterService();
+        }
+        return updaterService;
+    }
+
+    /** 延迟创建 WebView 并挂入内容区底层，加载完成后淡入 */
+    private WebView ensureWebView() {
+        if (updaterWebView == null) {
+            updaterWebView = new WebView();
+            updaterWebView.setContextMenuEnabled(false);
+            updaterWebView.setOpacity(0.0);
+            AnchorPane.setTopAnchor(updaterWebView, 23.0);
+            AnchorPane.setBottomAnchor(updaterWebView, 55.0);
+            AnchorPane.setLeftAnchor(updaterWebView, 14.0);
+            AnchorPane.setRightAnchor(updaterWebView, 14.0);
+            // 加载完成后再显示，避免渲染中途出现白屏/跳动
+            updaterWebView.getEngine().getLoadWorker().stateProperty().addListener((obs, old, state) -> {
+                if (state == Worker.State.SUCCEEDED && awaitingNotes) {
+                    awaitingNotes = false;
+                    setSubtitle(getString("updater.details"), false);
+                    FadeTransition fade = new FadeTransition(Duration.millis(140), updaterWebView);
+                    fade.setToValue(1.0);
+                    fade.play();
+                } else if (state == Worker.State.FAILED && awaitingNotes) {
+                    awaitingNotes = false;
+                    setSubtitle(getString("updater.error.parse"), true);
+                }
+            });
+            updaterBody.getChildren().add(0, updaterWebView);
+        }
+        return updaterWebView;
+    }
+
+    /** 检查更新 */
     private void checkForUpdates() {
-        updaterService.checkForUpdates(new UpdaterService.UpdateCheckCallback() {
+        service().checkForUpdates(new UpdaterService.UpdateCheckCallback() {
             @Override
             public void onChecking() {
                 updateUIStateChecking();
             }
-            
+
             @Override
             public void onUpToDate(String version) {
+                cancelPendingRender();
+                hideWebView();
                 updaterTitle.setText(getString("updater.upToDate.title"));
-                updaterSubTitle.setText(MessageFormat.format(getString("updater.upToDate.content"), version));
+                setSubtitle(MessageFormat.format(getString("updater.upToDate.content"), version), false);
                 updaterProcess.setProgress(1.0);
                 updaterInstallNow.setDisable(true);
-                
-                // 隐藏WebView
-                updaterWebView.setOpacity(0.0);
             }
-            
+
             @Override
             public void onUpdateAvailable(String version, String updateInfoHtml) {
+                cancelPendingRender();
+                hideWebView();
                 updaterTitle.setText(version);
-                updaterSubTitle.setText(getString("updater.details"));
+                setSubtitle(getString("updater.loadingDetails"), false);
                 updaterProcess.setProgress(1.0);
-                updaterInstallNow.setDisable(false); // 启用安装按钮
-                
-                // 在WebView中显示更新日志
-                updaterWebView.getEngine().loadContent(updateInfoHtml);
-                
-                // 显示WebView
-                updaterWebView.setOpacity(1.0);
+                updaterInstallNow.setDisable(false);
+                // 让标题先绘制一帧，再创建/加载 WebView
+                pendingRender = new PauseTransition(Duration.millis(40));
+                pendingRender.setOnFinished(event -> {
+                    pendingRender = null;
+                    renderUpdateNotes(updateInfoHtml);
+                });
+                pendingRender.play();
             }
-            
+
             @Override
             public void onError(String errorMessage) {
-                showErrorMessage(errorMessage);
-                resetToIdleState();
+                showInlineError(getString("updater.error.title"), errorMessage, false);
             }
         });
     }
-    
-    /**
-     * 更新UI状态为检查中
-     */
+
+    /** 异步加载更新说明 HTML；WebView 已存在时直接复用 */
+    private void renderUpdateNotes(String html) {
+        if (updaterBody.getScene() == null) {
+            return;
+        }
+        if (html.equals(renderedHtml) && updaterWebView != null) {
+            setSubtitle(getString("updater.details"), false);
+            updaterWebView.setOpacity(1.0);
+            return;
+        }
+        renderedHtml = html;
+        WebView webView = ensureWebView();
+        webView.setOpacity(0.0);
+        awaitingNotes = true;
+        webView.getEngine().loadContent(html);
+    }
+
+    /** 隐藏已有 WebView 并取消待执行渲染 */
+    private void cancelPendingRender() {
+        if (pendingRender != null) {
+            pendingRender.stop();
+            pendingRender = null;
+        }
+        awaitingNotes = false;
+    }
+
+    /** 隐藏 WebView（不销毁，便于复用） */
+    private void hideWebView() {
+        if (updaterWebView != null) {
+            updaterWebView.setOpacity(0.0);
+        }
+    }
+
+    /** 检查中状态 */
     private void updateUIStateChecking() {
+        cancelPendingRender();
+        hideWebView();
         updaterTitle.setText(getString("updater.checking"));
-        updaterSubTitle.setText(getString("updater.connecting"));
-        updaterProcess.setProgress(-1); // 不确定进度
+        setSubtitle(getString("updater.connecting"), false);
+        updaterProcess.setProgress(-1);
         updaterInstallNow.setDisable(true);
         updaterCheckUpdate.setDisable(true);
     }
-    
-    /**
-     * 重置为空闲状态
-     */
+
+    /** 空闲状态 */
     private void resetToIdleState() {
+        cancelPendingRender();
         updaterTitle.setText(getString("updater.ready"));
-        updaterSubTitle.setText(getString("updater.ready.description"));
+        setSubtitle(getString("updater.ready.description"), false);
         updaterProcess.setProgress(0.0);
         updaterCheckUpdate.setDisable(false);
     }
-    
-    /**
-     * 安装更新
-     */
+
+    /** 安装更新 */
     private void installUpdate() {
         logger.info("Install update button clicked");
-        
-        updaterService.installUpdate(new UpdaterService.InstallCallback() {
+        service().installUpdate(new UpdaterService.InstallCallback() {
             @Override
             public void onDownloadStarted() {
-                // 禁用按钮和关闭按钮
                 updaterInstallNow.setDisable(true);
                 updaterCheckUpdate.setDisable(true);
                 disableSettingsCloseButton(true);
-                
-                // 更新UI状态
                 updaterTitle.setText(getString("updater.downloading"));
-                updaterSubTitle.setText(getString("updater.calculatingTime"));
+                setSubtitle(getString("updater.calculatingTime"), false);
                 updaterProcess.setProgress(0.0);
             }
-            
+
             @Override
             public void onDownloadProgress(double progress, String remainingTimeText) {
                 updaterProcess.setProgress(progress);
                 if (remainingTimeText != null) {
-                    updaterSubTitle.setText(remainingTimeText);
+                    setSubtitle(remainingTimeText, false);
                 }
             }
-            
+
             @Override
             public void onDownloadCompleted(File installerFile) {
                 updaterTitle.setText(getString("updater.downloadComplete"));
-                updaterSubTitle.setText(getString("updater.startingInstaller"));
+                setSubtitle(getString("updater.startingInstaller"), false);
                 updaterProcess.setProgress(1.0);
-                
-                // 启用关闭按钮
                 disableSettingsCloseButton(false);
                 updaterCheckUpdate.setDisable(false);
-                
-                // 运行下载的安装包（Windows 上为 .exe 或 .msi）并退出程序
                 updaterService.runInstallerAndExit(installerFile);
             }
-            
+
             @Override
             public void onFileExists(File installerFile) {
                 updaterTitle.setText(getString("updater.fileExists"));
-                updaterSubTitle.setText(getString("updater.startingInstaller"));
+                setSubtitle(getString("updater.startingInstaller"), false);
                 updaterService.runInstallerAndExit(installerFile);
             }
-            
+
             @Override
             public void onUnsupportedPlatform() {
                 showUnsupportedPlatformAlert();
             }
-            
+
             @Override
             public void onError(String errorMessage) {
-                showErrorMessage(errorMessage);
-                resetDownloadState();
+                showInlineError(getString("updater.error.installTitle"), errorMessage, true);
             }
         });
     }
-    
-    /**
-     * 禁用/启用设置窗口关闭按钮
-     * @param disable true为禁用，false为启用
-     */
+
+    /** 在页面内显示失败原因，替代弹出式提示 */
+    private void showInlineError(String title, String detail, boolean keepInstallEnabled) {
+        cancelPendingRender();
+        hideWebView();
+        updaterTitle.setText(title);
+        setSubtitle(detail, true);
+        updaterProcess.setProgress(0.0);
+        updaterCheckUpdate.setDisable(false);
+        updaterInstallNow.setDisable(!keepInstallEnabled);
+        disableSettingsCloseButton(false);
+    }
+
+    /** 设置副标题并切换错误/普通配色 */
+    private void setSubtitle(String text, boolean error) {
+        updaterSubTitle.setText(text);
+        updaterSubTitle.getStyleClass().removeAll("text-muted", "text-danger");
+        updaterSubTitle.getStyleClass().add(error ? "text-danger" : "text-muted");
+    }
+
+    /** 禁用/启用设置窗口关闭按钮 */
     private void disableSettingsCloseButton(boolean disable) {
         if (Idf.settingsWindowCloseButton != null) {
             Platform.runLater(() -> {
@@ -215,20 +282,8 @@ public class Updater {
             });
         }
     }
-    
-    /**
-     * 重置下载状态
-     */
-    private void resetDownloadState() {
-        updaterInstallNow.setDisable(false);
-        updaterCheckUpdate.setDisable(false);
-        disableSettingsCloseButton(false);
-        updaterProcess.setProgress(0.0);
-    }
-    
-    /**
-     * 显示不支持平台的提示
-     */
+
+    /** 不支持平台的系统提示（含手动下载链接，保留弹窗） */
     private void showUnsupportedPlatformAlert() {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle(getString("updater.unsupported.title"));
@@ -236,29 +291,12 @@ public class Updater {
         alert.setContentText(getString("updater.unsupported.content"));
         alert.showAndWait();
     }
-    
-    /**
-     * 显示错误消息
-     * @param message 错误消息内容
-     */
-    private void showErrorMessage(String message) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle(getString("updater.error.title"));
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
-    }
-    
-    /**
-     * 从ResourceBundle获取字符串
-     * @param key 键名
-     * @return 对应的字符串值
-     */
+
+    /** 读取资源文案，缺失时返回 key 便于排查 */
     private String getString(String key) {
         if (resourceBundle != null && resourceBundle.containsKey(key)) {
             return resourceBundle.getString(key);
         }
-        // 如果找不到资源束或键，返回key本身
         logger.warn("Resource bundle key not found: {}", key);
         return key;
     }

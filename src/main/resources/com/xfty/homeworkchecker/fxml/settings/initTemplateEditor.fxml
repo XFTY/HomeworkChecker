@@ -1,17 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextArea?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.text.Font?>
-<AnchorPane xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xfty.homeworkchecker.controller.settings.InitTemplateEditor" styleClass="page-root" >
+<?import javafx.scene.layout.VBox?>
+<!-- 设置 → 初始内容：标题/状态说明与全宽编辑区上下排列，编辑区占据剩余高度。 -->
+<VBox maxHeight="Infinity" prefHeight="433.0" prefWidth="555.0" spacing="10.0" styleClass="page-root" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xfty.homeworkchecker.controller.settings.InitTemplateEditor">
+   <padding>
+      <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+   </padding>
    <children>
-      <Label fx:id="showDate" layoutX="14.0" layoutY="10.0" >
-         <font>
-            <Font size="21.0" />
-         </font>
-      </Label>
-      <Label fx:id="statusDisplay" layoutX="14.0" layoutY="38.0" />
-      <TextArea fx:id="editMain" wrapText="true" stylesheets="@../../theme/controls/textarea/text-area.css" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="5.0" AnchorPane.topAnchor="60.0" />
+      <!-- 标题区：沿用设置页统一的标题与说明层级 -->
+      <VBox spacing="3.0">
+         <children>
+            <Label fx:id="showDate" styleClass="section-title" />
+            <Label fx:id="statusDisplay" styleClass="section-desc" />
+         </children>
+      </VBox>
+      <!-- 模板编辑区：最小高度保证可编辑空间，随页面高度自动伸展 -->
+      <TextArea fx:id="editMain" maxHeight="Infinity" maxWidth="Infinity" minHeight="220.0" stylesheets="@../../theme/controls/textarea/text-area.css" VBox.vgrow="ALWAYS" wrapText="true" />
    </children>
-</AnchorPane>
+</VBox>
