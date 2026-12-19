@@ -1,31 +1,31 @@
 /*
- * 薄荷绿配色令牌表（冷调浅色 · 年轻活力方向）。
- * 整页为清新薄荷画布，按钮/选中态用明亮的冰薄荷绿，文字用深松绿替代近黑，
- * 强调色为鲜亮青绿；图标走 icon/light。
+ * 薄荷绿配色令牌表（冷调浅色，柔和薄荷方向）。
+ * 整页为近白微绿画布，按钮/选中态用低饱和淡薄荷绿，文字用深松绿替代近黑，
+ * 强调色为柔和青绿；图标走 icon/light。
  */
 .root,
 .theme-scope {
     /* ---------- 结构 ---------- */
-    -c-bg: #eefcf7;              /* 页面底色（薄荷画布） */
-    -c-bg-raised: #f6fffb;       /* 次级面板 */
-    -c-surface: #f9fffd;         /* 控件底 */
-    -c-surface-alt: #e6faf2;     /* 正文/代码块底 */
-    -c-card: #fbfffd;            /* 卡片容器 */
-    -c-titlebar: #e3f9f0;        /* 标题条 */
-    -c-border: #bfe9d8;
-    -c-border-strong: #6fbfa6;
-    -c-divider: #d4f3e7;
-    -c-selected: #6de3c0;        /* 选中态底色（冰薄荷绿） */
-    -c-selected-strong: #59deb8; /* 日历今天等更强选中底色 */
-    -c-hover: #80eaca;           /* 悬停底色（比按钮底色再深一档） */
-    -c-pressed: #5bdcb5;         /* 按钮按下底色 */
-    -c-choice: #96eed3;          /* 选项按钮底色 */
-    -c-thumb-hover: #66b8a1;
-    -c-button-secondary: #96eed3;
-    -c-button-secondary-hover: #80eaca;
-    /* 普通功能按钮底色/悬停：保持比页面底明显更深一档的冰薄荷色，既好分辨又明亮 */
-    -c-button-surface: #96eed3;
-    -c-button-surface-hover: #80eaca;
+    -c-bg: #f3fdf9;              /* 页面底色（淡薄荷画布） */
+    -c-bg-raised: #fafffd;       /* 次级面板 */
+    -c-surface: #fcfffe;         /* 控件底 */
+    -c-surface-alt: #eefbf5;     /* 正文/代码块底 */
+    -c-card: #fdfffe;            /* 卡片容器 */
+    -c-titlebar: #ecfaf5;        /* 标题条 */
+    -c-border: #d3eee4;
+    -c-border-strong: #8ac5b3;
+    -c-divider: #e1f4ed;
+    -c-selected: #a0e8d1;        /* 选中态底色（柔化淡薄荷绿） */
+    -c-selected-strong: #8ce1c7; /* 日历今天等更强选中底色 */
+    -c-hover: #b2efd9;           /* 悬停底色（比按钮底色再深一档） */
+    -c-pressed: #96e3cb;         /* 按钮按下底色 */
+    -c-choice: #c4f2e3;          /* 选项按钮底色 */
+    -c-thumb-hover: #7eb9a8;
+    -c-button-secondary: #c4f2e3;
+    -c-button-secondary-hover: #b2efd9;
+    /* 普通功能按钮底色/悬停：保持比页面底略深一档的淡薄荷色，既好分辨又柔和 */
+    -c-button-surface: #c4f2e3;
+    -c-button-surface-hover: #b2efd9;
 
     /* ---------- 文本（深松绿，避免近黑显沉闷） ---------- */
     -c-text: #123a33;
@@ -36,11 +36,11 @@
     -c-prompt: #7cab9f;
 
     /* ---------- 强调色与状态 ---------- */
-    /* 青绿强调色阶（色相 163°）：accent 最深用于按钮/链接，alt 次之用于悬停，soft 最亮用于描边/选中底 */
-    -c-accent: #0c7d5d;
-    -c-accent-soft: #10a279;
-    -c-accent-alt: #0f9b75;
-    -c-focus: #0c7d5d;
+    /* 青绿强调色阶（色相 163°）：accent 最深用于按钮/链接，alt 次之用于悬停，soft 用于描边/选中底 */
+    -c-accent: #10806a;
+    -c-accent-soft: #2ba287;
+    -c-accent-alt: #18927c;
+    -c-focus: #10806a;
     -c-danger: #bd3a35;
     -c-danger-hover: #c6443f;
     -c-danger-deep: #972b27;
@@ -52,13 +52,13 @@
     -c-success-light: #7cc29a;
     -c-warning: #af7d19;
 
-    /* ---------- 卡片严重度底色（马卡龙淡彩） ---------- */
-    -c-sev-info: #e5f1ff;
-    -c-sev-info-hover: #d2e7ff;
-    -c-sev-warning: #fff4d9;
-    -c-sev-warning-hover: #ffe8ba;
-    -c-sev-critical: #ffe3e3;
-    -c-sev-critical-hover: #ffcfd0;
+    /* ---------- 卡片严重度底色（更轻的淡彩） ---------- */
+    -c-sev-info: #ecf4ff;
+    -c-sev-info-hover: #dfedff;
+    -c-sev-warning: #fff7e6;
+    -c-sev-warning-hover: #fff0cf;
+    -c-sev-critical: #ffeaeb;
+    -c-sev-critical-hover: #ffdcdd;
 
     /* ---------- 遮罩与泛光（用深松绿着色，避免近黑发灰） ---------- */
     -c-overlay: rgba(18, 58, 51, 0.55);
@@ -67,35 +67,35 @@
     -c-tint-strong: rgba(18, 58, 51, 0.14);
     -c-tint-danger: rgba(200, 58, 58, 0.15);
     /* 透明度压到 0.08，保证焦点文字落在该淡底上仍有 4.5:1 对比度 */
-    -c-tint-accent: rgba(12, 125, 93, 0.08);
+    -c-tint-accent: rgba(16, 128, 106, 0.08);
     -c-tint-success: rgba(40, 160, 110, 0.18);
 
     /* ---------- 更新日志/许可证 HTML ---------- */
     -c-code-text: #285a50;
-    -c-code-keyword: #0c7d5d;
+    -c-code-keyword: #10806a;
     -c-code-tag: #1e86b0;
 
     /* ---------- 配色缩略图 ---------- */
-    -c-preview-window: #f9fffd;
-    -c-preview-panel: #e6faf2;
-    -c-preview-sidebar: #d8f7ec;
-    -c-preview-item: #c7f5e6;
-    -c-preview-item-selected: #9be9d1;
-    -c-preview-line: #bfe9d8;
-    -c-preview-block: #e8fbf4;
-    -c-preview-border: #aee3d0;
-    -c-preview-accent: #0c7d5d;
+    -c-preview-window: #fcfffe;
+    -c-preview-panel: #eefbf5;
+    -c-preview-sidebar: #e5f9f2;
+    -c-preview-item: #d6f6eb;
+    -c-preview-item-selected: #afeeda;
+    -c-preview-line: #d3eee4;
+    -c-preview-block: #f1fdf9;
+    -c-preview-border: #c2ece0;
+    -c-preview-accent: #10806a;
     -c-preview-text: #123a33;
     /* ---------- 窗口点缀与遮罩 ---------- */
     -c-scrim: #123a33;
     -c-success-strong: #227a4c;
-    -c-window-close: #ff5c7a;
-    -c-window-min: #ffc857;
-    -c-window-max: #37d6a0;
+    -c-window-close: #f56d87;
+    -c-window-min: #f3c86b;
+    -c-window-max: #4ed4ad;
     -c-danger-text: #b02e29;
-    -c-shot-green-light: #5fd6b0;
-    -c-shot-green-dark: #1c6b52;
-    -c-window-max-soft: #7ce4c0;
+    -c-shot-green-light: #74d6b8;
+    -c-shot-green-dark: #226e57;
+    -c-window-max-soft: #8de0c8;
     -c-text-on-accent: #ffffff;
     -c-text-on-accent-soft: #04271f; /* 亮薄荷强调柔色底上的深松绿文字（选中日期、复选框勾） */
 }

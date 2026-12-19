@@ -1,44 +1,45 @@
 /*
  * 暮色配色令牌表（暖调深色，炭灰底 + 琥珀强调）。
  * 层级逻辑与经典一致：画布最暗，抬升越亮；图标走 icon/darkness。
+ * 控件层（选项、次要按钮、悬停）较初版下调亮度与暖度，避免在炭灰底上显得发黄、发灰。
  */
 .root,
 .theme-scope {
     /* ---------- 结构 ---------- */
-    -c-bg: #1b1a19;              /* 窗口底色 */
-    -c-bg-raised: #222120;
-    -c-surface: #272625;
-    -c-surface-alt: #2b2a28;
-    -c-card: #302f2c;
-    -c-titlebar: #2f2d2b;
-    -c-border: #3e3c38;
-    -c-border-strong: #5d5953;
-    -c-divider: #47443f;
-    -c-selected: #3a3835;
-    -c-selected-strong: #4c3c28;
-    -c-hover: #494641;
-    -c-pressed: #151412;
-    -c-choice: #56524b;
-    -c-thumb-hover: #6f6a62;
-    -c-button-secondary: #4e4a44;
-    -c-button-secondary-hover: #605b53;
-    /* 普通功能按钮底色/悬停：深色主题沿用原 surface-alt 与 border 的取值 */
-    -c-button-surface: #2b2a28;
-    -c-button-surface-hover: #3e3c38;
+    -c-bg: #1a1918;              /* 窗口底色 */
+    -c-bg-raised: #211f1e;
+    -c-surface: #262422;
+    -c-surface-alt: #2a2826;
+    -c-card: #2f2d2a;
+    -c-titlebar: #2e2c29;
+    -c-border: #3b3834;
+    -c-border-strong: #555049;
+    -c-divider: #42403b;
+    -c-selected: #35322f;
+    -c-selected-strong: #463b2c;
+    -c-hover: #45413b;
+    -c-pressed: #151413;
+    -c-choice: #4f4a43;
+    -c-thumb-hover: #676157;
+    -c-button-secondary: #47423b;
+    -c-button-secondary-hover: #56504a;
+    /* 普通功能按钮底色/悬停：沿用 surface-alt 与 border 的取值 */
+    -c-button-surface: #2a2826;
+    -c-button-surface-hover: #3b3834;
 
     /* ---------- 文本 ---------- */
     -c-text: #ffffff;
-    -c-text-high: #ecebe7;
-    -c-text-secondary: #dcdad4;
-    -c-text-muted: #aca79f;
-    -c-text-subtle: #807b72;
-    -c-prompt: #7a756d;
+    -c-text-high: #e9e7e2;
+    -c-text-secondary: #d6d4ce;
+    -c-text-muted: #a29d95;
+    -c-text-subtle: #7d786f;
+    -c-prompt: #767168;
 
     /* ---------- 强调色与状态 ---------- */
-    -c-accent: #a55f17;
-    -c-accent-soft: #d29a55;
-    -c-accent-alt: #c28334;
-    -c-focus: #e0a04a;
+    -c-accent: #a96118;
+    -c-accent-soft: #d6a364;
+    -c-accent-alt: #c68b43;
+    -c-focus: #e3aa5e;
     -c-danger: #d64545;
     -c-danger-hover: #e25858;
     -c-danger-deep: #a83030;
@@ -50,13 +51,13 @@
     -c-success-light: #a5d6a7;
     -c-warning: #e8b552;
 
-    /* ---------- 卡片严重度底色 ---------- */
-    -c-sev-info: #253445;
-    -c-sev-info-hover: #2e4258;
-    -c-sev-warning: #4a3b22;
-    -c-sev-warning-hover: #5d4a2b;
-    -c-sev-critical: #4d2626;
-    -c-sev-critical-hover: #613030;
+    /* ---------- 卡片严重度底色（信息色改为低饱和暖蓝灰，与暖炭灰底协调） ---------- */
+    -c-sev-info: #2b3740;
+    -c-sev-info-hover: #364652;
+    -c-sev-warning: #43361f;
+    -c-sev-warning-hover: #554527;
+    -c-sev-critical: #4a2525;
+    -c-sev-critical-hover: #5c2f2f;
 
     /* ---------- 遮罩与泛光 ---------- */
     -c-overlay: rgba(0, 0, 0, 0.72);
@@ -64,25 +65,25 @@
     -c-tint: rgba(255, 255, 255, 0.1);
     -c-tint-strong: rgba(255, 255, 255, 0.18);
     -c-tint-danger: rgba(217, 74, 74, 0.22);
-    -c-tint-accent: rgba(224, 160, 74, 0.2);
+    -c-tint-accent: rgba(227, 170, 94, 0.18);
     -c-tint-success: rgba(139, 195, 74, 0.2);
 
     /* ---------- 更新日志/许可证 HTML ---------- */
-    -c-code-text: #d9d5cd;
-    -c-code-keyword: #e0a04a;
+    -c-code-text: #d6d2ca;
+    -c-code-keyword: #e3aa5e;
     -c-code-tag: #98c1d9;
 
     /* ---------- 配色缩略图 ---------- */
-    -c-preview-window: #1b1a19;
-    -c-preview-panel: #272625;
-    -c-preview-sidebar: #222120;
-    -c-preview-item: #2a2928;
-    -c-preview-item-selected: #3a3835;
-    -c-preview-line: #3e3c38;
-    -c-preview-block: #2a2928;
-    -c-preview-border: #3e3c38;
-    -c-preview-accent: #e0a04a;
-    -c-preview-text: #ecebe7;
+    -c-preview-window: #1a1918;
+    -c-preview-panel: #262422;
+    -c-preview-sidebar: #211f1e;
+    -c-preview-item: #2a2826;
+    -c-preview-item-selected: #35322f;
+    -c-preview-line: #3b3834;
+    -c-preview-block: #2a2826;
+    -c-preview-border: #3b3834;
+    -c-preview-accent: #e3aa5e;
+    -c-preview-text: #e9e7e2;
     /* ---------- 窗口点缀与遮罩 ---------- */
     -c-scrim: #000000;
     -c-success-strong: #2e8b45;

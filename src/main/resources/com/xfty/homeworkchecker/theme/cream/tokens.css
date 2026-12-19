@@ -1,30 +1,31 @@
 /*
  * 米白色配色令牌表（暖调浅色）。
  * 浅色主题逻辑：近白微暖画布，抬升层级贴近纯白，中性深灰文字，暖棕仅作点缀。
+ * 按钮/选中底色保持比页面底略深的暖米色，但整体调浅一档，避免显得厚重。
  */
 .root,
 .theme-scope {
     /* ---------- 结构 ---------- */
-    -c-bg: #f5f2ec;              /* 页面底色 */
-    -c-bg-raised: #fbfaf7;       /* 次级面板 */
+    -c-bg: #f7f5f0;              /* 页面底色 */
+    -c-bg-raised: #fcfbf9;       /* 次级面板 */
     -c-surface: #ffffff;         /* 控件底 */
-    -c-surface-alt: #faf8f4;     /* 正文/代码块底 */
+    -c-surface-alt: #fbf9f6;     /* 正文/代码块底 */
     -c-card: #ffffff;            /* 卡片容器 */
-    -c-titlebar: #f8f6f1;        /* 标题条 */
-    -c-border: #e3ddd2;
-    -c-border-strong: #c7bfb0;
-    -c-divider: #ebe6dd;
-    -c-selected: #d9c5b1;         /* 选中态底色（加深以便与页面底区分） */
-    -c-selected-strong: #e3d7c2;
-    -c-hover: #dac9b8;            /* 悬停底色（比按钮底色再深一档） */
-    -c-pressed: #d7bea6;          /* 按钮按下底色 */
-    -c-choice: #dfd3c8;           /* 选项按钮底色 */
-    -c-thumb-hover: #9a9285;
-    -c-button-secondary: #dfd3c8;
-    -c-button-secondary-hover: #dac9b8;
-    /* 普通功能按钮底色/悬停：浅色主题需明显深于页面底与纯白卡片才能分辨 */
-    -c-button-surface: #dfd3c8;
-    -c-button-surface-hover: #dac9b8;
+    -c-titlebar: #faf8f4;        /* 标题条 */
+    -c-border: #e8e2d8;
+    -c-border-strong: #cdc4b5;
+    -c-divider: #efebe3;
+    -c-selected: #e7dccd;         /* 选中态底色（略深于页面底以便区分） */
+    -c-selected-strong: #dfd0bc;
+    -c-hover: #e6d9cb;            /* 悬停底色（比按钮底色再深一档） */
+    -c-pressed: #dfcbb6;          /* 按钮按下底色 */
+    -c-choice: #ece3d8;           /* 选项按钮底色 */
+    -c-thumb-hover: #a49b8d;
+    -c-button-secondary: #ece3d8;
+    -c-button-secondary-hover: #e6d9cb;
+    /* 普通功能按钮底色/悬停：浅色主题需略深于页面底与纯白卡片才能分辨 */
+    -c-button-surface: #ece3d8;
+    -c-button-surface-hover: #e6d9cb;
 
     /* ---------- 文本 ---------- */
     -c-text: #262420;
@@ -76,12 +77,12 @@
     /* ---------- 配色缩略图 ---------- */
     -c-preview-window: #ffffff;
     -c-preview-panel: #ffffff;
-    -c-preview-sidebar: #f7f4ee;
-    -c-preview-item: #f5f1e9;
-    -c-preview-item-selected: #ebe0cd;
-    -c-preview-line: #e3ddd2;
-    -c-preview-block: #f6f3ed;
-    -c-preview-border: #e3ddd2;
+    -c-preview-sidebar: #f9f7f2;
+    -c-preview-item: #f5f1ea;
+    -c-preview-item-selected: #e8dccb;
+    -c-preview-line: #e8e2d8;
+    -c-preview-block: #f8f5f0;
+    -c-preview-border: #e8e2d8;
     -c-preview-accent: #975211;
     -c-preview-text: #262420;
     /* ---------- 窗口点缀与遮罩 ---------- */
