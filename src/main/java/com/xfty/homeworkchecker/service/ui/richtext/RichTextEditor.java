@@ -16,6 +16,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.net.URL;
+import java.util.Locale;
 import java.util.function.Function;
 
 /**
@@ -55,6 +56,21 @@ public class RichTextEditor extends VirtualizedScrollPane<StyleClassedTextArea> 
     /** 图片粘贴后插入正文的占位文本格式，与旧版右键菜单行为保持一致 */
     private static final String IMAGE_PLACEHOLDER_FORMAT = "【详见图片(%d)】";
 
+    /**
+     * 内边距基准（px）：旧 TextArea 在本项目 text-area.css 下为 1px 边框 + 6px 外层内边距
+     * + 约 1px skin 偏移，合 8px 固定基准；Modena 的 .content 再叠加按字号缩放的
+     * 0.583em（横向）/ 0.25em（纵向）内边距。
+     */
+    private static final double STANDARD_PADDING_BASE = 8.0;
+    /** 未加 text-area.css 的旧 TextArea（field-surface / 云同步公钥框）只有 1px 固定偏移 */
+    private static final double PLAIN_PADDING_BASE = 1.0;
+    /** 卡片正文编辑框：旧样式固定 padding 6 8 + content 2 0（含 skin 偏移实测约 10px） */
+    private static final double CARD_PADDING = 10.0;
+    /** Modena .content 横向内边距（em） */
+    private static final double CONTENT_PADDING_HORIZONTAL_EM = 0.583;
+    /** Modena .content 纵向内边距（em） */
+    private static final double CONTENT_PADDING_VERTICAL_EM = 0.25;
+
     /** 内部实际承载文本编辑的 RichTextFX 控件 */
     private final StyleClassedTextArea area;
 
@@ -66,6 +82,10 @@ public class RichTextEditor extends VirtualizedScrollPane<StyleClassedTextArea> 
 
     /** 当前占位提示文本（供 FXML 属性/编程式读取） */
     private String promptText;
+
+    /** 当前文本内边距（横向 / 纵向，px），按旧 TextArea 的等效内边距与字号换算 */
+    private double horizontalPadding;
+    private double verticalPadding;
 
     /** 剪贴板图片粘贴回调：接收图片，返回图片卡片编号；未设置时仅按普通文本粘贴 */
     private Function<Image, Integer> imagePasteHandler;
@@ -116,8 +136,54 @@ public class RichTextEditor extends VirtualizedScrollPane<StyleClassedTextArea> 
         area.focusedProperty().addListener((obs, wasFocused, isFocused) ->
                 pseudoClassStateChanged(FOCUS_WITHIN, Boolean.TRUE.equals(isFocused)));
 
+        // 样式类决定内边距方案（普通正文 / 无边框预览 / 卡片编辑等），FXML 与代码会在构造后再追加样式类
+        getStyleClass().addListener((javafx.collections.ListChangeListener<String>) change -> updateTextInsets());
+
         // 安装跨编辑器统一的标准编辑快捷键
         installShortcutHandler();
+        // 初始化默认字体与内边距
+        updateTextInsets();
+    }
+
+    /**
+     * 按当前字号与样式类计算并应用内边距，使其与旧版 TextArea 的实测文字边距一致：
+     * <ul>
+     *   <li>普通编辑区（旧 text-area.css）：固定 8px + 0.583em / 0.25em；</li>
+     *   <li>field-surface / plain-surface（旧无 text-area.css 的 TextArea）：固定 1px + 同比例 em；</li>
+     *   <li>card-edit-input：固定 10px（旧卡片编辑框 px 内边距）。</li>
+     * </ul>
+     * RichTextFX 的编辑区支持 -fx-padding，但 CSS 无法表达「固定 px + em」的组合，
+     * 因此随字体字号在 Java 侧计算并写入内联样式。
+     */
+    private void updateTextInsets() {
+        double fontSize = font.getSize();
+        if (getStyleClass().contains("card-edit-input")) {
+            horizontalPadding = CARD_PADDING;
+            verticalPadding = CARD_PADDING;
+        } else if (getStyleClass().contains("field-surface")
+                || getStyleClass().contains("plain-surface")) {
+            horizontalPadding = PLAIN_PADDING_BASE + CONTENT_PADDING_HORIZONTAL_EM * fontSize;
+            verticalPadding = PLAIN_PADDING_BASE + CONTENT_PADDING_VERTICAL_EM * fontSize;
+        } else {
+            horizontalPadding = STANDARD_PADDING_BASE + CONTENT_PADDING_HORIZONTAL_EM * fontSize;
+            verticalPadding = STANDARD_PADDING_BASE + CONTENT_PADDING_VERTICAL_EM * fontSize;
+        }
+        applyAreaStyle();
+    }
+
+    /**
+     * 将当前字体与内边距写入内部编辑区和占位提示标签的内联样式。
+     */
+    private void applyAreaStyle() {
+        // 字体族用引号包裹并转义，避免含空格或引号的字体名导致样式解析失败
+        String family = font.getFamily().replace("\\", "\\\\").replace("\"", "\\\"");
+        String paddingStyle = String.format(Locale.ROOT,
+                "-fx-padding: %.2fpx %.2fpx %.2fpx %.2fpx;",
+                verticalPadding, horizontalPadding, verticalPadding, horizontalPadding);
+        area.setStyle(String.format(Locale.ROOT,
+                "-fx-font-family: \"%s\"; -fx-font-size: %spx; %s",
+                family, font.getSize(), paddingStyle));
+        // 占位提示节点由 RichTextFX 按编辑区 padding 定位，无需再叠加内边距
     }
 
     /**
@@ -370,9 +436,8 @@ public class RichTextEditor extends VirtualizedScrollPane<StyleClassedTextArea> 
         this.font = font;
         // 占位提示标签与正文使用同一字体
         placeholderLabel.setFont(font);
-        // 字体族用引号包裹并转义，避免含空格或引号的字体名导致样式解析失败
-        String family = font.getFamily().replace("\\", "\\\\").replace("\"", "\\\"");
-        area.setStyle("-fx-font-family: \"" + family + "\"; -fx-font-size: " + font.getSize() + "px;");
+        // 字体变化会同时改变按 em 换算的内边距，统一重算
+        updateTextInsets();
     }
 
     /**

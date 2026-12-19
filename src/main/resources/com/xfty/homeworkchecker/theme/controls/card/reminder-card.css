@@ -256,13 +256,8 @@
     -fx-padding: 0;
 }
 
-.rich-text-editor.card-edit-input .rich-editor-area {
-    -fx-padding: 6 8;
-}
-
 .rich-text-editor.card-edit-input .rich-text-placeholder {
     -fx-text-fill: -c-prompt;
-    -fx-padding: 6 8;
 }
 
 .rich-text-editor.card-edit-input:focus-within {
@@ -271,8 +266,19 @@
 
 .rich-text-editor.card-edit-input .scroll-bar {
     -fx-background-color: transparent;
+    -fx-opacity: 0;
     -fx-pref-width: 0;
     -fx-pref-height: 0;
+    -fx-max-width: 0;
+    -fx-max-height: 0;
+}
+
+/* RichTextFX 滚动条触发器在宽高归零后仍可能溢出显示箭头，这里一并隐藏 */
+.rich-text-editor.card-edit-input .scroll-bar .increment-button,
+.rich-text-editor.card-edit-input .scroll-bar .decrement-button,
+.rich-text-editor.card-edit-input .scroll-bar .increment-arrow,
+.rich-text-editor.card-edit-input .scroll-bar .decrement-arrow {
+    -fx-opacity: 0;
 }
 
 .card-edit-text-button {

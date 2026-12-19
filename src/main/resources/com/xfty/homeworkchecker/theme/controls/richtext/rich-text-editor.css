@@ -33,10 +33,10 @@
     -fx-border-color: -c-surface-alt;
 }
 
-/* 内部编辑区：背景透明，由外层统一提供底色与圆角边框 */
+/* 内部编辑区：背景透明，由外层统一提供底色与圆角边框；
+   文字内边距需按字号还原旧 TextArea 的「固定 px + em」组合，由 RichTextEditor 在 Java 侧计算写入内联样式 */
 .rich-text-editor .rich-editor-area {
     -fx-background-color: transparent;
-    -fx-padding: 6px;
     -fx-focus-color: transparent;
     -fx-faint-focus-color: transparent;
 }
@@ -57,10 +57,9 @@
     -fx-fill: -c-selected;
 }
 
-/* 占位符文字 */
+/* 占位符文字（内边距由 RichTextEditor 按当前编辑区方案同步设置） */
 .rich-text-editor .rich-text-placeholder {
     -fx-text-fill: -c-prompt;
-    -fx-padding: 6px;
 }
 
 /* 向导等场景沿用 field-surface 语义类（更浅的底色与更大的圆角） */
