@@ -1,10 +1,10 @@
 package com.xfty.homeworkchecker.controller.setupWizard.wizard;
 
+import com.xfty.homeworkchecker.service.ui.richtext.RichTextEditor;
 import javafx.scene.Parent;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
-import javafx.scene.control.TextArea;
 import javafx.scene.text.Font;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,7 +28,7 @@ public class FontSettingsStepHandler {
         ComboBox<String> fontFamilyChoice = (ComboBox<String>) root.lookup("#fontFamilyChoice");
         Slider fontSizeSlider = (Slider) root.lookup("#fontSizeSlider");
         Label fontSizeLabel = (Label) root.lookup("#fontSizeLabel");
-        TextArea fontPreview = (TextArea) root.lookup("#fontPreview");
+        RichTextEditor fontPreview = (RichTextEditor) root.lookup("#fontPreview");
 
         if (fontFamilyChoice != null) {
             fontFamilyChoice.getItems().addAll(Font.getFamilies());
@@ -79,7 +79,7 @@ public class FontSettingsStepHandler {
         this.currentFontSize = size;
     }
 
-    private void updateFontPreview(TextArea preview, String family, double size) {
+    private void updateFontPreview(RichTextEditor preview, String family, double size) {
         if (preview != null) {
             preview.setFont(new Font(family, size));
         }

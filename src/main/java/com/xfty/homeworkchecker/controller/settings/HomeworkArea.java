@@ -2,12 +2,12 @@ package com.xfty.homeworkchecker.controller.settings;
 
 import com.xfty.homeworkchecker.Idf;
 import com.xfty.homeworkchecker.service.ui.settings.HomeworkAreaService;
+import com.xfty.homeworkchecker.service.ui.richtext.RichTextEditor;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
-import javafx.scene.control.TextArea;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -31,7 +31,7 @@ public class HomeworkArea implements Initializable {
     @FXML
     private ComboBox<String> fontFamily;
     @FXML
-    private TextArea editMainTest;
+    private RichTextEditor editMainTest;
     @FXML
     private Label scrollValueDisplay;
     @FXML

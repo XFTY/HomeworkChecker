@@ -5,8 +5,8 @@ import com.xfty.homeworkchecker.service.ui.theme.ThemeIcons;
 import com.xfty.homeworkchecker.Entry;
 import com.xfty.homeworkchecker.Idf;
 import com.xfty.homeworkchecker.service.HomeworkDatabase;
+import com.xfty.homeworkchecker.service.ui.richtext.RichTextEditor;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import org.slf4j.Logger;
@@ -24,18 +24,18 @@ public class LockService {
 
     private static final Logger logger = LoggerFactory.getLogger(LockService.class);
 
-    private final TextArea editMain;
+    private final RichTextEditor editMain;
     private final ImageView lockStatusImageView;
     private final Label lockStatusLabel;
     private final HomeworkDatabase homeworkDatabase;
 
     /**
-     * @param editMain            编辑文本区域
+     * @param editMain            富文本编辑控件
      * @param lockStatusImageView 锁状态图标
      * @param lockStatusLabel     锁状态文字标签
      * @param homeworkDatabase    数据库操作实例
      */
-    public LockService(TextArea editMain, ImageView lockStatusImageView,
+    public LockService(RichTextEditor editMain, ImageView lockStatusImageView,
                        Label lockStatusLabel, HomeworkDatabase homeworkDatabase) {
         this.editMain = editMain;
         this.lockStatusImageView = lockStatusImageView;

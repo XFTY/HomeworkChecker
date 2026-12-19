@@ -12,7 +12,7 @@ JavaFX 桌面应用，帮助教师在教室展示作业。功能：作业隐式�
 
 ## 依赖栈
 
-JavaFX 25.0.1（controls/fxml/web）、FastJSON 2.0.47、OkHttp 4.12.0、CommonMark 0.21.0、Logback 1.5.13、Commons IO 2.15.1、JUnit 5.10.0
+JavaFX 25.0.1（controls/fxml/web）、FastJSON 2.0.47、OkHttp 4.12.0、CommonMark 0.21.0、Logback 1.5.13、Commons IO 2.15.1、JUnit 5.10.0、RichTextFX 0.11.7（编辑控件，JavaFX 25 需 0.11.6+）
 
 ---
 
@@ -22,6 +22,7 @@ JavaFX 25.0.1（controls/fxml/web）、FastJSON 2.0.47、OkHttp 4.12.0、CommonM
 
 - **Model**：`Idf`（全局状态池，静态变量共享配置/语言包/缓存）
 - **View**：24 FXML + 22 CSS（6 份主题令牌 + 16 份与主题无关的控件/语义样式）
+- **编辑控件**：界面多行编辑区统一使用 `service/ui/richtext/RichTextEditor`（RichTextFX `StyleClassedTextArea` + `VirtualizedScrollPane` 封装，样式见 `theme/controls/richtext/rich-text-editor.css`）；当前保持旧版纯文本读写语义以兼容已有数据，样式类与嵌入式对象能力预留给后续富文本/公式扩展。开源许可页与错误详情两处遗留 `TextArea` 暂不切换。
 - **图标资源**：`resources/com/xfty/homeworkchecker/icon/` 下按主题分两套完整图标集——`darkness/`（白色线性图标）与 `light/`（黑色线性图标），两者文件名与子目录结构一一对应；彩色图标（`网络.png`、`card/删除.png`、`red.png`、`green.png`）两套共用且内容相同。`logo.png`、`logo-classic.png`、`background/` 不随主题变化，留在 `icon/` 根目录
 - **Controller**：`controller/` 处理 FXML 事件与 UI 状态
 - **Service**：`service/` 封装业务逻辑，`service/ui/` 按模块分子包
@@ -81,6 +82,7 @@ MainPage:
 | `HomeworkArea(Service).java` | 字体/字号/图片卡片设置，封装配置读写与 `updateConfig()` 持久化；字体选择控件为 `FontFamilyPicker`（ComboBox 派生，下拉限高并内置滚动条，样式见 `choicebox.css` + `app.css` 弹出层段） |
 | `LoadHistoryHomework.java` | 依赖 `WeekdayCalculatorService`/`HomeworkContentFetcherService`/`ButtonStateManagerService` |
 | `DataBaseEditor(Service).java` | 数据库编辑器：列表渲染、查看/删除（含图片清理）、大小计算、retentionDays 持久化 |
+| `service/ui/richtext/RichTextEditor.java` | 统一富文本编辑控件封装：主题样式、标准快捷键、右键菜单、占位符、图片粘贴、字体应用与纯文本存储兼容；被主界面/历史查看/设置页/卡片编辑/向导步骤使用 |
 | `Personalization(Service).java` | 个性化设置页：3 深 3 浅共 6 套配色卡片（经典/暮色/墨绿/米白色/粉色系/薄荷绿）选中态，theme 代码持久化到 config.json |
 | `CloudSync.java` | 云同步设置页：总开关 + 服务器连接测试（OkHttp，复用截屏成功动画反馈） |
 
