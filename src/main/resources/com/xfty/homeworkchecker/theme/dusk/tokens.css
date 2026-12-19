@@ -22,6 +22,9 @@
     -c-thumb-hover: #6f6a62;
     -c-button-secondary: #4e4a44;
     -c-button-secondary-hover: #605b53;
+    /* 普通功能按钮底色/悬停：深色主题沿用原 surface-alt 与 border 的取值 */
+    -c-button-surface: #2b2a28;
+    -c-button-surface-hover: #3e3c38;
 
     /* ---------- 文本 ---------- */
     -c-text: #ffffff;

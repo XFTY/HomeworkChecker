@@ -27,6 +27,8 @@
     -c-thumb-hover: #6a6a6a;      /* 滚动条滑块悬停 */
     -c-button-secondary: #555555; /* 次要按钮 */
     -c-button-secondary-hover: #666666;
+    -c-button-surface: #2d2d2d;   /* 普通功能按钮底色（与 -c-surface-alt 同值，独立命名便于按主题加深） */
+    -c-button-surface-hover: #3e3e3e; /* 普通功能按钮悬停底色 */
 
     /* ---------- 文本 ---------- */
     -c-text: #ffffff;             /* 主文字 */

@@ -14,14 +14,17 @@
     -c-border: #d9e5df;
     -c-border-strong: #b0c5bb;
     -c-divider: #e4eee9;
-    -c-selected: #e0f0e8;
+    -c-selected: #a3d2c4;         /* 选中态底色（加深以便与页面底区分） */
     -c-selected-strong: #cbe5d9;
-    -c-hover: #eff5f2;
-    -c-pressed: #e1ede7;
-    -c-choice: #eef5f1;
+    -c-hover: #add5c9;            /* 悬停底色（比按钮底色再深一档） */
+    -c-pressed: #93cebd;          /* 按钮按下底色 */
+    -c-choice: #c1dbd3;           /* 选项按钮底色 */
     -c-thumb-hover: #8aa298;
-    -c-button-secondary: #e8f2ed;
-    -c-button-secondary-hover: #daeae2;
+    -c-button-secondary: #c1dbd3;
+    -c-button-secondary-hover: #add5c9;
+    /* 普通功能按钮底色/悬停：浅色主题需明显深于页面底与纯白卡片才能分辨 */
+    -c-button-surface: #c1dbd3;
+    -c-button-surface-hover: #add5c9;
 
     /* ---------- 文本 ---------- */
     -c-text: #1f2a25;
