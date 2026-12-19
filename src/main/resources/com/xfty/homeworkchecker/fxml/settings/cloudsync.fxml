@@ -4,12 +4,12 @@
 <?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
-<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 <?import org.controlsfx.control.ToggleSwitch?>
+<?import com.xfty.homeworkchecker.service.ui.richtext.RichTextEditor?>
 
 <AnchorPane prefHeight="789.0" prefWidth="555.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xfty.homeworkchecker.controller.settings.CloudSync" styleClass="page-root" >
    <children>
@@ -94,7 +94,7 @@
                         <Font size="12.0" />
                      </font>
                   </Label>
-                  <TextArea layoutX="1.0" layoutY="75.0" prefHeight="161.0" promptText="在此键入您的公钥..." AnchorPane.leftAnchor="1.0" AnchorPane.rightAnchor="0.0" />
+                  <RichTextEditor layoutX="1.0" layoutY="75.0" prefHeight="161.0" promptText="在此键入您的公钥..." AnchorPane.leftAnchor="1.0" AnchorPane.rightAnchor="0.0" />
                </children>
             </AnchorPane>
          </children>

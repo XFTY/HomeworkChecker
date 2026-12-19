@@ -2,8 +2,8 @@ package com.xfty.homeworkchecker.service.ui.mainPage.editor;
 
 import com.xfty.homeworkchecker.Idf;
 import com.xfty.homeworkchecker.service.HomeworkDatabase;
+import com.xfty.homeworkchecker.service.ui.richtext.RichTextEditor;
 import javafx.application.Platform;
-import javafx.scene.control.TextArea;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -22,7 +22,7 @@ public class EditStateService {
     private static final int CHECK_INTERVAL = 5000; // 5 seconds
     
     // Component references
-    private final TextArea editMain;
+    private final RichTextEditor editMain;
     private final HomeworkDatabase homeworkDatabase;
     private final Runnable onLockModuleClicked;
     private final Supplier<Boolean> isEditingCard;
@@ -34,18 +34,18 @@ public class EditStateService {
     
     /**
      * Constructor
-     * @param editMain The text area for editing
+     * @param editMain The editor control for editing
      * @param homeworkDatabase Database manager for saving homework context
      * @param onLockModuleClicked Callback to trigger lock module action
      * @param isEditingCard Supplier returning true when a card is being edited
      */
-    public EditStateService(TextArea editMain, 
+    public EditStateService(RichTextEditor editMain,
                            HomeworkDatabase homeworkDatabase,
                            Runnable onLockModuleClicked,
                            Supplier<Boolean> isEditingCard) {
         if (editMain == null) {
             logger.error("Cannot initialize EditStateService: editMain is null");
-            throw new IllegalArgumentException("EditMain TextArea cannot be null");
+            throw new IllegalArgumentException("EditMain editor cannot be null");
         }
         if (homeworkDatabase == null) {
             logger.error("Cannot initialize EditStateService: homeworkDatabase is null");

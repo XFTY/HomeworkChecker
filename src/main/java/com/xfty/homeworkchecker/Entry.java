@@ -15,9 +15,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.xfty.homeworkchecker.service.HomeworkDatabase;
+import com.xfty.homeworkchecker.service.ui.richtext.RichTextEditor;
 import javafx.animation.FadeTransition;
 import javafx.scene.Parent;
-import javafx.scene.control.TextArea;
 import javafx.util.Duration;
 
 import java.io.File;
@@ -320,7 +320,7 @@ public class Entry extends Application {
             // 重建前先持久化旧编辑区内容，避免切换场景丢失未保存的作业
             Scene oldScene = stage.getScene();
             if (oldScene != null) {
-                TextArea editMain = (TextArea) oldScene.lookup("#editMain");
+                RichTextEditor editMain = (RichTextEditor) oldScene.lookup("#editMain");
                 if (editMain != null) {
                     HomeworkDatabase db = new HomeworkDatabase();
                     db.writeHomeworkContextByDay(editMain.getText());

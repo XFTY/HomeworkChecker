@@ -249,6 +249,32 @@
     -fx-border-color: -c-focus;
 }
 
+/* 卡片正文编辑区切换为 RichTextEditor 后的样式适配：
+   外层沿用 .card-edit-input 的底色/圆角，内部区域承接内边距、文本色与占位符，
+   并隐藏滚动条（与原 TextArea 版卡片编辑输入框保持一致）。 */
+.rich-text-editor.card-edit-input {
+    -fx-padding: 0;
+}
+
+.rich-text-editor.card-edit-input .rich-editor-area {
+    -fx-padding: 6 8;
+}
+
+.rich-text-editor.card-edit-input .rich-text-placeholder {
+    -fx-text-fill: -c-prompt;
+    -fx-padding: 6 8;
+}
+
+.rich-text-editor.card-edit-input:focus-within {
+    -fx-border-color: -c-focus;
+}
+
+.rich-text-editor.card-edit-input .scroll-bar {
+    -fx-background-color: transparent;
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+}
+
 .card-edit-text-button {
     -fx-background-color: transparent;
     -fx-text-fill: -c-text-muted;
