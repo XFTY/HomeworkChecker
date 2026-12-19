@@ -23,9 +23,9 @@
     -fx-shape: null;
 }
 
-/* 复选框选中状态的标记：用闭合的勾形路径填充白色勾；开放路径会被自动闭合而填成三角形 */
+/* 复选框选中状态的标记：用闭合的勾形路径填充；颜色取强调柔色底专用前景（按主题可为白或深色） */
 .check-box:selected .mark {
-    -fx-background-color: -c-text-on-accent;
+    -fx-background-color: -c-text-on-accent-soft;
     -fx-background-insets: 0;
     -fx-shape: "M-0.25,6.083c0.843-0.758,4.583,4.833,5.75,4.833S14.5-1.5,15.917-0.917c1.292,0.532-8.75,17.083-10.5,17.083C3,16.167-1.083,6.833-0.25,6.083z";
 }
@@ -74,7 +74,7 @@
 
 /* 不确定状态（半选状态）：闭合横条路径 + 固定坐标绘制，避免开放路径退化为零高度不可见 */
 .check-box:indeterminate .mark {
-    -fx-background-color: -c-text-on-accent;
+    -fx-background-color: -c-text-on-accent-soft;
     -fx-background-insets: 0;
     -fx-shape: "M 0.5 4.5 L 9.5 4.5 L 9.5 6.5 L 0.5 6.5 Z";
     -fx-scale-shape: false;

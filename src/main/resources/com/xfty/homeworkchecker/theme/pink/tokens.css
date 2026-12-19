@@ -1,45 +1,46 @@
 /*
- * 粉色系（樱花粉）令牌表（浅色）。
- * 近白微粉画布，草莓粉仅作强调点缀；图标走 icon/light。
+ * 粉色系（樱花粉）令牌表（浅色 · 年轻活力方向）。
+ * 整页为微粉画布，按钮/选中态用明快的糖果粉，文字用深莓紫替代近黑，
+ * 强调色为鲜亮草莓粉；图标走 icon/light。
  */
 .root,
 .theme-scope {
     /* ---------- 结构 ---------- */
-    -c-bg: #f8f5f7;              /* 页面底色 */
-    -c-bg-raised: #fdfcfd;
-    -c-surface: #ffffff;
-    -c-surface-alt: #fbf7f9;
-    -c-card: #ffffff;
-    -c-titlebar: #fbf8fa;
-    -c-border: #e9dfe4;
-    -c-border-strong: #cfbdc6;
-    -c-divider: #f0e8ec;
-    -c-selected: #e0c0ce;         /* 选中态底色（加深以便与页面底区分） */
-    -c-selected-strong: #efd2df;
-    -c-hover: #e1c4d1;            /* 悬停底色（比按钮底色再深一档） */
-    -c-pressed: #dfb7c9;          /* 按钮按下底色 */
-    -c-choice: #e3d0d8;           /* 选项按钮底色 */
-    -c-thumb-hover: #9c8792;
-    -c-button-secondary: #e3d0d8;
-    -c-button-secondary-hover: #e1c4d1;
-    /* 普通功能按钮底色/悬停：浅色主题需明显深于页面底与纯白卡片才能分辨 */
-    -c-button-surface: #e3d0d8;
-    -c-button-surface-hover: #e1c4d1;
+    -c-bg: #fff1f8;              /* 页面底色（樱花粉画布） */
+    -c-bg-raised: #fff8fc;       /* 次级面板 */
+    -c-surface: #fffafd;         /* 控件底 */
+    -c-surface-alt: #ffedf6;     /* 正文/代码块底 */
+    -c-card: #fffbfe;            /* 卡片容器 */
+    -c-titlebar: #ffe9f3;        /* 标题条 */
+    -c-border: #f5c6da;
+    -c-border-strong: #de7fa8;
+    -c-divider: #fad9e7;
+    -c-selected: #ffb3d2;        /* 选中态底色（糖果粉） */
+    -c-selected-strong: #ff9fca; /* 日历今天等更强选中底色 */
+    -c-hover: #ffc7de;           /* 悬停底色（比按钮底色再深一档） */
+    -c-pressed: #ff9ac4;         /* 按钮按下底色 */
+    -c-choice: #ffd2e4;          /* 选项按钮底色 */
+    -c-thumb-hover: #d988ad;
+    -c-button-secondary: #ffd2e4;
+    -c-button-secondary-hover: #ffc7de;
+    /* 普通功能按钮底色/悬停：保持比页面底明显更深一档的糖果粉，既好分辨又明亮 */
+    -c-button-surface: #ffd2e4;
+    -c-button-surface-hover: #ffc7de;
 
-    /* ---------- 文本 ---------- */
-    -c-text: #2a2228;
-    -c-text-high: #372e34;
-    -c-text-secondary: #4b3f46;
-    -c-text-muted: #6e6168;
-    -c-text-subtle: #8a7e85;
-    -c-prompt: #9f9399;
+    /* ---------- 文本（深莓紫，避免近黑显沉闷） ---------- */
+    -c-text: #3d1330;
+    -c-text-high: #4b1a3c;
+    -c-text-secondary: #5e2a4a;
+    -c-text-muted: #7a4262;
+    -c-text-subtle: #9c6482;
+    -c-prompt: #b88aa1;
 
     /* ---------- 强调色与状态 ---------- */
-    /* 草莓粉强调色阶（色相 333°）：accent 最深用于按钮/链接，alt 次之用于悬停，soft 最浅用于描边/选中底 */
-    -c-accent: #b6165e;
-    -c-accent-soft: #cb2a72;
-    -c-accent-alt: #c11f68;
-    -c-focus: #b6165e;
+    /* 草莓粉强调色阶（色相 333°）：accent 最深用于按钮/链接，alt 次之用于悬停，soft 最亮用于描边/选中底 */
+    -c-accent: #cb1064;
+    -c-accent-soft: #ee3f8b;
+    -c-accent-alt: #d01668;
+    -c-focus: #cb1064;
     -c-danger: #c23a4e;
     -c-danger-hover: #c94055;
     -c-danger-deep: #99263a;
@@ -51,48 +52,50 @@
     -c-success-light: #7cc0a3;
     -c-warning: #b07a1c;
 
-    /* ---------- 卡片严重度底色 ---------- */
-    -c-sev-info: #e9e9f8;
-    -c-sev-info-hover: #dddcf3;
-    -c-sev-warning: #fbeed8;
-    -c-sev-warning-hover: #f4e4c4;
-    -c-sev-critical: #fae2e7;
-    -c-sev-critical-hover: #f3d2d9;
+    /* ---------- 卡片严重度底色（马卡龙淡彩） ---------- */
+    -c-sev-info: #ede4ff;
+    -c-sev-info-hover: #dfd0ff;
+    -c-sev-warning: #fff0d4;
+    -c-sev-warning-hover: #ffe0b0;
+    -c-sev-critical: #ffe0ea;
+    -c-sev-critical-hover: #ffc9d9;
 
-    /* ---------- 遮罩与泛光 ---------- */
-    -c-overlay: rgba(43, 34, 41, 0.55);
-    -c-tint-weak: rgba(43, 34, 41, 0.045);
-    -c-tint: rgba(43, 34, 41, 0.07);
-    -c-tint-strong: rgba(43, 34, 41, 0.13);
-    -c-tint-danger: rgba(194, 58, 78, 0.14);
-    -c-tint-accent: rgba(182, 22, 94, 0.16);
-    -c-tint-success: rgba(69, 161, 128, 0.18);
+    /* ---------- 遮罩与泛光（用深莓紫着色，避免近黑发灰） ---------- */
+    -c-overlay: rgba(61, 19, 48, 0.55);
+    -c-tint-weak: rgba(61, 19, 48, 0.05);
+    -c-tint: rgba(61, 19, 48, 0.08);
+    -c-tint-strong: rgba(61, 19, 48, 0.14);
+    -c-tint-danger: rgba(214, 54, 94, 0.16);
+    /* 透明度压到 0.10，保证焦点文字落在该淡底上仍有 4.5:1 对比度 */
+    -c-tint-accent: rgba(203, 16, 100, 0.10);
+    -c-tint-success: rgba(40, 160, 110, 0.18);
 
     /* ---------- 更新日志/许可证 HTML ---------- */
-    -c-code-text: #4b3f46;
-    -c-code-keyword: #6d2a84;
-    -c-code-tag: #2f7f9e;
+    -c-code-text: #5e2a4a;
+    -c-code-keyword: #7b3cc4;
+    -c-code-tag: #1f8fc4;
 
     /* ---------- 配色缩略图 ---------- */
-    -c-preview-window: #ffffff;
-    -c-preview-panel: #ffffff;
-    -c-preview-sidebar: #f7f1f4;
-    -c-preview-item: #faf3f6;
-    -c-preview-item-selected: #f2dbe5;
-    -c-preview-line: #eadfe4;
-    -c-preview-block: #f8f2f5;
-    -c-preview-border: #e9dfe4;
-    -c-preview-accent: #b6165e;
-    -c-preview-text: #2a2228;
+    -c-preview-window: #fffafd;
+    -c-preview-panel: #fff2f9;
+    -c-preview-sidebar: #ffe0ef;
+    -c-preview-item: #ffd2e4;
+    -c-preview-item-selected: #ffb3d2;
+    -c-preview-line: #f5c6da;
+    -c-preview-block: #ffe9f3;
+    -c-preview-border: #f0b9d2;
+    -c-preview-accent: #cb1064;
+    -c-preview-text: #3d1330;
     /* ---------- 窗口点缀与遮罩 ---------- */
-    -c-scrim: #2a2228;
+    -c-scrim: #3d1330;
     -c-success-strong: #2a7d63;
-    -c-window-close: #e0566b;
-    -c-window-min: #e2b14a;
-    -c-window-max: #4dab82;
+    -c-window-close: #ff5c7a;
+    -c-window-min: #ffc857;
+    -c-window-max: #3ed49a;
     -c-danger-text: #bf2e42;
-    -c-shot-green-light: #5cb08e;
-    -c-shot-green-dark: #266b53;
-    -c-window-max-soft: #6ec09b;
+    -c-shot-green-light: #66d6ad;
+    -c-shot-green-dark: #1f6b52;
+    -c-window-max-soft: #7fe0bc;
     -c-text-on-accent: #ffffff;
+    -c-text-on-accent-soft: #2f0719; /* 亮粉强调柔色底上的深莓紫文字（选中日期、复选框勾） */
 }
