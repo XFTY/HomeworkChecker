@@ -7,8 +7,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.SplitPane;
-import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
@@ -95,10 +93,6 @@ public class CardUiService {
      * @param emptyHintLabel      空状态提示文字
      * @param cardContainer       卡片区域整体容器
      * @param cardScrollPane      卡片区域滚动面板
-     * @param showingMainArea     主显示区域
-     * @param centerShowingArea   中央弹层承载区域
-     * @param centerOutBox        弹层外部容器
-     * @param blackPane           弹层背景遮罩
      * @param mainSplitPane       主分隔面板
      * @param popupService        弹层服务
      * @param reminderCardService 卡片数据持久化服务
@@ -107,8 +101,6 @@ public class CardUiService {
     public CardUiService(
             VBox cardList, Button addCardButton, StackPane emptyPlaceholder, Label emptyHintLabel,
             VBox cardContainer, ScrollPane cardScrollPane,
-            AnchorPane showingMainArea, AnchorPane centerShowingArea,
-            VBox centerOutBox, Pane blackPane,
             SplitPane mainSplitPane,
             PopupService popupService,
             ReminderCardService reminderCardService,
@@ -122,10 +114,8 @@ public class CardUiService {
         this.fontConfig = new CardFontConfig();
         this.editSession = new CardEditSession(cardList, addCardButton);
 
-        // 确认界面：删除确认层在卡片内展示，保存确认框复用主界面的弹层容器
-        CardConfirmViews confirmViews = new CardConfirmViews(
-            popupService, showingMainArea, centerShowingArea, centerOutBox, blackPane
-        );
+        // 确认界面：删除确认层在卡片内展示，保存确认框复用 PopupService 的遮罩与容器
+        CardConfirmViews confirmViews = new CardConfirmViews(popupService);
         // 渲染器只负责只读卡片，编辑控件与确认界面由各自工厂/组件提供
         CardRenderer cardRenderer = new CardRenderer(reminderCardService, confirmViews);
 
