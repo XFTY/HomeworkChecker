@@ -23,11 +23,11 @@
     -fx-shape: null;
 }
 
-/* 复选框选中状态的标记 */
+/* 复选框选中状态的标记：绘制在强调柔色底上，统一用白勾保证对比度 */
 .check-box:selected .mark {
-    -fx-background-color: -c-text;
+    -fx-background-color: -c-text-on-accent;
     -fx-shape: "M 2 4 L 4 6 L 8 2";
-    -fx-stroke: -c-text;
+    -fx-stroke: -c-text-on-accent;
     -fx-stroke-width: 1.5;
     -fx-fill: transparent;
 }
@@ -73,6 +73,7 @@
     -fx-background-color: -c-accent-soft;
     -fx-shape: "M 0 4 L 10 4";
     -fx-stroke-width: 2px;
-    -fx-stroke: -c-text;
+    /* 半选横线落在强调柔色底上，同样使用白字令牌 */
+    -fx-stroke: -c-text-on-accent;
     -fx-fill: transparent;
 }

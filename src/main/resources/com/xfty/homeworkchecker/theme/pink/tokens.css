@@ -32,10 +32,11 @@
     -c-prompt: #9f9399;
 
     /* ---------- 强调色与状态 ---------- */
-    -c-accent: #c92a70;
-    -c-accent-soft: #e07aa8;
-    -c-accent-alt: #d64f8d;
-    -c-focus: #c92a70;
+    /* 草莓粉强调色阶（色相 333°）：accent 最深用于按钮/链接，alt 次之用于悬停，soft 最浅用于描边/选中底 */
+    -c-accent: #b6165e;
+    -c-accent-soft: #cb2a72;
+    -c-accent-alt: #c11f68;
+    -c-focus: #b6165e;
     -c-danger: #c23a4e;
     -c-danger-hover: #c94055;
     -c-danger-deep: #99263a;
@@ -61,12 +62,12 @@
     -c-tint: rgba(43, 34, 41, 0.07);
     -c-tint-strong: rgba(43, 34, 41, 0.13);
     -c-tint-danger: rgba(194, 58, 78, 0.14);
-    -c-tint-accent: rgba(201, 42, 112, 0.13);
+    -c-tint-accent: rgba(182, 22, 94, 0.16);
     -c-tint-success: rgba(69, 161, 128, 0.18);
 
     /* ---------- 更新日志/许可证 HTML ---------- */
     -c-code-text: #4b3f46;
-    -c-code-keyword: #8b3a9a;
+    -c-code-keyword: #6d2a84;
     -c-code-tag: #2f7f9e;
 
     /* ---------- 配色缩略图 ---------- */
@@ -78,7 +79,7 @@
     -c-preview-line: #eadfe4;
     -c-preview-block: #f8f2f5;
     -c-preview-border: #e9dfe4;
-    -c-preview-accent: #c92a70;
+    -c-preview-accent: #b6165e;
     -c-preview-text: #2a2228;
     /* ---------- 窗口点缀与遮罩 ---------- */
     -c-scrim: #2a2228;
