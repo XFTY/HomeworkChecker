@@ -6,7 +6,6 @@ module com.xfty.homeworkchecker {
     requires org.apache.commons.io;
     requires com.alibaba.fastjson2;
     requires java.desktop;
-    requires fastjson;
     requires okhttp3;
     requires org.commonmark;
     requires java.management;
