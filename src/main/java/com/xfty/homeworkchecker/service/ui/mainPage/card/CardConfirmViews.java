@@ -19,7 +19,6 @@ import javafx.scene.effect.GaussianBlur;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Pane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
@@ -61,31 +60,14 @@ public class CardConfirmViews {
     /** 删除确认层动画在节点属性中的键，用于快速切换时停止旧动画。 */
     private static final String DELETE_CONFIRM_ANIM_KEY = "cardDeleteConfirmAnim";
 
-    /** 弹窗服务，用于展示保存确认框。 */
+    /** 弹窗服务，用于展示与关闭保存确认框。 */
     private final PopupService popupService;
-    /** 主显示区容器，弹窗关闭时需要清除其高斯模糊效果。 */
-    private final AnchorPane showingMainArea;
-    /** 中央弹窗内容容器，弹窗关闭时需要清空其子节点。 */
-    private final AnchorPane centerShowingArea;
-    /** 弹窗外层容器，弹窗关闭时恢复其鼠标事件响应。 */
-    private final VBox centerOutBox;
-    /** 弹窗背后的黑色遮罩，关闭弹窗时将其透明度归零。 */
-    private final Pane blackPane;
 
     /**
-     * @param popupService      弹窗服务
-     * @param showingMainArea   主显示区容器（用于清除模糊效果）
-     * @param centerShowingArea 中央弹窗内容容器（用于清空弹窗内容）
-     * @param centerOutBox      弹窗外层容器（用于恢复鼠标事件响应）
-     * @param blackPane         弹窗背后的黑色遮罩
+     * @param popupService 弹窗服务
      */
-    public CardConfirmViews(PopupService popupService, AnchorPane showingMainArea,
-                            AnchorPane centerShowingArea, VBox centerOutBox, Pane blackPane) {
+    public CardConfirmViews(PopupService popupService) {
         this.popupService = popupService;
-        this.showingMainArea = showingMainArea;
-        this.centerShowingArea = centerShowingArea;
-        this.centerOutBox = centerOutBox;
-        this.blackPane = blackPane;
     }
 
     // ==================== 卡片内删除确认层 ====================
@@ -346,6 +328,25 @@ public class CardConfirmViews {
      */
     public void showSaveConfirm(Runnable onSave, Runnable onDiscard, Runnable onCancel,
                                 boolean hasFullContent) {
+        // 先让遮罩出现，再在下一帧构建确认框内容，和其他弹窗保持一致的「遮罩先行」节奏
+        popupService.showPopup(
+            () -> buildSaveConfirmRoot(onSave, onDiscard, onCancel, hasFullContent),
+            null,
+            null
+        );
+    }
+
+    /**
+     * 构建保存确认框的界面节点。
+     *
+     * @param onSave         点击「保存」时执行
+     * @param onDiscard      点击「丢弃」时执行
+     * @param onCancel       点击「取消」时执行
+     * @param hasFullContent 标题与正文是否都已填写
+     * @return 保存确认框根节点
+     */
+    private AnchorPane buildSaveConfirmRoot(Runnable onSave, Runnable onDiscard, Runnable onCancel,
+                                            boolean hasFullContent) {
         // 弹窗根容器：深色背景 + 20px 圆角，固定 400x200 便于居中展示
         AnchorPane root = new AnchorPane();
         root.getStyleClass().add("window-root");
@@ -394,21 +395,14 @@ public class CardConfirmViews {
         AnchorPane.setRightAnchor(buttonBar, 20.0);
 
         root.getChildren().addAll(titleLabel, messageLabel, buttonBar);
-
-        popupService.showPopup(root, null);
+        return root;
     }
 
     /**
      * 同步关闭保存确认框（不做淡出动画）。
-     * <p>
-     * 依次清除主区域的模糊效果、清空中央弹窗内容、恢复外层容器的鼠标响应、隐藏黑色遮罩。
-     * 用于确认框按钮回调中，需要立即关闭并继续后续操作的场景。
-     * </p>
+     * 交给 PopupService 统一停止动画并复位遮罩、模糊与面板，避免残留时间线继续改写状态。
      */
     public void hideSaveConfirmSync() {
-        showingMainArea.setEffect(null);
-        centerShowingArea.getChildren().clear();
-        centerOutBox.setMouseTransparent(true);
-        blackPane.setOpacity(0);
+        popupService.hidePopupNow();
     }
 }

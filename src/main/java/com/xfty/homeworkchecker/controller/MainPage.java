@@ -115,7 +115,6 @@ public class MainPage implements Initializable {
         cardUiService = new CardUiService(
             cardList, addCardButton, emptyPlaceholder, emptyHintLabel,
             cardContainer, cardScrollPane,
-            showingMainArea, centerShowingArea, centerOutBox, blackPane,
             mainSplitPane,
             popupService, reminderCardService,
             editMainService::onEditMainClicked

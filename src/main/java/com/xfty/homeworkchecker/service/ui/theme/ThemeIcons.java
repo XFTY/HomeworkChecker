@@ -62,6 +62,11 @@ public final class ThemeIcons {
             return;
         }
         String code = ThemeService.currentThemeCode();
+        String dir = ThemeService.iconDirectory(code);
+        // FXML 里的图标默认就是 darkness，深色主题无需强制 CSS 与遍历，省去一次无谓的开销
+        if (DIR_DARKNESS.equals(dir)) {
+            return;
+        }
         // 先跑一次 CSS，让 ScrollPane 等容器把 skin 建出来，否则遍历不到内部图标
         root.applyCss();
         apply(root, code);
@@ -113,9 +118,12 @@ public final class ThemeIcons {
     private static void applyImageView(ImageView view, String dir) {
         Object relativePath = view.getProperties().get(ICON_PATH_KEY);
         if (relativePath instanceof String path) {
+            // 目录一致时直接返回，避免重复读取图标文件创建 Image 对象
+            if (matchesDirectory(view.getImage(), dir)) {
+                return;
+            }
             Image expected = ThemeService.loadIcon(path);
-            // 目录一致时避免重复创建 Image 对象
-            if (expected != null && !matchesDirectory(view.getImage(), dir)) {
+            if (expected != null) {
                 view.setImage(expected);
             }
             return;

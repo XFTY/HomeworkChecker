@@ -7,6 +7,8 @@ import javafx.scene.Parent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
@@ -41,16 +43,32 @@ public class HistoryHomeworkService {
                 logger.debug("Applied language bundle for locale: {}", locale);
             }
 
-            Parent root = loader.load();
-            logger.info("History homework FXML loaded successfully");
-
-            popupService.showPopup(root, "#windowCloseButton");
-            logger.debug("History homework dialog popup created");
+            // 先让遮罩出现，再延迟解析历史作业界面，避免加载 FXML 时界面卡住
+            popupService.showPopup(
+                () -> loadHistoryRoot(loader),
+                "#windowCloseButton",
+                (root, closeButton) -> logger.info("History homework FXML loaded successfully")
+            );
+            logger.debug("History homework dialog popup requested with deferred content loading");
 
         } catch (Exception e) {
             logger.error("Error opening history homework dialog", e);
         }
 
         logger.debug("History homework button press handler completed");
+    }
+
+    /**
+     * 解析历史作业界面的 FXML：把受检异常包装成非受检异常，交给 PopupService 统一处理。
+     *
+     * @param loader 已配置好资源包的 FXMLLoader
+     * @return 历史作业界面根节点
+     */
+    private Parent loadHistoryRoot(FXMLLoader loader) {
+        try {
+            return loader.load();
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
     }
 }

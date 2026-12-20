@@ -1,25 +1,5 @@
 package com.xfty.homeworkchecker;
 
-import com.xfty.homeworkchecker.service.ui.theme.ThemeService;
-import com.xfty.homeworkchecker.controller.MainPage;
-import com.xfty.homeworkchecker.controller.setupWizard.SetupWizardController;
-import com.xfty.homeworkchecker.service.FileInitManager;
-import com.xfty.homeworkchecker.service.SingletonInstanceManager;
-import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
-import javafx.scene.image.Image;
-import javafx.stage.Stage;
-import org.apache.commons.io.FileUtils;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-import com.xfty.homeworkchecker.service.HomeworkDatabase;
-import javafx.animation.FadeTransition;
-import javafx.scene.Parent;
-import javafx.scene.control.TextArea;
-import javafx.util.Duration;
-
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -28,7 +8,27 @@ import java.time.LocalDate;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.ResourceBundle;
-import java.util.concurrent.ScheduledExecutorService;
+
+import org.apache.commons.io.FileUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import com.xfty.homeworkchecker.controller.MainPage;
+import com.xfty.homeworkchecker.controller.setupWizard.SetupWizardController;
+import com.xfty.homeworkchecker.service.FileInitManager;
+import com.xfty.homeworkchecker.service.HomeworkDatabase;
+import com.xfty.homeworkchecker.service.SingletonInstanceManager;
+import com.xfty.homeworkchecker.service.ui.theme.ThemeService;
+
+import javafx.animation.FadeTransition;
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.TextArea;
+import javafx.scene.image.Image;
+import javafx.stage.Stage;
+import javafx.util.Duration;
 
 
 /**
@@ -48,11 +48,12 @@ import java.util.concurrent.ScheduledExecutorService;
  * 系统日期缓存到 {@link Idf}，以及运行时（切换语言等）重建主场景
  * {@link #rebuildScene()}。</p>
  */
+@SuppressWarnings("exports") // 本类为导出包中的公开类，start(Stage) 签名引用了 javafx.graphics 的 Stage（模块未 requires transitive javafx.graphics）
 public class Entry extends Application {
     /** 日志记录器 */
     private static final Logger logger = LoggerFactory.getLogger(Entry.class);
     /** 预留的调度线程池字段，当前未在本类中使用 */
-    private ScheduledExecutorService scheduler;
+    // private ScheduledExecutorService scheduler;
     /** 主界面控制器引用，用于窗口关闭时执行资源清理 */
     private MainPage mainPageController;
     
