@@ -123,18 +123,23 @@ public class UpdaterService {
         Thread updateThread = new Thread(() -> {
             HttpClientService httpClient = new HttpClientService();
             boolean success = httpClient.fetchAndParseLatestRelease();
-            String latestVersion = success ? httpClient.getReleaseTitle() : null;
+            // 版本判断以 tag_name 为准（对应发布时的版本 tag）
+            String latestTag = success ? httpClient.getTagName() : null;
+            // 界面展示优先使用 Release 标题，标题缺失时回退为 tag
+            String releaseTitle = success ? httpClient.getReleaseTitle() : null;
+            String latestVersion = (releaseTitle != null && !releaseTitle.isEmpty()) ? releaseTitle : latestTag;
             String preparedHtml = null;
-            if (success && latestVersion != null && !latestVersion.isEmpty()
-                    && !Idf.softwareVersion.equals(latestVersion)) {
+            if (success && latestTag != null && !latestTag.isEmpty()
+                    && !Idf.softwareVersion.equals(latestTag)) {
                 preparedHtml = generateUpdateInfoHtml(latestVersion, httpClient.getReleaseBody(), palette);
             }
             final String html = preparedHtml;
             final String version = latestVersion;
+            final String tag = latestTag;
             
             Platform.runLater(() -> {
                 if (success) {
-                    handleUpdateCheckSuccess(httpClient, version, html, uiCallback);
+                    handleUpdateCheckSuccess(httpClient, tag, version, html, uiCallback);
                 } else {
                     handleUpdateCheckFailure(uiCallback);
                 }
@@ -148,30 +153,33 @@ public class UpdaterService {
     /**
      * 处理更新检查成功的情况
      * @param httpClient HTTP客户端服务实例
-     * @param latestVersion 最新版本号
+     * @param latestTag 最新 Release 的 tag 名称，用于版本比较
+     * @param latestVersion 最新版本展示名（Release 标题，标题缺失时为 tag）
      * @param preRenderedHtml 后台预渲染的更新说明 HTML，可空
      * @param uiCallback UI回调接口
      */
-    private void handleUpdateCheckSuccess(HttpClientService httpClient, String latestVersion,
-                                          String preRenderedHtml, UpdateCheckCallback uiCallback) {
+    private void handleUpdateCheckSuccess(HttpClientService httpClient, String latestTag,
+                                          String latestVersion, String preRenderedHtml,
+                                          UpdateCheckCallback uiCallback) {
         String currentVersion = Idf.softwareVersion;
         
-        logger.info("Current version: {}, Latest version: {}", currentVersion, latestVersion);
+        logger.info("Current version: {}, Latest tag: {}", currentVersion, latestTag);
         
-        if (latestVersion == null || latestVersion.isEmpty()) {
-            logger.error("Failed to parse release title");
+        // tag 缺失说明 Release 数据不完整，按解析失败处理
+        if (latestTag == null || latestTag.isEmpty()) {
+            logger.error("Failed to parse release tag");
             uiCallback.onError(getString("updater.error.parse"));
             return;
         }
         
-        // 比较版本号
-        if (currentVersion.equals(latestVersion)) {
+        // 比较版本号（当前软件版本与 Release 的 tag_name 精确比较）
+        if (currentVersion.equals(latestTag)) {
             // 已是最新版本
             logger.info("Software is up to date");
             uiCallback.onUpToDate(currentVersion);
         } else {
             // 有新版本可用
-            logger.info("New version available: {}", latestVersion);
+            logger.info("New version available: tag={}, title={}", latestTag, latestVersion);
             
             // 保存下载链接（按发布命名规则查找 Windows 平台的安装包）
             List<String> urls = httpClient.getDownloadUrls();
