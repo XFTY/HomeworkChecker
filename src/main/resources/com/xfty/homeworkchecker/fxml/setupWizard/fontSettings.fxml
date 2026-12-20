@@ -4,10 +4,10 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Slider?>
-<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+<?import com.xfty.homeworkchecker.service.ui.richtext.RichTextEditor?>
 <AnchorPane prefHeight="470.0" prefWidth="840.0" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" styleClass="bg-transparent" >
    <children>
       <VBox alignment="TOP_CENTER" prefHeight="470.0" prefWidth="840.0" spacing="15.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
@@ -34,7 +34,7 @@
                   <Font size="13.0" />
                </font>
             </Label>
-            <TextArea fx:id="fontPreview" disable="true" editable="false" prefHeight="120.0" prefWidth="500.0" text="%setup.font.preview" wrapText="true" styleClass="field-surface" />
+            <RichTextEditor fx:id="fontPreview" disable="true" editable="false" prefHeight="120.0" prefWidth="500.0" text="%setup.font.preview" styleClass="field-surface" />
          </children>
          <padding>
             <Insets bottom="20.0" left="40.0" right="40.0" top="20.0" />

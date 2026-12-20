@@ -3,11 +3,11 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.SplitPane?>
-<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Font?>
+<?import com.xfty.homeworkchecker.service.ui.richtext.RichTextEditor?>
 <AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xfty.homeworkchecker.controller.HistoryHomeworkChecker" styleClass="page-root" >
    <children>
       <Label fx:id="showDate" layoutX="14.0" layoutY="10.0" text="%history.date" >
@@ -18,7 +18,7 @@
       <Label fx:id="statusDisplay" layoutX="14.0" layoutY="38.0" text="%history.readonly" />
       <SplitPane fx:id="mainSplitPane" dividerPositions="0.65" stylesheets="@../theme/controls/splitPane/main-split-pane.css" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="5.0" AnchorPane.topAnchor="60.0">
          <items>
-            <TextArea fx:id="editMain" editable="false" stylesheets="@../theme/controls/textarea/text-area.css" wrapText="true" />
+            <RichTextEditor fx:id="editMain" editable="false" />
             <VBox fx:id="cardContainer" managed="false" stylesheets="@../theme/controls/card/reminder-card.css" visible="false" styleClass="panel-raised" >
                <children>
                   <StackPane VBox.vgrow="ALWAYS">

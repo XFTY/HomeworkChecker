@@ -94,6 +94,12 @@
             <artifactId>controlsfx</artifactId>
             <version>11.2.1</version>
         </dependency>
+        <!-- RichTextFX：主编辑区及各文本编辑控件（0.11.6+ 才兼容 JavaFX 25） -->
+        <dependency>
+            <groupId>org.fxmisc.richtext</groupId>
+            <artifactId>richtextfx</artifactId>
+            <version>0.11.7</version>
+        </dependency>
     </dependencies>
 
     <build>

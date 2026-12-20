@@ -1,49 +1,55 @@
 package com.xfty.homeworkchecker.service.ui.mainPage.editor;
 
 import com.xfty.homeworkchecker.Idf;
+import com.xfty.homeworkchecker.service.ui.richtext.RichTextEditor;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.SeparatorMenuItem;
-import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
 import javafx.scene.input.Clipboard;
-import javafx.scene.input.ContextMenuEvent;
-import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyEvent;
-import javafx.scene.input.MouseEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.function.Function;
 
+/**
+ * ContextMenuHelper —— 主编辑区右键菜单助手。
+ * <p>
+ * 负责构建剪切/复制/粘贴/粘贴图片/删除/全选菜单项，并按当前锁定状态与剪贴板内容
+ * 动态启用或禁用菜单项。图片粘贴回调同时注入 {@link RichTextEditor}，
+ * 由编辑器在 Ctrl+V 与右键“粘贴图片”时统一触发。
+ * </p>
+ * <p>
+ * 右键菜单通过 RichTextFX 的 {@code setContextMenu} 注册：ContextMenuEvent 不冒泡，
+ * 由内部编辑区的键盘/鼠标行为直接在右键位置弹出，弹层样式表随内部编辑区继承。
+ * </p>
+ */
 public class ContextMenuHelper {
 
     private static final Logger logger = LoggerFactory.getLogger(ContextMenuHelper.class);
 
-    private final TextArea editMain;
-    private final Function<Image, Integer> imagePasteHandler;
+    /** 主编辑区（RichTextEditor 封装控件） */
+    private final RichTextEditor editMain;
+    /** 自定义右键菜单 */
     private ContextMenu contextMenu;
 
-    public ContextMenuHelper(TextArea editMain, Function<Image, Integer> imagePasteHandler) {
+    /**
+     * 构造右键菜单助手。
+     *
+     * @param editMain          主编辑区控件
+     * @param imagePasteHandler 图片粘贴回调
+     */
+    public ContextMenuHelper(RichTextEditor editMain, Function<Image, Integer> imagePasteHandler) {
         this.editMain = editMain;
-        this.imagePasteHandler = imagePasteHandler;
-    }
-
-    public void setupKeyPressHandler() {
-        if (editMain == null) {
-            logger.warn("Cannot setup key press handler: editMain is null");
-            return;
+        if (editMain != null) {
+            // Ctrl+V 的图片粘贴由 RichTextEditor 统一登记回调，避免菜单与快捷键各写一套
+            editMain.setImagePasteHandler(imagePasteHandler);
         }
-
-        editMain.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
-            if (event.isControlDown() && event.getCode() == KeyCode.V) {
-                handleImagePaste(event);
-            }
-        });
-
-        logger.debug("Key press handler registered for editMain");
     }
 
+    /**
+     * 创建并注册右键菜单；菜单即将弹出时按当前状态刷新各项可用性。
+     */
     public void setupContextMenu() {
         if (editMain == null) {
             logger.warn("Cannot setup context menu: editMain is null");
@@ -52,6 +58,7 @@ public class ContextMenuHelper {
 
         contextMenu = new ContextMenu();
         contextMenu.getStyleClass().add("edit-main-context-menu");
+        contextMenu.setAutoHide(true);
 
         MenuItem cutItem = new MenuItem();
         MenuItem copyItem = new MenuItem();
@@ -70,7 +77,7 @@ public class ContextMenuHelper {
         cutItem.setOnAction(e -> editMain.cut());
         copyItem.setOnAction(e -> editMain.copy());
         pasteItem.setOnAction(e -> editMain.paste());
-        pasteImageItem.setOnAction(e -> handleImagePasteFromClipboard());
+        pasteImageItem.setOnAction(e -> editMain.pasteImageFromClipboard());
         deleteItem.setOnAction(e -> editMain.replaceSelection(""));
         selectAllItem.setOnAction(e -> editMain.selectAll());
 
@@ -79,7 +86,8 @@ public class ContextMenuHelper {
             new SeparatorMenuItem(), deleteItem, selectAllItem
         );
 
-        editMain.addEventHandler(ContextMenuEvent.CONTEXT_MENU_REQUESTED, event -> {
+        // 每次弹出前根据锁定状态、选区与剪贴板内容刷新菜单项可用性
+        contextMenu.setOnShowing(event -> {
             boolean hasSelection = !editMain.getSelectedText().isEmpty();
             boolean editable = Idf.isEditable;
             Clipboard clipboard = Clipboard.getSystemClipboard();
@@ -92,21 +100,20 @@ public class ContextMenuHelper {
             pasteImageItem.setDisable(!editable || !hasImage);
             deleteItem.setDisable(!editable || !hasSelection);
             selectAllItem.setDisable(editMain.getText().isEmpty());
-
-            editMain.requestFocus();
-            contextMenu.show(editMain, event.getScreenX(), event.getScreenY());
-            event.consume();
         });
 
-        editMain.addEventFilter(MouseEvent.MOUSE_PRESSED, event -> {
-            if (contextMenu.isShowing()) {
-                contextMenu.hide();
-            }
-        });
-
+        // 交给 RichTextFX 的编辑区行为在右键位置自动弹出（同时会请求编辑区焦点）
+        editMain.setContextMenu(contextMenu);
         logger.debug("Context menu initialized for editMain");
     }
 
+    /**
+     * 读取右键菜单文案：优先使用当前语言包，缺失时使用中文回退值。
+     *
+     * @param key      语言包键
+     * @param fallback 回退文案
+     * @return 菜单项显示文本
+     */
     private String ctxMenuText(String key, String fallback) {
         if (Idf.userLanguageBundle != null && Idf.userLanguageBundle.containsKey(key)) {
             return Idf.userLanguageBundle.getString(key);
@@ -114,39 +121,17 @@ public class ContextMenuHelper {
         return fallback;
     }
 
+    /**
+     * 判断剪贴板是否包含有效图片。
+     *
+     * @param clipboard 系统剪贴板
+     * @return true 表示存在宽高大于 0 的图片
+     */
     private boolean hasClipboardImage(Clipboard clipboard) {
         if (clipboard.hasImage()) {
             return true;
         }
         Image image = clipboard.getImage();
         return image != null && image.getWidth() > 0 && image.getHeight() > 0;
-    }
-
-    private void handleImagePaste(KeyEvent event) {
-        if (handleImagePasteFromClipboard()) {
-            event.consume();
-        }
-    }
-
-    private boolean handleImagePasteFromClipboard() {
-        if (!Idf.isEditable || imagePasteHandler == null) {
-            return false;
-        }
-        Clipboard clipboard = Clipboard.getSystemClipboard();
-        Image image = clipboard.getImage();
-        if (image == null || image.getWidth() <= 0 || image.getHeight() <= 0) {
-            return false;
-        }
-        Integer number = imagePasteHandler.apply(image);
-        if (number != null) {
-            int pos = editMain.getCaretPosition();
-            String text = "【详见图片(" + number + ")】";
-            editMain.insertText(pos, text);
-            editMain.positionCaret(pos + text.length());
-            editMain.requestFocus();
-            logger.info("Image pasted as card #{}, inserted placeholder at position {}", number, pos);
-            return true;
-        }
-        return false;
     }
 }

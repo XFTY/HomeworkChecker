@@ -1,9 +1,9 @@
 package com.xfty.homeworkchecker.service.ui.mainPage.page;
 
 import com.xfty.homeworkchecker.Idf;
+import com.xfty.homeworkchecker.service.ui.richtext.RichTextEditor;
 import javafx.application.Platform;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
 import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 import org.slf4j.Logger;
@@ -19,7 +19,7 @@ public class WindowListener {
     
     // UI 组件引用
     private final Label titleLabel;
-    private final TextArea editMain;
+    private final RichTextEditor editMain;
     private final Runnable onLockModuleCallback;
     
     // 窗口引用
@@ -31,14 +31,14 @@ public class WindowListener {
      * @param editMain 编辑区域，用于添加键盘监听
      * @param onLockModuleCallback 锁定模块回调方法
      */
-    public WindowListener(Label titleLabel, TextArea editMain, Runnable onLockModuleCallback) {
+    public WindowListener(Label titleLabel, RichTextEditor editMain, Runnable onLockModuleCallback) {
         if (titleLabel == null) {
             logger.error("Cannot initialize WindowListener: titleLabel is null");
             throw new IllegalArgumentException("Title label cannot be null");
         }
         if (editMain == null) {
             logger.error("Cannot initialize WindowListener: editMain is null");
-            throw new IllegalArgumentException("Edit main TextArea cannot be null");
+            throw new IllegalArgumentException("Edit main editor cannot be null");
         }
         if (onLockModuleCallback == null) {
             logger.error("Cannot initialize WindowListener: onLockModuleCallback is null");

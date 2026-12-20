@@ -3,7 +3,7 @@ package com.xfty.homeworkchecker.service.ui.settings;
 import com.alibaba.fastjson2.JSONObject;
 import com.xfty.homeworkchecker.Idf;
 import com.xfty.homeworkchecker.service.HomeworkDatabase;
-import javafx.scene.control.TextArea;
+import com.xfty.homeworkchecker.service.ui.richtext.RichTextEditor;
 import javafx.scene.text.Font;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -113,7 +113,7 @@ public class HomeworkAreaService {
     /**
      * 将当前默认字体与指定字号应用到预览文本区
      */
-    public void applyPreviewFont(TextArea textArea, double size) {
+    public void applyPreviewFont(RichTextEditor textArea, double size) {
         textArea.setFont(new Font(getDefaultFontFamily(), size));
     }
 

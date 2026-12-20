@@ -1,6 +1,7 @@
 package com.xfty.homeworkchecker.controller.setupWizard;
 
 import com.xfty.homeworkchecker.service.ui.theme.ThemeService;
+import com.xfty.homeworkchecker.service.ui.richtext.RichTextEditor;
 import com.xfty.homeworkchecker.Entry;
 import com.xfty.homeworkchecker.controller.setupWizard.wizard.FinishStepHandler;
 import com.xfty.homeworkchecker.controller.setupWizard.wizard.FontSettingsStepHandler;
@@ -18,6 +19,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
+import javafx.scene.text.Font;
 import javafx.util.Duration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -163,7 +165,7 @@ public class SetupWizardController implements Initializable {
         } else if (currentStep == 3) {
             Parent root = contentArea.getChildren().size() > 0 ? (Parent) contentArea.getChildren().get(0) : null;
             if (root != null) {
-                TextArea templateText = (TextArea) root.lookup("#templateText");
+                RichTextEditor templateText = (RichTextEditor) root.lookup("#templateText");
                 if (templateText != null) {
                     initTemplate = templateText.getText();
                 }
@@ -215,8 +217,10 @@ public class SetupWizardController implements Initializable {
     }
 
     private void setupInitialTemplateStep(Parent root) {
-        TextArea templateText = (TextArea) root.lookup("#templateText");
+        RichTextEditor templateText = (RichTextEditor) root.lookup("#templateText");
         if (templateText != null) {
+            // 原 FXML 中 TextArea 的 15px 字号由 <font> 子元素提供，切换控件后在此显式设置
+            templateText.setFont(new Font(15));
             templateText.setText(initTemplate);
         }
     }

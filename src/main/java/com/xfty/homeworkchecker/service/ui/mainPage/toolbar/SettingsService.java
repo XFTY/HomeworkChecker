@@ -3,12 +3,12 @@ import com.xfty.homeworkchecker.service.ui.mainPage.popup.PopupService;
 
 import com.xfty.homeworkchecker.Idf;
 import com.xfty.homeworkchecker.service.HomeworkDatabase;
+import com.xfty.homeworkchecker.service.ui.richtext.RichTextEditor;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.TextArea;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -28,13 +28,13 @@ public class SettingsService {
 
     private final PopupService popupService;
     private final HomeworkDatabase homeworkDatabase;
-    private final TextArea editMain;
+    private final RichTextEditor editMain;
     private final Runnable clearTodayHomeworkCallback;
     private Runnable onFontChanged;
 
     public SettingsService(PopupService popupService,
                           HomeworkDatabase homeworkDatabase,
-                          TextArea editMain,
+                          RichTextEditor editMain,
                           Runnable clearTodayHomeworkCallback) {
         this.popupService = popupService;
         this.homeworkDatabase = homeworkDatabase;
