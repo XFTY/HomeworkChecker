@@ -1,19 +1,17 @@
 package com.xfty.homeworkchecker.controller.setupWizard.wizard;
 
 import com.xfty.homeworkchecker.service.ui.richtext.RichTextEditor;
+import java.util.function.Consumer;
+
 import javafx.scene.Parent;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
 import javafx.scene.text.Font;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-import java.util.function.Consumer;
 
 public class FontSettingsStepHandler {
 
-    private static final Logger logger = LoggerFactory.getLogger(FontSettingsStepHandler.class);
+    // private static final Logger logger = LoggerFactory.getLogger(FontSettingsStepHandler.class);
 
     private final Consumer<String> onFontFamilyChanged;
     private final Consumer<Double> onFontSizeChanged;
@@ -25,6 +23,7 @@ public class FontSettingsStepHandler {
 
     public void setupStep(Parent root, String currentFontFamily, double currentFontSize) {
         // 字体选择器已由 ChoiceBox 换为 FontFamilyPicker（ComboBox 派生），按 ComboBox 取用即可
+        @SuppressWarnings("unchecked")
         ComboBox<String> fontFamilyChoice = (ComboBox<String>) root.lookup("#fontFamilyChoice");
         Slider fontSizeSlider = (Slider) root.lookup("#fontSizeSlider");
         Label fontSizeLabel = (Label) root.lookup("#fontSizeLabel");

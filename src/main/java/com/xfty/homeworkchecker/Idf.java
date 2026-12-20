@@ -1,16 +1,17 @@
 package com.xfty.homeworkchecker;
 
+import java.util.List;
+import java.util.Locale;
+import java.util.ResourceBundle;
+
 import com.alibaba.fastjson2.JSONObject;
 import com.xfty.homeworkchecker.controller.MainPage;
 import com.xfty.homeworkchecker.service.SingletonInstanceManager;
+
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
-
-import java.util.List;
-import java.util.Locale;
-import java.util.ResourceBundle;
 
 public class Idf {
     public static String softwareVersion = "1.8.0-alpha1";
@@ -44,6 +45,7 @@ public class Idf {
     public static Double editMainFontSize;
 
     public static boolean isEditable = false;
+    @SuppressWarnings("exports")
     public static final BooleanProperty editableProperty = new SimpleBooleanProperty(false);
 
     
@@ -51,6 +53,7 @@ public class Idf {
     // 检测是否正在显示前置窗口
     public static boolean isPreviewWindowShowing = false;
 
+    @SuppressWarnings("exports")
     public static JSONObject userConfig;
     public static String homeworkContextCache;
     public static List<String> fontFamilies = Font.getFamilies();
@@ -59,11 +62,14 @@ public class Idf {
 
     // 添加initTemple和userLanguage变量
     public static volatile String initTemple;
+    @SuppressWarnings("exports")
     public static JSONObject userLanguage;
 
     public volatile static ResourceBundle userLanguageBundle;
 
+    @SuppressWarnings("exports")
     public static Stage primaryStage;
+    @SuppressWarnings("exports")
     public static MainPage mainPageController;
 
     public static void reloadLanguageBundle(String languageCode) {
@@ -148,8 +154,10 @@ public class Idf {
     public static int watchdogIdleTimeoutSeconds = 45;
 
     // 单例管理器引用
+    @SuppressWarnings("exports")
     public static SingletonInstanceManager singletonManager;
     
     // 设置窗口关闭按钮引用（用于更新期间禁用）
+    @SuppressWarnings("exports")
     public static volatile javafx.scene.shape.Circle settingsWindowCloseButton;
 }
