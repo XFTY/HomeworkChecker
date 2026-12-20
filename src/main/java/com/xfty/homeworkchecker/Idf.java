@@ -14,7 +14,7 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 public class Idf {
-    public static String softwareVersion = "1.8.0-alpha1";
+    public static String softwareVersion = "1.8.0-alpha1.partial.1";
     public static boolean UpdaterTestMode = false;
 
     /** 配色方案代码：HomeworkChecker 经典（深色） */

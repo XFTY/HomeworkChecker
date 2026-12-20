@@ -6,7 +6,7 @@
 
     <groupId>com.xfty</groupId>
     <artifactId>homeworkChecker</artifactId>
-    <version>1.8.0-alpha1</version>
+    <version>1.8.0-alpha1.partial.1</version>
     <name>homeworkChecker</name>
 
     <properties>
