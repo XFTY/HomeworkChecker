@@ -9,11 +9,13 @@ import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.PauseTransition;
 import javafx.animation.Timeline;
+import javafx.event.EventHandler;
 import javafx.scene.Node;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.effect.GaussianBlur;
-import javafx.scene.input.MouseButton;
-import javafx.scene.input.MouseEvent;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
@@ -22,16 +24,20 @@ import javafx.util.Duration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Supplier;
 
 /**
- * PopupService — 弹窗管理服务
+ * PopupService — 弹窗管理服务（完整模态）。
  * <p>
- * 弹窗显示时先立即铺开背景遮罩，再延迟解析并挂载内容面板，形成「遮罩先行、
- * 面板随后」的层次；关闭时先让面板淡出，再释放遮罩，避免面板还悬在明亮背景上。
- * 面板本身带弹性缩放淡入/淡出动画。背景模糊使用固定半径，不逐帧重算，
- * 避免弹出时的整窗模糊动画造成卡顿。
+ * 弹窗显示时先立即铺开背景遮罩并开启全窗模态拦截，再延迟解析并挂载内容面板，
+ * 形成「遮罩先行、面板随后」的层次；内容挂载后弹窗内部立即可操作，下层鼠标、滚轮、
+ * 键盘与 Tab 焦点全程被拦截。关闭统一走 {@link #closePopup()}：入场动画期间收到的
+ * 关闭请求顺延到动画结束后执行，退场动画结束前持续拦截下层，结束后才清理遮罩、
+ * 释放键盘过滤与焦点并执行业务关闭回调；需要同步关闭时使用 {@link #hidePopupNow()}。
+ * 背景模糊使用固定半径，不逐帧重算，避免弹出时的整窗模糊动画造成卡顿。
  * </p>
  */
 public class PopupService {
@@ -85,10 +91,6 @@ public class PopupService {
     /** 遮罩退场时长 */
     private static final Duration SCRIM_FADE_OUT_DURATION = scaled(240);
 
-    /** 直接传入内容时，面板可见并开放外部点击的时间点：延迟入场 + 透明度淡入 */
-    private static final Duration CONTENT_INTERACTIVE_DELAY =
-        Duration.millis(CONTENT_SHOW_DELAY.toMillis() + CONTENT_FADE_IN_DURATION.toMillis());
-
     private static final Logger logger = LoggerFactory.getLogger(PopupService.class);
 
     private final AnchorPane centerShowingArea;
@@ -105,14 +107,29 @@ public class PopupService {
     private Timeline showContentTimeline;
     /** 延迟解析内容的过渡，关闭或重新打开时用于取消未执行的加载 */
     private PauseTransition showLoadTransition;
-    /** 入场完成后开放鼠标交互的延迟过渡 */
-    private PauseTransition showInteractiveTransition;
     /** 当前播放的退场内容时间线 */
     private Timeline hideContentTimeline;
     /** 当前播放的退场遮罩时间线 */
     private Timeline hideScrimTimeline;
-    /** 是否正在执行关闭流程，用于阻止重复关闭以及跳过已失效的入场回调 */
+    /** 是否正在执行退场动画，用于忽略重复关闭并保持退场期间的拦截 */
     private boolean closing;
+    /** 入场动画是否进行中（含内容加载阶段）：内部可操作、下层被拦截，关闭请求顺延 */
+    private boolean showing;
+    /** 入场动画期间是否收到过关闭请求，动画结束后立即开始退场 */
+    private boolean pendingClose;
+
+    /** 模态期间的场景，键盘过滤器挂在此场景上 */
+    private Scene modalScene;
+    /** 模态期间消费下层键盘事件的过滤器 */
+    private EventHandler<KeyEvent> modalKeyFilter;
+    /** 打开弹窗前持有焦点的节点，退场结束后恢复 */
+    private Node previousFocusOwner;
+    /** 当前弹窗内容根节点，用于判断焦点/点击是否位于弹窗内部 */
+    private Parent currentPopupRoot;
+    /** 是否处于模态拦截状态（含入场与退场动画） */
+    private boolean modalActive;
+    /** 关闭完成后执行的业务收尾回调（如设置页保存配置），各关闭入口统一只执行一次 */
+    private Runnable onClosedCallback;
 
     public PopupService(AnchorPane centerShowingArea,
                       Pane blackPane,
@@ -122,16 +139,19 @@ public class PopupService {
             logger.error("Cannot initialize PopupService: one or more parameters are null");
             throw new IllegalArgumentException("All AnchorPane and Pane parameters cannot be null");
         }
-        
+
         this.centerShowingArea = centerShowingArea;
         this.blackPane = blackPane;
         this.centerOutBox = centerOutBox;
         this.showingMainArea = showingMainArea;
+        // 全窗容器必须按边界命中，才能在任何空白处拦截下层鼠标事件
+        centerOutBox.setPickOnBounds(true);
+        centerOutBox.setFocusTraversable(true);
         logger.debug("PopupService initialized with centerShowingArea, blackPane, centerOutBox, and showingMainArea");
     }
-    
+
     /**
-     * 展示弹窗：先立即播放背景遮罩，再让内容面板延迟入场。
+     * 展示弹窗：先立即播放背景遮罩与模态拦截，再让内容面板延迟入场。
      *
      * @param root          已构建好的弹窗内容根节点
      * @param closeButtonId 关闭按钮的选择器；为空时仅支持点击外部关闭
@@ -145,17 +165,17 @@ public class PopupService {
         logger.info("Showing popup window");
 
         try {
-            beginShow();
+            beginShow(null);
             return attachContent(root, closeButtonId, true);
         } catch (Exception e) {
             logger.error("Error showing popup window", e);
-            hidePopupNow();
+            abortShow();
             return null;
         }
     }
 
     /**
-     * 延迟解析内容的弹窗展示：立即铺开遮罩，等遮罩先渲染出一帧后再调用加载器解析内容。
+     * 延迟解析内容的弹窗展示：立即铺开遮罩并拦截下层，等遮罩先渲染出一帧后再调用加载器解析内容。
      * <p>
      * 用于 FXML 加载等耗时操作：遮罩先出现在屏幕上，内容解析期间界面不会看起来像没反应，
      * 内容挂载完成后直接从当前遮罩状态弹出面板，不再额外等待。
@@ -167,6 +187,19 @@ public class PopupService {
      */
     public void showPopup(Supplier<Parent> contentLoader, String closeButtonId,
                           BiConsumer<Parent, Circle> onReady) {
+        showPopup(contentLoader, closeButtonId, onReady, null);
+    }
+
+    /**
+     * 延迟解析内容的弹窗展示，并支持在关闭完成后执行统一收尾回调。
+     *
+     * @param contentLoader 内容加载器（例如 FXML 的 {@code loader.load()}）
+     * @param closeButtonId 关闭按钮的选择器；为空时仅支持点击外部关闭
+     * @param onReady       内容挂载完成后的回调，参数为内容根节点与关闭按钮；可为 null
+     * @param onClosed      关闭动画结束并释放拦截后执行的收尾回调；可为 null
+     */
+    public void showPopup(Supplier<Parent> contentLoader, String closeButtonId,
+                          BiConsumer<Parent, Circle> onReady, Runnable onClosed) {
         if (contentLoader == null) {
             logger.error("Cannot show popup: contentLoader is null");
             return;
@@ -174,7 +207,7 @@ public class PopupService {
         logger.info("Showing popup window with deferred content");
 
         try {
-            beginShow();
+            beginShow(onClosed);
 
             // 至少留出一帧给遮罩渲染，再开始解析内容，保证「遮罩最先出现」
             PauseTransition loadTransition = new PauseTransition(CONTENT_LOAD_DELAY);
@@ -190,12 +223,12 @@ public class PopupService {
                     root = contentLoader.get();
                 } catch (Exception e) {
                     logger.error("Error loading popup content", e);
-                    hidePopupNow();
+                    abortShow();
                     return;
                 }
                 if (root == null) {
                     logger.error("Popup content loader returned null");
-                    hidePopupNow();
+                    abortShow();
                     return;
                 }
 
@@ -206,7 +239,7 @@ public class PopupService {
                     }
                 } catch (Exception e) {
                     logger.error("Error showing popup content", e);
-                    hidePopupNow();
+                    abortShow();
                 }
             });
             showLoadTransition = loadTransition;
@@ -215,24 +248,51 @@ public class PopupService {
                 CONTENT_LOAD_DELAY.toMillis());
         } catch (Exception e) {
             logger.error("Error showing popup window", e);
-            hidePopupNow();
+            abortShow();
         }
     }
 
     /**
-     * 入场准备：重置面板状态并立即开始遮罩淡入。
+     * 入场准备：重置面板状态、开启全窗拦截并立即开始遮罩淡入。
      * <p>
      * 这里只启动遮罩，不先套用背景模糊：加载内容期间界面只需要渲染遮罩这一层，
-     * 模糊等内容挂载完成后再一次性套用。
+     * 模糊等内容挂载完成后再一次性套用；键盘/焦点拦截则从第一帧起生效。
      * </p>
+     *
+     * @param onClosed 关闭收尾回调，可为 null
      */
-    private void beginShow() {
+    private void beginShow(Runnable onClosed) {
+        // 旧弹窗尚未完成收尾时先同步完成关闭，避免收尾回调丢失
+        if (modalActive || closing || showing || !centerShowingArea.getChildren().isEmpty()) {
+            hidePopupNow();
+        }
         // 快速重复打开时先终止上一轮动画，避免旧时间线继续修改透明度与缩放
         stopActiveAnimations();
         closing = false;
+        showing = true;
+        pendingClose = false;
+        currentPopupRoot = null;
+        onClosedCallback = onClosed;
 
-        // 入场期间暂不响应外部点击，避免弹窗尚未完全出现就被误关闭
-        centerOutBox.setMouseTransparent(true);
+        // 第一帧起拦截全窗；内容挂载后弹窗内部立即可交互
+        centerOutBox.setPickOnBounds(true);
+        centerOutBox.setMouseTransparent(false);
+        centerShowingArea.setMouseTransparent(false);
+        // 点击弹窗外的空白区域请求关闭；入场动画期间请求顺延到动画结束
+        centerOutBox.setOnMouseClicked(clickEvent -> {
+            if (closing) {
+                clickEvent.consume();
+                return;
+            }
+            Node target = clickEvent.getTarget() instanceof Node node ? node : null;
+            if (isInsidePopupContent(target)) {
+                return;
+            }
+            clickEvent.consume();
+            logger.info("Closing popup by clicking outside area");
+            closePopup();
+        });
+
         // 先重置遮罩与面板状态，再启动时间线，保证每次入场都从透明/缩小状态开始
         blackPane.setOpacity(0);
         centerShowingArea.getChildren().clear();
@@ -241,6 +301,10 @@ public class PopupService {
         centerShowingArea.setScaleY(CONTENT_START_SCALE);
         // 背景模糊推迟到内容挂载时再套用，加载期间只渲染遮罩，保证遮罩最先出现
         showingMainArea.setEffect(null);
+
+        // 模态拦截与焦点转移从遮罩出现时即生效，下层不能响应任何输入
+        activateModal();
+        Idf.isPreviewWindowShowing = true;
 
         Timeline scrimTimeline = new Timeline(
             new KeyFrame(SCRIM_FADE_IN_DURATION,
@@ -265,13 +329,15 @@ public class PopupService {
      * @return 关闭按钮对象，未找到时返回 null
      */
     private Circle attachContent(Parent root, String closeButtonId, boolean delayContent) {
+        currentPopupRoot = root;
         centerShowingArea.getChildren().add(root);
+        centerShowingArea.setMouseTransparent(false);
         // 静态高斯模糊：固定半径只渲染一次，不随动画逐帧重算，避免整窗模糊拖慢弹出
         showingMainArea.setEffect(overlayBlur);
         // 弹窗内容是运行中才解析的，图标需要按当前配色方案再刷一次
         ThemeIcons.applyToCurrentTheme(root);
 
-        // 绑定关闭按钮：点击后播放退场动画并复位预览标记
+        // 绑定关闭按钮：点击后走统一关闭流程（含退场动画与收尾回调）
         Circle windowCloseButton = null;
         if (closeButtonId != null && !closeButtonId.trim().isEmpty()) {
             windowCloseButton = (Circle) root.lookup(closeButtonId);
@@ -282,11 +348,10 @@ public class PopupService {
             }
         } else {
             logger.debug("Close button found: {}", closeButtonId);
-            final Circle closeButton = windowCloseButton;
-            closeButton.setOnMouseClicked(event -> {
-                logger.info("Closing popup window");
+            windowCloseButton.setOnMouseClicked(event -> {
+                event.consume();
+                logger.info("Closing popup window by close button");
                 closePopup();
-                Idf.isPreviewWindowShowing = false;
             });
         }
 
@@ -302,71 +367,56 @@ public class PopupService {
         if (delayContent) {
             contentTimeline.setDelay(CONTENT_SHOW_DELAY);
         }
-        contentTimeline.setOnFinished(event -> {
-            if (contentTimeline == showContentTimeline) {
-                showContentTimeline = null;
-            }
-        });
-
-        // 面板显现后即可响应外部点击，无需等待弹簧完全收束
-        final Circle finalCloseButton = windowCloseButton;
-        Duration interactiveDelay = delayContent
-            ? CONTENT_INTERACTIVE_DELAY
-            : CONTENT_FADE_IN_DURATION;
-        PauseTransition interactiveTransition = new PauseTransition(interactiveDelay);
-        interactiveTransition.setOnFinished(event -> {
-            // 入场期间若已触发关闭，不再恢复外层点击响应
-            if (closing || interactiveTransition != showInteractiveTransition) {
-                return;
-            }
-            centerOutBox.setMouseTransparent(false);
-            centerOutBox.setOnMouseClicked(clickEvent -> {
-                Node target = (Node) clickEvent.getTarget();
-                boolean insidePopup = false;
-                for (Node node = target; node != null; node = node.getParent()) {
-                    if (node == centerShowingArea) {
-                        insidePopup = true;
-                        break;
-                    }
-                }
-                if (!insidePopup) {
-                    logger.info("Closing popup by clicking outside area");
-                    if (finalCloseButton != null) {
-                        finalCloseButton.fireEvent(new MouseEvent(
-                                MouseEvent.MOUSE_CLICKED, 0, 0, 0, 0, MouseButton.PRIMARY,
-                                1, false, false, false, false, false, false, false, false, false, false, null
-                        ));
-                    } else {
-                        closePopup();
-                        Idf.isPreviewWindowShowing = false;
-                    }
-                }
-            });
-        });
+        // 入场动画结束后才允许关闭；期间收到的关闭请求在此统一执行
+        contentTimeline.setOnFinished(event -> onShowAnimationFinished(contentTimeline));
 
         showContentTimeline = contentTimeline;
-        showInteractiveTransition = interactiveTransition;
         contentTimeline.play();
-        interactiveTransition.play();
         logger.debug("Popup content attached, delayContent={}", delayContent);
         return windowCloseButton;
     }
-    
+
     /**
-     * 关闭弹窗：先让内容面板淡出，再延迟释放遮罩与背景模糊。
+     * 入场动画结束回调：解除关闭限制，若期间收到过关闭请求则立即开始退场。
+     *
+     * @param timeline 结束的入场内容时间线，用于确认未被新的入场动画替换
+     */
+    private void onShowAnimationFinished(Timeline timeline) {
+        if (showContentTimeline != timeline) {
+            return;
+        }
+        showContentTimeline = null;
+        showing = false;
+        if (pendingClose) {
+            pendingClose = false;
+            logger.debug("Entrance animation finished, executing deferred close");
+            closePopup();
+        }
+    }
+
+    /**
+     * 关闭弹窗：先让内容面板淡出，再延迟释放遮罩与背景模糊；退场结束前持续拦截下层。
      */
     public void closePopup() {
         logger.info("Closing popup with fade-out animation");
 
         try {
-            // 关闭动画进行中不重复启动，避免连续点击生成多条退场时间线
+            // 退场动画进行中不重复启动，避免连续点击生成多条退场时间线
             if (closing) {
                 return;
             }
-            // 已经处于无弹窗状态时直接返回，避免空跑退场动画
+            // 入场动画期间弹窗内部可操作，但关闭必须等入场动画结束后再执行
+            if (showing) {
+                pendingClose = true;
+                logger.debug("Close requested during entrance animation, deferred until it finishes");
+                return;
+            }
+            // 已经处于无弹窗状态时释放可能残留的拦截与回调，避免空跑退场动画
             if (centerShowingArea.getChildren().isEmpty()
                     && showingMainArea.getEffect() == null
                     && blackPane.getOpacity() == 0) {
+                onClosedCallback = null;
+                releaseModal();
                 return;
             }
             // 内容还没挂上就要求关闭（加载阶段被打断），直接清理，避免空跑退场动画
@@ -377,8 +427,10 @@ public class PopupService {
 
             stopActiveAnimations();
             closing = true;
-            // 关闭期间屏蔽外层鼠标事件，避免点击穿透到后台界面或重复触发关闭
-            centerOutBox.setMouseTransparent(true);
+            // 退场全程继续保持全窗拦截；只屏蔽弹窗内部交互，下层仍然不可点击
+            centerOutBox.setMouseTransparent(false);
+            centerOutBox.setPickOnBounds(true);
+            centerShowingArea.setMouseTransparent(true);
 
             Interpolator easeOut = Interpolator.EASE_OUT;
             // 面板先淡出：透明度先归零，缩放继续用无过冲弹簧收束
@@ -397,20 +449,14 @@ public class PopupService {
             );
             scrimTimeline.setDelay(SCRIM_HIDE_DELAY);
             scrimTimeline.setOnFinished(event -> {
-                // 如果关闭被新的 showPopup 打断，旧回调不再清理新内容
+                // 如果关闭被新的弹窗打断，旧回调不再清理新内容
                 if (!closing || scrimTimeline != hideScrimTimeline) {
                     return;
                 }
                 logger.debug("Fade-out animation finished, clearing popup content");
-                centerShowingArea.getChildren().clear();
-                centerShowingArea.setOpacity(0);
-                centerShowingArea.setScaleX(CONTENT_START_SCALE);
-                centerShowingArea.setScaleY(CONTENT_START_SCALE);
-                showingMainArea.setEffect(null);
-                centerOutBox.setMouseTransparent(true);
-                closing = false;
                 hideContentTimeline = null;
                 hideScrimTimeline = null;
+                completeClose();
             });
 
             hideContentTimeline = contentTimeline;
@@ -420,29 +466,215 @@ public class PopupService {
             logger.debug("Fade-out timeline started with duration {}ms",
                 CONTENT_SCALE_OUT_DURATION.toMillis());
         } catch (Exception e) {
-            // 动画异常时也确保退出弹窗，避免界面停留在半透明状态
+            // 动画异常时也确保退出弹窗并执行收尾，避免界面停留在半透明状态或被拦截层卡住
             logger.error("Error closing popup window", e);
-            hidePopupNow();
+            stopActiveAnimations();
+            hideContentTimeline = null;
+            hideScrimTimeline = null;
+            completeClose();
         }
     }
 
     /**
-     * 立即关闭弹窗（不播放退场动画）：停止所有动画并复位遮罩、模糊与面板。
+     * 同步立即关闭弹窗（不播放退场动画）：停止所有动画并统一清理遮罩、模糊、面板、
+     * 模态拦截与焦点状态，同时执行业务关闭回调。
      * <p>
-     * 用于确认框按钮回调等需要马上继续后续操作的场景，同时避免残留的入场时间线
-     * 在弹窗隐藏后继续修改透明度与缩放。
+     * 用于确认框按钮回调等需要马上继续后续操作的场景，避免残留的入场时间线或键盘过滤器
+     * 在弹窗隐藏后继续影响界面。
      * </p>
      */
     public void hidePopupNow() {
-        stopActiveAnimations();
-        closing = false;
+        logger.info("Closing popup immediately");
+        try {
+            stopActiveAnimations();
+            closing = true;
+            completeClose();
+        } catch (Exception e) {
+            logger.error("Error closing popup immediately", e);
+            stopActiveAnimations();
+            hideContentTimeline = null;
+            hideScrimTimeline = null;
+            try {
+                clearPopupVisuals();
+            } catch (Exception ignored) {
+                // 视觉清理失败时继续释放拦截，避免界面卡死
+            }
+            onClosedCallback = null;
+            releaseModal();
+        }
+    }
+
+    /**
+     * 所有关闭路径的统一收尾：清理弹窗视觉、解除拦截并恢复焦点，最后执行业务回调一次。
+     */
+    private void completeClose() {
+        clearPopupVisuals();
+        // 先取走回调并清空，保证正常关闭、同步关闭与异常路径都只执行一次
+        Runnable callback = onClosedCallback;
+        onClosedCallback = null;
+        releaseModal();
+        if (callback != null) {
+            try {
+                callback.run();
+            } catch (Exception e) {
+                logger.error("Error in popup close callback", e);
+            }
+        }
+    }
+
+    /** 清空弹窗内容、移除背景模糊与遮罩，并复位内容区透明度/缩放 */
+    private void clearPopupVisuals() {
         centerShowingArea.getChildren().clear();
         centerShowingArea.setOpacity(0);
         centerShowingArea.setScaleX(CONTENT_START_SCALE);
         centerShowingArea.setScaleY(CONTENT_START_SCALE);
         showingMainArea.setEffect(null);
         blackPane.setOpacity(0);
+    }
+
+    /** 打开失败时清理半成品并释放模态拦截，避免界面永久无法点击；不触发关闭回调 */
+    private void abortShow() {
+        stopActiveAnimations();
+        hideContentTimeline = null;
+        hideScrimTimeline = null;
+        onClosedCallback = null;
+        clearPopupVisuals();
+        releaseModal();
+    }
+
+    /**
+     * 开启模态拦截：鼠标由 centerOutBox 拦截，键盘由场景事件过滤器拦住下层输入，
+     * 并把焦点暂存到弹窗容器，避免原焦点控件继续响应按键。
+     */
+    private void activateModal() {
+        Scene scene = centerOutBox.getScene();
+        if (scene == null) {
+            return;
+        }
+        if (!modalActive || modalScene != scene) {
+            detachKeyFilter();
+            modalScene = scene;
+            previousFocusOwner = scene.getFocusOwner();
+            modalActive = true;
+            modalKeyFilter = this::handleModalKeyEvent;
+            scene.addEventFilter(KeyEvent.KEY_PRESSED, modalKeyFilter);
+            scene.addEventFilter(KeyEvent.KEY_RELEASED, modalKeyFilter);
+            scene.addEventFilter(KeyEvent.KEY_TYPED, modalKeyFilter);
+        }
+        centerOutBox.requestFocus();
+    }
+
+    /**
+     * 模态键盘过滤：退场时全部消费；ESC 关闭弹窗；Tab 在弹窗内循环；
+     * 焦点不在弹窗内时吞掉按键，阻止下层控件收到键盘输入，弹窗内控件正常放行。
+     */
+    private void handleModalKeyEvent(KeyEvent event) {
+        if (!modalActive) {
+            return;
+        }
+        if (closing) {
+            event.consume();
+            return;
+        }
+        // ESC 统一走带退场动画的关闭流程，与关闭按钮/点击外部保持一致
+        if (event.getEventType() == KeyEvent.KEY_PRESSED && event.getCode() == KeyCode.ESCAPE) {
+            event.consume();
+            logger.info("Closing popup by ESC key");
+            closePopup();
+            return;
+        }
+        if (event.getEventType() == KeyEvent.KEY_PRESSED
+                && event.getCode() == KeyCode.TAB
+                && !event.isControlDown() && !event.isAltDown() && !event.isMetaDown()) {
+            event.consume();
+            moveFocusInPopup(event.isShiftDown());
+            return;
+        }
+        Node focusOwner = modalScene != null ? modalScene.getFocusOwner() : null;
+        if (isInsidePopupContent(focusOwner)) {
+            return;
+        }
+        event.consume();
+    }
+
+    /** Tab / Shift+Tab 只在弹窗内部的可聚焦控件之间循环 */
+    private void moveFocusInPopup(boolean backward) {
+        Parent root = currentPopupRoot;
+        if (root == null) {
+            centerOutBox.requestFocus();
+            return;
+        }
+        List<Node> candidates = new ArrayList<>();
+        collectFocusableNodes(root, candidates);
+        if (candidates.isEmpty()) {
+            centerOutBox.requestFocus();
+            return;
+        }
+        Node focusOwner = modalScene != null ? modalScene.getFocusOwner() : null;
+        int index = candidates.indexOf(focusOwner);
+        int next = index >= 0
+            ? (index + (backward ? -1 : 1) + candidates.size()) % candidates.size()
+            : (backward ? candidates.size() - 1 : 0);
+        candidates.get(next).requestFocus();
+    }
+
+    /** 按场景树顺序收集可见、可用且可聚焦的节点 */
+    private void collectFocusableNodes(Node node, List<Node> result) {
+        if (!node.isVisible()) {
+            return;
+        }
+        if (node.isFocusTraversable() && !node.isDisabled()) {
+            result.add(node);
+        }
+        if (node instanceof Parent parent) {
+            for (Node child : parent.getChildrenUnmodifiable()) {
+                collectFocusableNodes(child, result);
+            }
+        }
+    }
+
+    /** 判断节点是否位于当前弹窗内容区（兼容点击 centerShowingArea 空白处） */
+    private boolean isInsidePopupContent(Node node) {
+        if (node == null) {
+            return false;
+        }
+        for (Node current = node; current != null; current = current.getParent()) {
+            if (current == currentPopupRoot || current == centerShowingArea) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** 移除挂在场景上的键盘过滤器 */
+    private void detachKeyFilter() {
+        if (modalScene != null && modalKeyFilter != null) {
+            modalScene.removeEventFilter(KeyEvent.KEY_PRESSED, modalKeyFilter);
+            modalScene.removeEventFilter(KeyEvent.KEY_RELEASED, modalKeyFilter);
+            modalScene.removeEventFilter(KeyEvent.KEY_TYPED, modalKeyFilter);
+        }
+        modalKeyFilter = null;
+    }
+
+    /** 释放模态拦截、恢复下层鼠标响应与快捷键标记，并把焦点还给打开前的控件 */
+    private void releaseModal() {
+        closing = false;
+        showing = false;
+        pendingClose = false;
+        detachKeyFilter();
+        modalScene = null;
+        modalActive = false;
+        currentPopupRoot = null;
+        Idf.isPreviewWindowShowing = false;
+        centerOutBox.setOnMouseClicked(null);
         centerOutBox.setMouseTransparent(true);
+        centerShowingArea.setMouseTransparent(false);
+        Node focusTarget = previousFocusOwner;
+        previousFocusOwner = null;
+        if (focusTarget != null && focusTarget.getScene() != null
+                && focusTarget.isVisible() && !focusTarget.isDisabled()) {
+            focusTarget.requestFocus();
+        }
     }
 
     /**
@@ -452,13 +684,11 @@ public class PopupService {
         stopAnimation(showScrimTimeline);
         stopAnimation(showContentTimeline);
         stopAnimation(showLoadTransition);
-        stopAnimation(showInteractiveTransition);
         stopAnimation(hideContentTimeline);
         stopAnimation(hideScrimTimeline);
         showScrimTimeline = null;
         showContentTimeline = null;
         showLoadTransition = null;
-        showInteractiveTransition = null;
         hideContentTimeline = null;
         hideScrimTimeline = null;
     }
