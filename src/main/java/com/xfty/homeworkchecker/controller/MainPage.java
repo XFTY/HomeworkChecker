@@ -254,20 +254,12 @@ public class MainPage implements Initializable {
 
     @FXML
     protected void onHistoryHomeworkButtonPressed() {
-        cardUiService.checkActiveCardEditing(() -> {
-            Idf.isPreviewWindowShowing = true;
-            logger.debug("Set isPreviewWindowShowing to true");
-            historyHomeworkService.openHistoryHomeworkDialog();
-        });
+        cardUiService.checkActiveCardEditing(historyHomeworkService::openHistoryHomeworkDialog);
     }
 
     @FXML
     protected void onSettingsButtonClicked() {
-        cardUiService.checkActiveCardEditing(() -> {
-            Idf.isPreviewWindowShowing = true;
-            logger.debug("Set isPreviewWindowShowing to true");
-            settingsService.openSettingsDialog();
-        });
+        cardUiService.checkActiveCardEditing(settingsService::openSettingsDialog);
     }
 
     @FXML

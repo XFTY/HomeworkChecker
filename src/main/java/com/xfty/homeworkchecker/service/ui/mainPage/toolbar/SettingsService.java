@@ -6,13 +6,13 @@ import com.xfty.homeworkchecker.service.HomeworkDatabase;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.scene.shape.Circle;
 import javafx.scene.text.Font;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -67,11 +67,13 @@ public class SettingsService {
                 logger.debug("Applied language bundle for locale: {}", locale);
             }
 
-            // 先把遮罩铺出来，FXML 延迟到下一帧再解析，避免点击后界面卡一下才出现遮罩
+            // 先把遮罩铺出来，FXML 延迟到下一帧再解析，避免点击后界面卡一下才出现遮罩；
+            // 关闭收尾统一交给 PopupService 回调，关闭按钮、点击外部、ESC 都会执行
             popupService.showPopup(
                 () -> loadSettingsRoot(loader),
                 "#windowCloseButton",
-                this::setupSettingsPopup
+                (root, closeButton) -> setupSettingsPopup(root),
+                this::onSettingsClosed
             );
             logger.debug("Settings popup requested with deferred content loading");
 
@@ -97,12 +99,11 @@ public class SettingsService {
     }
 
     /**
-     * 设置弹窗内容挂载完成后的初始化：绑定清除按钮、关闭按钮以及关闭时的收尾逻辑。
+     * 设置弹窗内容挂载完成后的初始化：绑定清除作业按钮。
      *
-     * @param root              设置界面根节点
-     * @param windowCloseButton 设置弹窗的关闭按钮，可能为 null
+     * @param root 设置界面根节点
      */
-    private void setupSettingsPopup(Parent root, Circle windowCloseButton) {
+    private void setupSettingsPopup(Parent root) {
         logger.info("Settings FXML loaded successfully");
         logger.debug("Popup with close handler created");
 
@@ -136,57 +137,52 @@ public class SettingsService {
                 logger.error("Error setting up clear button listener", e);
             }
         });
+    }
 
-        if (windowCloseButton == null) {
-            logger.warn("Settings popup close button not found");
-            return;
+    /**
+     * 设置弹窗关闭动画结束后的统一收尾：保存配置、刷新主界面字体、
+     * 复位设置页最大化时改过的弹层容器尺寸，并处理需清空的作业内容。
+     */
+    private void onSettingsClosed() {
+        logger.info("User closed settings window");
+        homeworkDatabase.updateConfig(Idf.userConfig);
+
+        // 弹窗内容已从场景移除，改由主界面编辑区获取场景来查找弹层容器
+        Scene scene = editMain != null ? editMain.getScene() : null;
+        AnchorPane centerShowingArea = scene != null ? (AnchorPane) scene.lookup("#centerShowingArea") : null;
+        HBox centerHighControl = scene != null ? (HBox) scene.lookup("#centerHighControl") : null;
+        if (centerShowingArea != null) {
+            centerShowingArea.setPrefSize(364.0, 306.0);
+            centerShowingArea.setMaxWidth(-1);
+            centerShowingArea.setMaxHeight(-1);
+            HBox.setHgrow(centerShowingArea, null);
+        }
+        if (centerHighControl != null) {
+            centerHighControl.setMaxHeight(-1);
+            VBox.setVgrow(centerHighControl, null);
         }
 
-        windowCloseButton.setOnMouseClicked(mouseEvent -> {
-            logger.info("Settings window close button clicked");
-            homeworkDatabase.updateConfig(Idf.userConfig);
-            logger.info("User closed settings window");
-
-            AnchorPane centerShowingArea = (AnchorPane) root.getScene().lookup("#centerShowingArea");
-            HBox centerHighControl = (HBox) root.getScene().lookup("#centerHighControl");
-            if (centerShowingArea != null) {
-                centerShowingArea.setPrefSize(364.0, 306.0);
-                centerShowingArea.setMaxWidth(-1);
-                centerShowingArea.setMaxHeight(-1);
-                HBox.setHgrow(centerShowingArea, null);
+        if (Idf.userConfig != null) {
+            logger.debug("Updating font after settings closed");
+            editMain.setFont(new Font(
+                Idf.userConfig.getJSONObject("font")
+                    .getJSONObject("fontFamily")
+                    .getString("defaultFontFamily"),
+                Idf.userConfig.getJSONObject("font")
+                    .getJSONObject("textSize")
+                    .getInteger("editMain")));
+            logger.debug("Font updated after settings closed");
+            if (onFontChanged != null) {
+                onFontChanged.run();
             }
-            if (centerHighControl != null) {
-                centerHighControl.setMaxHeight(-1);
-                VBox.setVgrow(centerHighControl, null);
-            }
+        }
 
-            if (Idf.userConfig != null) {
-                logger.debug("Updating font after settings closed");
-                editMain.setFont(new Font(
-                    Idf.userConfig.getJSONObject("font")
-                        .getJSONObject("fontFamily")
-                        .getString("defaultFontFamily"),
-                    Idf.userConfig.getJSONObject("font")
-                        .getJSONObject("textSize")
-                        .getInteger("editMain")));
-                logger.debug("Font updated after settings closed");
-                if (onFontChanged != null) {
-                    onFontChanged.run();
-                }
-            }
-
-            if (Idf.needHomeworkShowingAreaClear) {
-                logger.info("Need to clear homework showing area after settings");
-                clearTodayHomeworkCallback.run();
-                logger.info("Today's homework content has been cleared [v2]");
-                Idf.needHomeworkShowingAreaClear = false;
-            }
-
-            popupService.closePopup();
-            logger.debug("Popup closed");
-
-            Idf.isPreviewWindowShowing = false;
-            logger.debug("Set isPreviewWindowShowing to false");
-        });
+        if (Idf.needHomeworkShowingAreaClear) {
+            logger.info("Need to clear homework showing area after settings");
+            clearTodayHomeworkCallback.run();
+            logger.info("Today's homework content has been cleared [v2]");
+            Idf.needHomeworkShowingAreaClear = false;
+        }
+        logger.debug("Settings window cleanup completed");
     }
 }
