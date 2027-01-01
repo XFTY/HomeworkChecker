@@ -1,0 +1,149 @@
+/*
+ * RichTextEditor（RichTextFX StyleClassedTextArea）主题样式表。
+ * 颜色全部引用主题令牌 -c-*，与旧 TextArea 保持相同的外观约定：
+ * 正文底色、1px 描边、6px 圆角、聚焦描边、禁用态、滚动条与自定义右键菜单。
+ */
+
+/* ---------- 外层容器（VirtualizedScrollPane + 内部编辑区） ---------- */
+.rich-text-editor {
+    -fx-background-color: -c-surface-alt;
+    -fx-background-radius: 6px;
+    -fx-border-color: -c-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-padding: 0;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+/* 聚焦态：内部文本区获得焦点时，由 Java 侧同步 focus-within 伪类 */
+.rich-text-editor:focus-within {
+    -fx-border-color: -c-accent-soft;
+    -fx-border-width: 1px;
+}
+
+/* 禁用态：默认沿用旧 TextInputControl 的降透明度表现 */
+.rich-text-editor:disabled {
+    -fx-opacity: 0.4;
+}
+
+/* 字号预览区禁用但保持完全不透明（对应旧 text-area-test.css 的禁用样式） */
+.rich-text-editor.text-preview:disabled {
+    -fx-opacity: 1.0;
+    -fx-border-color: -c-surface-alt;
+}
+
+/* 内部编辑区：背景透明，由外层统一提供底色与圆角边框；
+   文字内边距需按字号还原旧 TextArea 的「固定 px + em」组合，由 RichTextEditor 在 Java 侧计算写入内联样式 */
+.rich-text-editor .rich-editor-area {
+    -fx-background-color: transparent;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+/* 文本颜色：RichTextFX 内部是 Text 节点，需用 -fx-fill 设置文字色 */
+.rich-text-editor .rich-editor-area .text {
+    -fx-fill: -c-text;
+}
+
+/* 光标 */
+.rich-text-editor .rich-editor-area .caret {
+    -fx-stroke: -c-text;
+    -fx-stroke-width: 1.2px;
+}
+
+/* 选区底色 */
+.rich-text-editor .rich-editor-area .selection {
+    -fx-fill: -c-selected;
+}
+
+/* 占位符文字（内边距由 RichTextEditor 按当前编辑区方案同步设置） */
+.rich-text-editor .rich-text-placeholder {
+    -fx-text-fill: -c-prompt;
+}
+
+/* 向导等场景沿用 field-surface 语义类（更浅的底色与更大的圆角） */
+.rich-text-editor.field-surface {
+    -fx-background-color: -c-surface;
+    -fx-background-radius: 8px;
+}
+
+/* ---------- 滚动条（与旧 text-area.css 的滚动条样式保持一致） ---------- */
+.rich-text-editor .scroll-bar:horizontal .thumb,
+.rich-text-editor .scroll-bar:vertical .thumb {
+    -fx-background-color: -c-border-strong;
+    -fx-background-insets: 0;
+    -fx-background-radius: 3px;
+}
+
+.rich-text-editor .scroll-bar:horizontal .thumb:hover,
+.rich-text-editor .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: -c-thumb-hover;
+}
+
+.rich-text-editor .scroll-bar:horizontal .thumb:pressed,
+.rich-text-editor .scroll-bar:vertical .thumb:pressed {
+    -fx-background-color: -c-hover;
+}
+
+.rich-text-editor .scroll-bar:horizontal .track,
+.rich-text-editor .scroll-bar:vertical .track {
+    -fx-background-color: -c-selected;
+    -fx-border-color: transparent;
+    -fx-pref-width: 14px;
+    -fx-pref-height: 14px;
+}
+
+.rich-text-editor .scroll-bar .increment-button,
+.rich-text-editor .scroll-bar .decrement-button {
+    -fx-pref-width: 14px;
+    -fx-pref-height: 14px;
+}
+
+.rich-text-editor .scroll-bar .increment-arrow,
+.rich-text-editor .scroll-bar .decrement-arrow {
+    -fx-background-color: -c-text;
+    -fx-shape: "M 0 0 L 4 4 L 0 8 Z";
+    -fx-scale-shape: false;
+    -fx-padding: 3px;
+}
+
+/* ---------- 自定义右键菜单（原 text-area.css 中的 .edit-main-context-menu） ---------- */
+.edit-main-context-menu {
+    -fx-background-color: -c-surface-alt;
+    -fx-border-color: -c-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 4px 0;
+    -fx-min-width: 200px;
+    -fx-text-fill: -c-text;
+}
+
+.edit-main-context-menu .menu-item {
+    -fx-background-color: transparent;
+    -fx-padding: 8px 24px;
+    -fx-font-size: 12px;
+}
+
+.edit-main-context-menu .menu-item .label {
+    -fx-text-fill: -c-text;
+}
+
+.edit-main-context-menu .menu-item:hover {
+    -fx-background-color: -c-selected;
+}
+
+.edit-main-context-menu .menu-item:focused {
+    -fx-background-color: -c-border;
+}
+
+.edit-main-context-menu .menu-item:disabled .label {
+    -fx-text-fill: -c-button-secondary-hover;
+    -fx-opacity: 1.0;
+}
+
+.edit-main-context-menu .separator .line {
+    -fx-background-color: -c-border;
+    -fx-padding: 0 16px;
+}

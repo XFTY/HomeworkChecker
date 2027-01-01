@@ -4,9 +4,9 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Slider?>
-<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import com.xfty.homeworkchecker.service.ui.richtext.RichTextEditor?>
 <!-- 设置 → 字体：分组面板承载提示、字体、字号预览与图片卡片滑块。
      控件 ID 与事件绑定保持不变，仅调整布局层次、间距与对齐；
      颜色统一引用 app.css 语义类与主题令牌。 -->
@@ -47,7 +47,7 @@
                </children>
             </HBox>
             <!-- 预览区锁定最小高度，避免滚屏内容被 VBox 压缩导致演示文字被裁切 -->
-            <TextArea fx:id="editMainTest" disable="true" editable="false" maxWidth="Infinity" minHeight="148.0" prefHeight="148.0" prefWidth="200.0" stylesheets="@../../theme/controls/textarea/text-area-test.css" text="%settings.font.size.demo" wrapText="true" />
+            <RichTextEditor fx:id="editMainTest" disable="true" editable="false" maxWidth="Infinity" minHeight="148.0" prefHeight="148.0" prefWidth="200.0" text="%settings.font.size.demo" hbarPolicy="NEVER" vbarPolicy="NEVER" styleClass="text-preview" />
          </children>
       </VBox>
       <!-- 图片卡片分组：每组“标签 + 数值回显”一行，滑块单独一行且左右对齐 -->

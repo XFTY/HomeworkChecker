@@ -2,6 +2,7 @@ package com.xfty.homeworkchecker.controller;
 
 import com.xfty.homeworkchecker.service.ui.theme.ThemeService;
 import com.xfty.homeworkchecker.service.ui.theme.ThemeIcons;
+import com.xfty.homeworkchecker.service.ui.richtext.RichTextEditor;
 import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
 import com.xfty.homeworkchecker.Entry;
@@ -11,7 +12,6 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
-import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
@@ -47,7 +47,7 @@ public class HistoryHomeworkChecker implements Initializable {
 
     /** 历史作业正文显示区。 */
     @FXML
-    private TextArea editMain;
+    private RichTextEditor editMain;
 
     /** 卡片区域容器，无卡片时整体隐藏。 */
     @FXML
@@ -90,9 +90,9 @@ public class HistoryHomeworkChecker implements Initializable {
     /**
      * 获取历史作业正文控件（供调用方做额外处理，例如只读设置）。
      *
-     * @return 正文 TextArea
+     * @return 正文富文本编辑控件
      */
-    public TextArea getEditMain() {
+    public RichTextEditor getEditMain() {
         return editMain;
     }
 

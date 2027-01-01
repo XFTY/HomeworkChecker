@@ -2,8 +2,8 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.layout.VBox?>
+<?import com.xfty.homeworkchecker.service.ui.richtext.RichTextEditor?>
 <!-- 设置 → 初始内容：标题/状态说明与全宽编辑区上下排列，编辑区占据剩余高度。 -->
 <VBox maxHeight="Infinity" prefHeight="433.0" prefWidth="555.0" spacing="10.0" styleClass="page-root" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xfty.homeworkchecker.controller.settings.InitTemplateEditor">
    <padding>
@@ -18,6 +18,6 @@
          </children>
       </VBox>
       <!-- 模板编辑区：最小高度保证可编辑空间，随页面高度自动伸展 -->
-      <TextArea fx:id="editMain" maxHeight="Infinity" maxWidth="Infinity" minHeight="220.0" stylesheets="@../../theme/controls/textarea/text-area.css" VBox.vgrow="ALWAYS" wrapText="true" />
+      <RichTextEditor fx:id="editMain" maxHeight="Infinity" maxWidth="Infinity" minHeight="220.0" VBox.vgrow="ALWAYS" />
    </children>
 </VBox>

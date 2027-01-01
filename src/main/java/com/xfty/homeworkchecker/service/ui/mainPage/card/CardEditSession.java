@@ -1,8 +1,8 @@
 package com.xfty.homeworkchecker.service.ui.mainPage.card;
 
 import com.xfty.homeworkchecker.model.CardItem;
+import com.xfty.homeworkchecker.service.ui.richtext.RichTextEditor;
 import javafx.scene.control.Button;
-import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
@@ -32,7 +32,7 @@ public class CardEditSession {
     /** 编辑中的标题输入框。 */
     private TextField titleField;
     /** 编辑中的内容输入框。 */
-    private TextArea contentField;
+    private RichTextEditor contentField;
     /** 编辑中选中的警示程度。 */
     private CardItem.Severity severity;
 
@@ -76,7 +76,7 @@ public class CardEditSession {
     }
 
     /** 登记正文输入框引用，供切换场景时读取草稿。 */
-    public void setContentField(TextArea contentField) {
+    public void setContentField(RichTextEditor contentField) {
         this.contentField = contentField;
     }
 

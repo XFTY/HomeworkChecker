@@ -4,6 +4,7 @@ import com.xfty.homeworkchecker.service.ui.mainPage.card.ReminderCardService;
 
 import com.xfty.homeworkchecker.Idf;
 import com.xfty.homeworkchecker.model.CardItem;
+import com.xfty.homeworkchecker.service.ui.richtext.RichTextEditor;
 import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
@@ -12,7 +13,6 @@ import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.TextArea;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
@@ -53,7 +53,7 @@ public class ScreenshotService {
     private static final Logger logger = LoggerFactory.getLogger(ScreenshotService.class);
 
     /** 主编辑区，截图内容来源。 */
-    private final TextArea editMain;
+    private final RichTextEditor editMain;
     /** 截屏按钮，成功/失败动画与提示的载体。 */
     private final Button screenShotButton;
     /** 卡片服务，用于读取图片卡片和加载图片文件。 */
@@ -68,7 +68,7 @@ public class ScreenshotService {
      * @param screenShotButton    截屏按钮
      * @param reminderCardService 卡片服务
      */
-    public ScreenshotService(TextArea editMain, Button screenShotButton,
+    public ScreenshotService(RichTextEditor editMain, Button screenShotButton,
                              ReminderCardService reminderCardService) {
         this.editMain = editMain;
         this.screenShotButton = screenShotButton;
@@ -87,8 +87,8 @@ public class ScreenshotService {
         logger.info("Taking screenshot");
 
         try {
-            // 截图内容直接取自编辑区当前文本，而不是屏幕像素
-            String textContent = editMain.getText();
+            // 截图内容直接取自编辑区当前纯文本，而不是屏幕像素
+            String textContent = editMain.getPlainText();
             logger.debug("Text content length: {}", textContent.length());
 
             // 日期栏文案：yyyy年MM月dd日 星期X

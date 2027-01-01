@@ -2,7 +2,7 @@ package com.xfty.homeworkchecker.service.ui.mainPage.page;
 
 import com.xfty.homeworkchecker.Idf;
 import com.xfty.homeworkchecker.service.HomeworkDatabase;
-import javafx.scene.control.TextArea;
+import com.xfty.homeworkchecker.service.ui.richtext.RichTextEditor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -227,7 +227,7 @@ public class MainPageInitService {
         }
     }
     
-    public void clearTodayHomework(TextArea editMain) {
+    public void clearTodayHomework(RichTextEditor editMain) {
         logger.info("Clearing today's homework");
         if (!Idf.isEditable) {
             editMain.setEditable(true);

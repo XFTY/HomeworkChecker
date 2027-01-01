@@ -2,9 +2,9 @@ package com.xfty.homeworkchecker.controller.settings;
 
 import com.xfty.homeworkchecker.Idf;
 import com.xfty.homeworkchecker.service.HomeworkDatabase;
+import com.xfty.homeworkchecker.service.ui.richtext.RichTextEditor;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
 import javafx.scene.text.Font;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -23,7 +23,7 @@ public class InitTemplateEditor {
     private Label statusDisplay;
 
     @FXML
-    private TextArea editMain;
+    private RichTextEditor editMain;
 
     private final HomeworkDatabase homeworkDatabase = new HomeworkDatabase();
 
@@ -37,7 +37,8 @@ public class InitTemplateEditor {
         editMain.setText(Idf.initTemple);
         editMain.setFont(new Font(18));
 
-        editMain.textProperty().addListener((observable, oldValue, newValue) -> {
+        // 文本变化时同步初始模板并落盘（当前存储内容为纯文本，监听纯文本变化）
+        editMain.plainTextProperty().addListener((observable, oldValue, newValue) -> {
             Idf.initTemple = newValue;
             homeworkDatabase.changeInitTemple(Idf.initTemple);
             logger.info("Init template updated and saved");

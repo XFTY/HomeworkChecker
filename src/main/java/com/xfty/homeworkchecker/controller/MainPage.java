@@ -15,6 +15,7 @@ import com.xfty.homeworkchecker.service.ui.mainPage.toolbar.HistoryHomeworkServi
 import com.xfty.homeworkchecker.service.ui.mainPage.toolbar.ScreenshotService;
 import com.xfty.homeworkchecker.service.ui.mainPage.toolbar.SettingsService;
 import com.xfty.homeworkchecker.service.ui.settings.DataBaseEditorService;
+import com.xfty.homeworkchecker.service.ui.richtext.RichTextEditor;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
@@ -45,7 +46,7 @@ public class MainPage implements Initializable {
     private Label titleLabel;
 
     @FXML
-    private TextArea editMain;
+    private RichTextEditor editMain;
     @FXML
     private HBox lockModelShowingArea;
 

@@ -2,8 +2,8 @@ package com.xfty.homeworkchecker.service.ui.mainPage.card;
 
 import com.xfty.homeworkchecker.Idf;
 import com.xfty.homeworkchecker.model.CardItem;
+import com.xfty.homeworkchecker.service.ui.richtext.RichTextEditor;
 import javafx.scene.control.Button;
-import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Toggle;
 import javafx.scene.control.ToggleButton;
@@ -49,7 +49,7 @@ public final class CardEditBodyFactory {
                               String cardFontFamily, double cardFontSize,
                               Runnable onSave, Runnable onCancel,
                               Consumer<TextField> titleFieldConsumer,
-                              Consumer<TextArea> contentFieldConsumer,
+                              Consumer<RichTextEditor> contentFieldConsumer,
                               Consumer<CardItem.Severity> severityConsumer) {
         // 编辑态同样使用略大的严重性图标，保持与只读卡片一致的视觉结构
         double iconSize = cardFontSize * 1.3;
@@ -103,11 +103,11 @@ public final class CardEditBodyFactory {
         titleField.setPromptText(Idf.userLanguageBundle.getString("card.title.placeholder"));
         titleField.setFont(Font.font(cardFontFamily, cardFontSize));
 
-        // 正文输入框：多行、自动换行，字号与只读正文保持一致
-        TextArea contentField = new TextArea(item.getContent());
+        // 正文输入框：多行、自动换行，字号与只读正文保持一致（ReadWrite 富文本控件，当前按纯文本读写）
+        RichTextEditor contentField = new RichTextEditor();
+        contentField.setText(item.getContent());
         contentField.getStyleClass().add("card-edit-input");
         contentField.setPromptText(Idf.userLanguageBundle.getString("card.content.placeholder"));
-        contentField.setWrapText(true);
         contentField.setFont(Font.font(cardFontFamily, Math.max(cardFontSize - 2, 11)));
         // 让正文输入框占满编辑区的剩余高度
         VBox.setVgrow(contentField, Priority.ALWAYS);

@@ -2,11 +2,11 @@ package com.xfty.homeworkchecker.service.ui.mainPage.editor;
 import com.xfty.homeworkchecker.service.ui.mainPage.animation.ShakeAnimationHelper;
 
 import com.xfty.homeworkchecker.Idf;
+import com.xfty.homeworkchecker.service.ui.richtext.RichTextEditor;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.collections.ObservableList;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
 import javafx.scene.layout.HBox;
 import org.slf4j.Logger;
@@ -46,7 +46,7 @@ public class EditMainService {
     // UI 组件引用
     private final Label lockStatusLabel;
     private final HBox lockModelShowingArea;
-    private TextArea editMain;
+    private RichTextEditor editMain;
     
 //    // 缩进状态跟踪
 //    private String currentIndentation = "";
@@ -82,12 +82,12 @@ public class EditMainService {
     }
 
     /**
-     * 设置TextArea引用并初始化按键监听
-     * @param editMain 编辑文本区域
+     * 设置 RichTextEditor 引用并初始化右键菜单与快捷键
+     * @param editMain 编辑控件
      */
-    public void setEditMain(TextArea editMain) {
+    public void setEditMain(RichTextEditor editMain) {
         if (editMain == null) {
-            logger.error("Cannot set editMain: textarea is null");
+            logger.error("Cannot set editMain: editor is null");
             return;
         }
         
@@ -96,9 +96,9 @@ public class EditMainService {
             Function<Image, Integer> handler = this.imagePasteHandler;
             return handler == null ? null : handler.apply(image);
         });
-        contextMenuHelper.setupKeyPressHandler();
+        // Ctrl+V 的图片粘贴回调由 RichTextEditor 统一登记，这里只初始化右键菜单
         contextMenuHelper.setupContextMenu();
-        logger.debug("EditMain set and key press handler initialized");
+        logger.debug("EditMain set and context menu handler initialized");
     }
     
     /**
