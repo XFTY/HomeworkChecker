@@ -9,6 +9,7 @@ import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.PauseTransition;
 import javafx.animation.Timeline;
+import javafx.beans.value.ChangeListener;
 import javafx.event.EventHandler;
 import javafx.scene.Node;
 import javafx.scene.Parent;
@@ -34,9 +35,11 @@ import java.util.function.Supplier;
  * <p>
  * 弹窗显示时先立即铺开背景遮罩并开启全窗模态拦截，再延迟解析并挂载内容面板，
  * 形成「遮罩先行、面板随后」的层次；内容挂载后弹窗内部立即可操作，下层鼠标、滚轮、
- * 键盘与 Tab 焦点全程被拦截。关闭统一走 {@link #closePopup()}：入场动画期间收到的
- * 关闭请求顺延到动画结束后执行，退场动画结束前持续拦截下层，结束后才清理遮罩、
- * 释放键盘过滤与焦点并执行业务关闭回调；需要同步关闭时使用 {@link #hidePopupNow()}。
+ * 键盘与焦点全程被拦截。关闭统一走 {@link #closePopup()}：入场动画期间收到的
+ * 关闭请求顺延到动画结束后执行，期间同时禁用弹窗内部交互；关闭按钮被禁用时
+ * （例如更新下载中）忽略 ESC、点击外部等关闭入口。退场动画结束前持续拦截下层，
+ * 结束后才清理遮罩、释放键盘过滤与焦点并执行业务关闭回调；需要同步关闭时使用
+ * {@link #hidePopupNow()}。
  * 背景模糊使用固定半径，不逐帧重算，避免弹出时的整窗模糊动画造成卡顿。
  * </p>
  */
@@ -130,6 +133,14 @@ public class PopupService {
     private boolean modalActive;
     /** 关闭完成后执行的业务收尾回调（如设置页保存配置），各关闭入口统一只执行一次 */
     private Runnable onClosedCallback;
+    /** 当前弹窗绑定的关闭按钮，用于判断关闭入口是否允许关闭（如更新下载中禁用） */
+    private Circle currentCloseButton;
+    /** 模态期间监听场景焦点，防止方向键等默认遍历把焦点带出弹窗 */
+    private ChangeListener<Node> modalFocusListener;
+    /** 弹窗内部最后一次获得焦点的节点，焦点意外逃逸时用于恢复 */
+    private Node lastPopupFocusOwner;
+    /** 正在把逃逸的焦点拉回弹窗，避免焦点监听器递归触发 */
+    private boolean restoringFocus;
 
     public PopupService(AnchorPane centerShowingArea,
                       Pane blackPane,
@@ -146,7 +157,8 @@ public class PopupService {
         this.showingMainArea = showingMainArea;
         // 全窗容器必须按边界命中，才能在任何空白处拦截下层鼠标事件
         centerOutBox.setPickOnBounds(true);
-        centerOutBox.setFocusTraversable(true);
+        // 默认不参与主界面 Tab 遍历，仅在模态期间临时开启，避免关闭后留下不可见焦点停靠点
+        centerOutBox.setFocusTraversable(false);
         logger.debug("PopupService initialized with centerShowingArea, blackPane, centerOutBox, and showingMainArea");
     }
 
@@ -272,6 +284,7 @@ public class PopupService {
         showing = true;
         pendingClose = false;
         currentPopupRoot = null;
+        currentCloseButton = null;
         onClosedCallback = onClosed;
 
         // 第一帧起拦截全窗；内容挂载后弹窗内部立即可交互
@@ -341,6 +354,7 @@ public class PopupService {
         Circle windowCloseButton = null;
         if (closeButtonId != null && !closeButtonId.trim().isEmpty()) {
             windowCloseButton = (Circle) root.lookup(closeButtonId);
+            currentCloseButton = windowCloseButton;
         }
         if (windowCloseButton == null) {
             if (closeButtonId != null) {
@@ -390,25 +404,41 @@ public class PopupService {
         if (pendingClose) {
             pendingClose = false;
             logger.debug("Entrance animation finished, executing deferred close");
-            closePopup();
+            // 该关闭请求在入场期间已获准，不再受关闭按钮后续禁用状态影响
+            startClose();
         }
     }
 
     /**
-     * 关闭弹窗：先让内容面板淡出，再延迟释放遮罩与背景模糊；退场结束前持续拦截下层。
+     * 关闭弹窗：先判断关闭按钮是否允许关闭，再根据入场状态立即或顺延退场。
      */
     public void closePopup() {
+        // 退场动画进行中不重复启动，避免连续点击生成多条退场时间线
+        if (closing) {
+            return;
+        }
+        // 关闭按钮被禁用时（如更新下载中），ESC 与点击外部等入口同样不能关闭
+        if (!isCloseAllowed()) {
+            logger.debug("Ignoring close request: close button is disabled");
+            return;
+        }
+        startClose();
+    }
+
+    /**
+     * 执行关闭流程：先让内容面板淡出，再延迟释放遮罩与背景模糊；退场结束前持续拦截下层。
+     * 调用方需自行确认是否允许关闭（ESC/点击外部等外部入口走 {@link #closePopup()}）。
+     */
+    private void startClose() {
         logger.info("Closing popup with fade-out animation");
 
         try {
-            // 退场动画进行中不重复启动，避免连续点击生成多条退场时间线
             if (closing) {
                 return;
             }
             // 入场动画期间弹窗内部可操作，但关闭必须等入场动画结束后再执行
             if (showing) {
-                pendingClose = true;
-                logger.debug("Close requested during entrance animation, deferred until it finishes");
+                requestDeferredClose();
                 return;
             }
             // 已经处于无弹窗状态时释放可能残留的拦截与回调，避免空跑退场动画
@@ -476,6 +506,29 @@ public class PopupService {
     }
 
     /**
+     * 入场动画期间登记关闭请求：动画结束前禁止弹窗内部继续响应鼠标与键盘，
+     * 避免已经点击外部请求关闭后仍能触发保存、丢弃等业务操作。
+     */
+    private void requestDeferredClose() {
+        if (pendingClose) {
+            return;
+        }
+        pendingClose = true;
+        centerShowingArea.setMouseTransparent(true);
+        logger.debug("Close requested during entrance animation, deferred until it finishes");
+    }
+
+    /**
+     * 判断当前是否允许关闭：当前弹窗绑定了关闭按钮且按钮被禁用时不允许关闭。
+     *
+     * @return true 表示允许关闭
+     */
+    private boolean isCloseAllowed() {
+        return currentCloseButton == null
+            || (!currentCloseButton.isDisabled() && !currentCloseButton.isMouseTransparent());
+    }
+
+    /**
      * 同步立即关闭弹窗（不播放退场动画）：停止所有动画并统一清理遮罩、模糊、面板、
      * 模态拦截与焦点状态，同时执行业务关闭回调。
      * <p>
@@ -535,6 +588,8 @@ public class PopupService {
     /** 打开失败时清理半成品并释放模态拦截，避免界面永久无法点击；不触发关闭回调 */
     private void abortShow() {
         stopActiveAnimations();
+        // 清理内容期间按关闭态处理，避免焦点监听器把焦点拉回即将移除的弹窗
+        closing = true;
         hideContentTimeline = null;
         hideScrimTimeline = null;
         onClosedCallback = null;
@@ -544,7 +599,7 @@ public class PopupService {
 
     /**
      * 开启模态拦截：鼠标由 centerOutBox 拦截，键盘由场景事件过滤器拦住下层输入，
-     * 并把焦点暂存到弹窗容器，避免原焦点控件继续响应按键。
+     * 场景焦点监听约束焦点不离开弹窗，并把焦点暂存到弹窗容器，避免原焦点控件继续响应按键。
      */
     private void activateModal() {
         Scene scene = centerOutBox.getScene();
@@ -552,27 +607,33 @@ public class PopupService {
             return;
         }
         if (!modalActive || modalScene != scene) {
+            detachFocusListener();
             detachKeyFilter();
             modalScene = scene;
             previousFocusOwner = scene.getFocusOwner();
+            lastPopupFocusOwner = null;
             modalActive = true;
             modalKeyFilter = this::handleModalKeyEvent;
             scene.addEventFilter(KeyEvent.KEY_PRESSED, modalKeyFilter);
             scene.addEventFilter(KeyEvent.KEY_RELEASED, modalKeyFilter);
             scene.addEventFilter(KeyEvent.KEY_TYPED, modalKeyFilter);
+            modalFocusListener = (observable, oldFocus, newFocus) -> keepFocusInPopup(newFocus);
+            scene.focusOwnerProperty().addListener(modalFocusListener);
         }
+        // 仅模态期间允许容器接收焦点，关闭后由 releaseModal 恢复为不可遍历
+        centerOutBox.setFocusTraversable(true);
         centerOutBox.requestFocus();
     }
 
     /**
-     * 模态键盘过滤：退场时全部消费；ESC 关闭弹窗；Tab 在弹窗内循环；
+     * 模态键盘过滤：退场或已登记关闭请求时全部消费；ESC 关闭弹窗；Tab 在弹窗内循环；
      * 焦点不在弹窗内时吞掉按键，阻止下层控件收到键盘输入，弹窗内控件正常放行。
      */
     private void handleModalKeyEvent(KeyEvent event) {
         if (!modalActive) {
             return;
         }
-        if (closing) {
+        if (closing || pendingClose) {
             event.consume();
             return;
         }
@@ -595,6 +656,46 @@ public class PopupService {
             return;
         }
         event.consume();
+    }
+
+    /**
+     * 模态期间保持焦点位于弹窗内：方向键等 JavaFX 默认焦点遍历或程序化聚焦
+     * 把焦点移到下层控件时，将焦点拉回弹窗内最后聚焦的节点或弹窗容器。
+     *
+     * @param newFocus 场景新的焦点持有者，可为 null
+     */
+    private void keepFocusInPopup(Node newFocus) {
+        if (!modalActive || closing || newFocus == null) {
+            return;
+        }
+        if (newFocus == centerOutBox) {
+            return;
+        }
+        if (isInsidePopupContent(newFocus)) {
+            lastPopupFocusOwner = newFocus;
+            return;
+        }
+        // 弹窗内容尚未挂载或正在被清理时不接管焦点，避免误操作已移除的节点
+        if (currentPopupRoot == null || centerShowingArea.getChildren().isEmpty()) {
+            return;
+        }
+        if (restoringFocus) {
+            return;
+        }
+        Node restoreTarget = lastPopupFocusOwner;
+        if (restoreTarget == null
+                || restoreTarget.getScene() != modalScene
+                || !restoreTarget.isVisible()
+                || restoreTarget.isDisabled()
+                || !isInsidePopupContent(restoreTarget)) {
+            restoreTarget = centerOutBox;
+        }
+        restoringFocus = true;
+        try {
+            restoreTarget.requestFocus();
+        } finally {
+            restoringFocus = false;
+        }
     }
 
     /** Tab / Shift+Tab 只在弹窗内部的可聚焦控件之间循环 */
@@ -656,18 +757,32 @@ public class PopupService {
         modalKeyFilter = null;
     }
 
+    /** 移除挂在场景上的焦点监听器 */
+    private void detachFocusListener() {
+        if (modalScene != null && modalFocusListener != null) {
+            modalScene.focusOwnerProperty().removeListener(modalFocusListener);
+        }
+        modalFocusListener = null;
+    }
+
     /** 释放模态拦截、恢复下层鼠标响应与快捷键标记，并把焦点还给打开前的控件 */
     private void releaseModal() {
         closing = false;
         showing = false;
         pendingClose = false;
         detachKeyFilter();
+        detachFocusListener();
         modalScene = null;
         modalActive = false;
         currentPopupRoot = null;
+        currentCloseButton = null;
+        lastPopupFocusOwner = null;
+        restoringFocus = false;
         Idf.isPreviewWindowShowing = false;
         centerOutBox.setOnMouseClicked(null);
         centerOutBox.setMouseTransparent(true);
+        // 恢复为不可遍历，避免弹窗关闭后主界面 Tab 顺序多出不可见停靠点
+        centerOutBox.setFocusTraversable(false);
         centerShowingArea.setMouseTransparent(false);
         Node focusTarget = previousFocusOwner;
         previousFocusOwner = null;
